@@ -32,10 +32,10 @@
       "last_rank": 72023,
       "league_id": 16,
       "phase": 1,
-      "rank": 77293,
-      "rank_count": 1844548,
-      "rank_sort": 77945,
-      "total": 711
+      "rank": 63843,
+      "rank_count": 1844575,
+      "rank_sort": 64418,
+      "total": 764
      },
      {
       "contest": null,
@@ -43,10 +43,10 @@
       "last_rank": 117,
       "league_id": 16,
       "phase": 5,
-      "rank": 223,
-      "rank_count": 1844550,
-      "rank_sort": 233,
-      "total": 158
+      "rank": 212,
+      "rank_count": 1844581,
+      "rank_sort": 225,
+      "total": 211
      }
     ],
     "admin_entry": null,
@@ -59,7 +59,7 @@
     "entry_can_leave": false,
     "entry_last_rank": 72023,
     "entry_percentile_rank": 5,
-    "entry_rank": 77293,
+    "entry_rank": 63843,
     "featured_entry_ids": [],
     "has_cup": true,
     "id": 16,
@@ -67,7 +67,7 @@
     "max_entries": null,
     "name": "Man Utd",
     "rank": null,
-    "rank_count": 1844548,
+    "rank_count": 1844575,
     "scoring": "c",
     "short_name": "team-16",
     "start_event": 1
@@ -80,10 +80,10 @@
       "last_rank": 17021,
       "league_id": 181,
       "phase": 1,
-      "rank": 18191,
-      "rank_count": 228713,
-      "rank_sort": 18328,
-      "total": 711
+      "rank": 15545,
+      "rank_count": 228695,
+      "rank_sort": 15681,
+      "total": 764
      },
      {
       "contest": null,
@@ -91,10 +91,10 @@
       "last_rank": 77,
       "league_id": 181,
       "phase": 5,
-      "rank": 115,
-      "rank_count": 228713,
-      "rank_sort": 116,
-      "total": 158
+      "rank": 127,
+      "rank_count": 228695,
+      "rank_sort": 131,
+      "total": 211
      }
     ],
     "admin_entry": null,
@@ -107,7 +107,7 @@
     "entry_can_leave": false,
     "entry_last_rank": 17021,
     "entry_percentile_rank": 10,
-    "entry_rank": 18191,
+    "entry_rank": 15545,
     "featured_entry_ids": [],
     "has_cup": true,
     "id": 181,
@@ -115,7 +115,7 @@
     "max_entries": null,
     "name": "Norway",
     "rank": null,
-    "rank_count": 228713,
+    "rank_count": 228695,
     "scoring": "c",
     "short_name": "region-161",
     "start_event": 1
@@ -124,14 +124,14 @@
     "active_phases": [
      {
       "contest": null,
-      "entry_percentile_rank": 10,
+      "entry_percentile_rank": 5,
       "last_rank": 403872,
       "league_id": 276,
       "phase": 1,
-      "rank": 433169,
-      "rank_count": 8885810,
-      "rank_sort": 437019,
-      "total": 711
+      "rank": 357849,
+      "rank_count": 8885239,
+      "rank_sort": 361141,
+      "total": 764
      },
      {
       "contest": null,
@@ -139,10 +139,10 @@
       "last_rank": 1587,
       "league_id": 276,
       "phase": 5,
-      "rank": 2887,
-      "rank_count": 8885806,
-      "rank_sort": 3002,
-      "total": 158
+      "rank": 2512,
+      "rank_count": 8885229,
+      "rank_sort": 2634,
+      "total": 211
      }
     ],
     "admin_entry": null,
@@ -154,8 +154,8 @@
     "entry_can_invite": false,
     "entry_can_leave": false,
     "entry_last_rank": 403872,
-    "entry_percentile_rank": 10,
-    "entry_rank": 433169,
+    "entry_percentile_rank": 5,
+    "entry_rank": 357849,
     "featured_entry_ids": [],
     "has_cup": false,
     "id": 276,
@@ -163,7 +163,7 @@
     "max_entries": null,
     "name": "Gameweek 1",
     "rank": null,
-    "rank_count": 8885810,
+    "rank_count": 8885239,
     "scoring": "c",
     "short_name": "event-1",
     "start_event": 1
@@ -176,10 +176,10 @@
       "last_rank": 403909,
       "league_id": 314,
       "phase": 1,
-      "rank": 433209,
-      "rank_count": 11287417,
-      "rank_sort": 437059,
-      "total": 711
+      "rank": 357887,
+      "rank_count": 11286513,
+      "rank_sort": 361179,
+      "total": 764
      },
      {
       "contest": null,
@@ -187,10 +187,10 @@
       "last_rank": 1855,
       "league_id": 314,
       "phase": 5,
-      "rank": 3275,
-      "rank_count": 11287406,
-      "rank_sort": 3390,
-      "total": 158
+      "rank": 2848,
+      "rank_count": 11286499,
+      "rank_sort": 2970,
+      "total": 211
      }
     ],
     "admin_entry": null,
@@ -203,7 +203,7 @@
     "entry_can_leave": false,
     "entry_last_rank": 403909,
     "entry_percentile_rank": 5,
-    "entry_rank": 433209,
+    "entry_rank": 357887,
     "featured_entry_ids": [],
     "has_cup": true,
     "id": 314,
@@ -211,7 +211,7 @@
     "max_entries": null,
     "name": "Overall",
     "rank": null,
-    "rank_count": 11287417,
+    "rank_count": 11286513,
     "scoring": "c",
     "short_name": "overall",
     "start_event": 1
@@ -224,10 +224,10 @@
       "last_rank": 39294,
       "league_id": 431167,
       "phase": 1,
-      "rank": 41954,
-      "rank_count": 594138,
-      "rank_sort": 42307,
-      "total": 711
+      "rank": 35443,
+      "rank_count": 594096,
+      "rank_sort": 35758,
+      "total": 764
      },
      {
       "contest": null,
@@ -235,10 +235,10 @@
       "last_rank": 152,
       "league_id": 431167,
       "phase": 5,
-      "rank": 229,
-      "rank_count": 594138,
-      "rank_sort": 232,
-      "total": 158
+      "rank": 238,
+      "rank_count": 594096,
+      "rank_sort": 245,
+      "total": 211
      }
     ],
     "admin_entry": null,
@@ -251,7 +251,7 @@
     "entry_can_leave": false,
     "entry_last_rank": 39294,
     "entry_percentile_rank": 10,
-    "entry_rank": 41954,
+    "entry_rank": 35443,
     "featured_entry_ids": [],
     "has_cup": false,
     "id": 431167,
@@ -259,7 +259,7 @@
     "max_entries": null,
     "name": "Viaplay League",
     "rank": null,
-    "rank_count": 594138,
+    "rank_count": 594096,
     "scoring": "c",
     "short_name": "brd-viaplay",
     "start_event": 1
@@ -275,7 +275,7 @@
       "rank": 2,
       "rank_count": 8,
       "rank_sort": 2,
-      "total": 711
+      "total": 764
      },
      {
       "contest": null,
@@ -286,7 +286,7 @@
       "rank": 1,
       "rank_count": 8,
       "rank_sort": 1,
-      "total": 158
+      "total": 211
      }
     ],
     "admin_entry": 30422,
@@ -320,10 +320,10 @@
       "last_rank": 32471,
       "league_id": 2430021,
       "phase": 1,
-      "rank": 39426,
-      "rank_count": 11287408,
-      "rank_sort": 40257,
-      "total": 401
+      "rank": 32838,
+      "rank_count": 11286503,
+      "rank_sort": 33530,
+      "total": 454
      },
      {
       "contest": null,
@@ -331,10 +331,10 @@
       "last_rank": 1855,
       "league_id": 2430021,
       "phase": 5,
-      "rank": 3275,
-      "rank_count": 11287406,
-      "rank_sort": 3390,
-      "total": 158
+      "rank": 2848,
+      "rank_count": 11286495,
+      "rank_sort": 2970,
+      "total": 211
      }
     ],
     "admin_entry": null,
@@ -347,7 +347,7 @@
     "entry_can_leave": false,
     "entry_last_rank": 32471,
     "entry_percentile_rank": 1,
-    "entry_rank": 39426,
+    "entry_rank": 32838,
     "featured_entry_ids": [],
     "has_cup": false,
     "id": 2430021,
@@ -355,7 +355,7 @@
     "max_entries": null,
     "name": "Second Chance",
     "rank": null,
-    "rank_count": 11287408,
+    "rank_count": 11286503,
     "scoring": "c",
     "short_name": "sc",
     "start_event": 6
@@ -384,9 +384,9 @@
  "player_region_iso_code_short": "NO",
  "player_region_name": "Norway",
  "started_event": 1,
- "summary_event_points": 3,
- "summary_event_rank": 6526870,
- "summary_overall_points": 711,
- "summary_overall_rank": 433209,
+ "summary_event_points": 56,
+ "summary_event_rank": 2313614,
+ "summary_overall_points": 764,
+ "summary_overall_rank": 357887,
  "years_active": 8
 }
