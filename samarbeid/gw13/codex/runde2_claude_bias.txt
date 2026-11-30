@@ -1,0 +1,10 @@
+Mot A (R13-R19, felles FH18): nominell -> med skjevheter
+A                codex +0.00 -> +0.00 | repo_hybrid +0.00 -> +0.00
+B                codex +1.85 -> +2.07 | repo_hybrid +2.94 -> +2.94
+C                codex +2.86 -> +3.54 | repo_hybrid +4.00 -> +4.47
+Codex_Enkel_GW   codex +0.56 -> -0.45 | repo_hybrid +2.49 -> +1.56
+Codex_Barnes     codex +1.02 -> +1.49 | repo_hybrid +1.09 -> +1.56
+Selg_Odegaard    codex +2.55 -> +1.89 | repo_hybrid +4.19 -> +3.26
+Claude_P         codex -4.39 -> -1.06 | repo_hybrid +4.11 -> +3.18
+Gibbs-White - Barnes: codex -0.46 -> -1.94 | repo_hybrid +1.40 -> +0.00
+Kontroll C nominell: 428.85 / 481.59 (motor/alternativer_felles.csv: 428.85 / 481.59)

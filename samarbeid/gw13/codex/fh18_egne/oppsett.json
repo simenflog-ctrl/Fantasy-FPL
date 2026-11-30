@@ -1,0 +1,148 @@
+{
+  "runde": 13,
+  "horisont_til": 19,
+  "gratisbytter": 2,
+  "bank": 0.1,
+  "vekt_codex": 0.5,
+  "chips": {
+    "BB": [],
+    "FH": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
+  },
+  "fh_start": 18,
+  "maks_bytter": 4,
+  "alternativer": [
+    {
+      "navn": "Claude_P",
+      "ut": [
+        379,
+        427
+      ],
+      "inn": [
+        166,
+        40
+      ]
+    },
+    {
+      "navn": "Claude_P2",
+      "ut": [
+        379,
+        330
+      ],
+      "inn": [
+        166,
+        31
+      ]
+    },
+    {
+      "navn": "Claude_P3",
+      "ut": [
+        379
+      ],
+      "inn": [
+        166
+      ]
+    },
+    {
+      "navn": "Codex_Barnes",
+      "ut": [
+        427
+      ],
+      "inn": [
+        453
+      ]
+    },
+    {
+      "navn": "Codex_Wirtz",
+      "ut": [
+        427
+      ],
+      "inn": [
+        366
+      ]
+    },
+    {
+      "navn": "Codex_DH",
+      "ut": [
+        427
+      ],
+      "inn": [
+        236
+      ]
+    },
+    {
+      "navn": "Codex_Barnes_Silva",
+      "ut": [
+        427,
+        330
+      ],
+      "inn": [
+        453,
+        566
+      ]
+    },
+    {
+      "navn": "Codex_Barnes_DH",
+      "ut": [
+        427,
+        183
+      ],
+      "inn": [
+        453,
+        236
+      ]
+    },
+    {
+      "navn": "Codex_Barnes_Jackson",
+      "ut": [
+        427,
+        249
+      ],
+      "inn": [
+        453,
+        166
+      ]
+    },
+    {
+      "navn": "Codex_Odegaard",
+      "ut": [
+        15
+      ],
+      "inn": [
+        453
+      ]
+    },
+    {
+      "navn": "Codex_Odegaard_Rogers",
+      "ut": [
+        15,
+        427
+      ],
+      "inn": [
+        453,
+        40
+      ]
+    }
+  ],
+  "ft_folsomhet": [
+    1,
+    3
+  ],
+  "skadesim": {
+    "trekk": 0,
+    "rater": [
+      0.01,
+      0.02
+    ],
+    "fro": 7089878
+  },
+  "felles_chip": {
+    "FH": 18
+  }
+}

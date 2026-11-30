@@ -1,0 +1,68 @@
+{
+  "runde": 13,
+  "horisont_til": 19,
+  "gratisbytter": 2,
+  "bank": 0.1,
+  "vekt_codex": 0.5,
+  "chips": {
+    "BB": [],
+    "FH": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
+  },
+  "fh_start": 18,
+  "maks_bytter": 0,
+  "alternativer": [
+    {
+      "navn": "Behold_Odegaard",
+      "ut": [
+        330,
+        427
+      ],
+      "inn": [
+        453,
+        566
+      ]
+    },
+    {
+      "navn": "Enkel_GW",
+      "ut": [
+        427
+      ],
+      "inn": [
+        480
+      ]
+    },
+    {
+      "navn": "Selg_Odegaard",
+      "ut": [
+        15,
+        427
+      ],
+      "inn": [
+        453,
+        480
+      ]
+    }
+  ],
+  "ft_folsomhet": [
+    1,
+    3
+  ],
+  "skadesim": {
+    "trekk": 200,
+    "rater": [
+      0.01,
+      0.02
+    ],
+    "fro": 7089878
+  },
+  "felles_chip": {
+    "FH": 18
+  }
+}

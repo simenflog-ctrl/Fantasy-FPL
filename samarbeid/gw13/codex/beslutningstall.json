@@ -1,0 +1,410 @@
+{
+  "anbefalt_lag": {
+    "ut": [
+      "Bogle (LEE)",
+      "Mbeumo (MUN)"
+    ],
+    "inn": [
+      "Barnes (NEW)",
+      "Silva (BOU)"
+    ],
+    "elleve": [
+      "Tzolakis (HUL)",
+      "Gabriel (ARS)",
+      "Van Hecke (TOT)",
+      "Silva (BOU)",
+      "Tavernier (BOU)",
+      "Groß (BHA)",
+      "Rudoni (COV)",
+      "Barnes (NEW)",
+      "Barry (EVE)",
+      "Isak (LIV)",
+      "Haaland (MCI)"
+    ],
+    "benk": [
+      "Trafford (LEE)",
+      "Ødegaard (ARS)",
+      "De Cuyper (BHA)",
+      "Justin (LEE)"
+    ]
+  },
+  "bane": [
+    {
+      "gw": 13,
+      "chip": "",
+      "ut": [
+        "Bogle",
+        "Mbeumo"
+      ],
+      "inn": [
+        "Barnes",
+        "Silva"
+      ],
+      "FT_for": 2,
+      "FT_etter": 1,
+      "bank": 1.5,
+      "trekk": 0
+    },
+    {
+      "gw": 14,
+      "chip": "",
+      "ut": [
+        "Ødegaard"
+      ],
+      "inn": [
+        "Gibbs-White"
+      ],
+      "FT_for": 1,
+      "FT_etter": 1,
+      "bank": 0.4,
+      "trekk": 0
+    },
+    {
+      "gw": 15,
+      "chip": "",
+      "ut": [],
+      "inn": [],
+      "FT_for": 1,
+      "FT_etter": 2,
+      "bank": 0.4,
+      "trekk": 0
+    },
+    {
+      "gw": 16,
+      "chip": "",
+      "ut": [
+        "Van Hecke",
+        "Barnes"
+      ],
+      "inn": [
+        "Ødegaard",
+        "Konsa"
+      ],
+      "FT_for": 2,
+      "FT_etter": 1,
+      "bank": 0.0,
+      "trekk": 0
+    },
+    {
+      "gw": 17,
+      "chip": "",
+      "ut": [],
+      "inn": [],
+      "FT_for": 1,
+      "FT_etter": 2,
+      "bank": 0.0,
+      "trekk": 0
+    },
+    {
+      "gw": 18,
+      "chip": "FH",
+      "ut": [
+        "Ødegaard",
+        "Konsa",
+        "De Cuyper",
+        "Rudoni",
+        "Justin",
+        "Isak",
+        "Tzolakis"
+      ],
+      "inn": [
+        "Evanilson",
+        "Thomas",
+        "Leno",
+        "Diop",
+        "Slater",
+        "Muharemović",
+        "B.Fernandes"
+      ],
+      "FT_for": 2,
+      "FT_etter": 2,
+      "bank": 0.0,
+      "trekk": 0
+    },
+    {
+      "gw": 19,
+      "chip": "",
+      "ut": [
+        "Rudoni",
+        "Tzolakis"
+      ],
+      "inn": [
+        "Petrović",
+        "Gomez"
+      ],
+      "FT_for": 2,
+      "FT_etter": 1,
+      "bank": 0.0,
+      "trekk": 0
+    }
+  ],
+  "delta_nyC_gammelC": {
+    "codex_horisont": 0.30041496622595787,
+    "repo_hybrid_horisont": -0.18840508053096983,
+    "blend_horisont": 0.05600494284749402
+  },
+  "ft": [
+    {
+      "alternativ": "A",
+      "FT": "1",
+      "codex_horisont": "425.9966581655275",
+      "repo_hybrid_horisont": "477.58427473077666",
+      "blend_horisont": "451.7904664481521",
+      "poengtrekk_runde": "0"
+    },
+    {
+      "alternativ": "B",
+      "FT": "1",
+      "codex_horisont": "426.96090826666557",
+      "repo_hybrid_horisont": "479.3422394913359",
+      "blend_horisont": "453.1515738790007",
+      "poengtrekk_runde": "0"
+    },
+    {
+      "alternativ": "C",
+      "FT": "1",
+      "codex_horisont": "424.8518361967623",
+      "repo_hybrid_horisont": "477.5866367584274",
+      "blend_horisont": "451.21923647759485",
+      "poengtrekk_runde": "4"
+    },
+    {
+      "alternativ": "D3",
+      "FT": "1",
+      "codex_horisont": "421.4095151159354",
+      "repo_hybrid_horisont": "474.4811867842502",
+      "blend_horisont": "447.9453509500928",
+      "poengtrekk_runde": "8"
+    },
+    {
+      "alternativ": "A",
+      "FT": "3",
+      "codex_horisont": "426.01556546932045",
+      "repo_hybrid_horisont": "478.04052734103004",
+      "blend_horisont": "452.02804640517525",
+      "poengtrekk_runde": "0"
+    },
+    {
+      "alternativ": "B",
+      "FT": "3",
+      "codex_horisont": "427.84229807365045",
+      "repo_hybrid_horisont": "480.5265848747274",
+      "blend_horisont": "454.18444147418893",
+      "poengtrekk_runde": "0"
+    },
+    {
+      "alternativ": "C",
+      "FT": "3",
+      "codex_horisont": "428.8518361967623",
+      "repo_hybrid_horisont": "481.5866367584274",
+      "blend_horisont": "455.21923647759485",
+      "poengtrekk_runde": "0"
+    },
+    {
+      "alternativ": "D3",
+      "FT": "3",
+      "codex_horisont": "429.4095151159354",
+      "repo_hybrid_horisont": "482.4811867842502",
+      "blend_horisont": "455.9453509500928",
+      "poengtrekk_runde": "0"
+    }
+  ],
+  "FH_nyC": [
+    {
+      "bytter": "2",
+      "FH": "14",
+      "BB": "",
+      "codex": "428.9401161885127",
+      "repo_hybrid": "479.72105604551024",
+      "blend": "454.3305861170115"
+    },
+    {
+      "bytter": "2",
+      "FH": "15",
+      "BB": "",
+      "codex": "427.6506276217585",
+      "repo_hybrid": "480.09455681689514",
+      "blend": "453.8725922193268"
+    },
+    {
+      "bytter": "2",
+      "FH": "16",
+      "BB": "",
+      "codex": "427.2142289188706",
+      "repo_hybrid": "477.2465317022603",
+      "blend": "452.23038031056547"
+    },
+    {
+      "bytter": "2",
+      "FH": "17",
+      "BB": "",
+      "codex": "426.37494991909045",
+      "repo_hybrid": "478.3148877546995",
+      "blend": "452.344918836895"
+    },
+    {
+      "bytter": "2",
+      "FH": "18",
+      "BB": "",
+      "codex": "428.8518361967623",
+      "repo_hybrid": "481.5866367584274",
+      "blend": "455.21923647759485"
+    },
+    {
+      "bytter": "2",
+      "FH": "19",
+      "BB": "",
+      "codex": "427.91685480074295",
+      "repo_hybrid": "475.4672537266206",
+      "blend": "451.69205426368177"
+    }
+  ],
+  "captain": {
+    "original": [
+      {
+        "alternativ": "C",
+        "scenario": "original",
+        "id": "411",
+        "navn": "Haaland",
+        "vise": "Tavernier",
+        "p_spiller": "0.9435",
+        "codex": "5.920853",
+        "repo_hybrid": "7.689195",
+        "justering_codex": "0.0",
+        "justering_repo": "0.0",
+        "ekstrakopi_codex": "6.2204313115000005",
+        "ekstrakopi_repo": "8.0008743685",
+        "ekstrakopi_blend": "7.11065284"
+      },
+      {
+        "alternativ": "C",
+        "scenario": "original",
+        "id": "379",
+        "navn": "Isak",
+        "vise": "Haaland",
+        "p_spiller": "0.8865",
+        "codex": "5.338141",
+        "repo_hybrid": "4.8266",
+        "justering_codex": "0.0",
+        "justering_repo": "0.0",
+        "ekstrakopi_codex": "6.0101578155",
+        "ekstrakopi_repo": "5.6993236325000005",
+        "ekstrakopi_blend": "5.854740724000001"
+      },
+      {
+        "alternativ": "C",
+        "scenario": "original",
+        "id": "68",
+        "navn": "Tavernier",
+        "vise": "Haaland",
+        "p_spiller": "0.9435",
+        "codex": "5.302271",
+        "repo_hybrid": "5.516449",
+        "justering_codex": "0.0",
+        "justering_repo": "0.0",
+        "ekstrakopi_codex": "5.6367991945",
+        "ekstrakopi_repo": "5.950888517499999",
+        "ekstrakopi_blend": "5.793843856"
+      },
+      {
+        "alternativ": "C",
+        "scenario": "original",
+        "id": "112",
+        "navn": "Van Hecke",
+        "vise": "Haaland",
+        "p_spiller": "0.9435",
+        "codex": "4.551344",
+        "repo_hybrid": "5.287275",
+        "justering_codex": "0.0",
+        "justering_repo": "0.0",
+        "ekstrakopi_codex": "4.8858721945",
+        "ekstrakopi_repo": "5.7217145175",
+        "ekstrakopi_blend": "5.303793356"
+      }
+    ],
+    "kalibreringsfolsomhet": [
+      {
+        "alternativ": "C",
+        "scenario": "kalibreringsfolsomhet",
+        "id": "411",
+        "navn": "Haaland",
+        "vise": "Tavernier",
+        "p_spiller": "0.9435",
+        "codex": "5.920853",
+        "repo_hybrid": "7.689195",
+        "justering_codex": "0.0",
+        "justering_repo": "0.0",
+        "ekstrakopi_codex": "6.2452913115",
+        "ekstrakopi_repo": "8.0008743685",
+        "ekstrakopi_blend": "7.12308284"
+      },
+      {
+        "alternativ": "C",
+        "scenario": "kalibreringsfolsomhet",
+        "id": "68",
+        "navn": "Tavernier",
+        "vise": "Haaland",
+        "p_spiller": "0.9435",
+        "codex": "5.742271000000001",
+        "repo_hybrid": "5.516449",
+        "justering_codex": "0.44",
+        "justering_repo": "0.0",
+        "ekstrakopi_codex": "6.0767991945",
+        "ekstrakopi_repo": "5.950888517499999",
+        "ekstrakopi_blend": "6.013843855999999"
+      },
+      {
+        "alternativ": "C",
+        "scenario": "kalibreringsfolsomhet",
+        "id": "379",
+        "navn": "Isak",
+        "vise": "Haaland",
+        "p_spiller": "0.8865",
+        "codex": "5.338141",
+        "repo_hybrid": "4.8266",
+        "justering_codex": "0.0",
+        "justering_repo": "0.0",
+        "ekstrakopi_codex": "6.0101578155",
+        "ekstrakopi_repo": "5.6993236325000005",
+        "ekstrakopi_blend": "5.854740724000001"
+      },
+      {
+        "alternativ": "C",
+        "scenario": "kalibreringsfolsomhet",
+        "id": "453",
+        "navn": "Barnes",
+        "vise": "Haaland",
+        "p_spiller": "0.9435",
+        "codex": "5.1509540000000005",
+        "repo_hybrid": "5.079057",
+        "justering_codex": "0.44",
+        "justering_repo": "0.0",
+        "ekstrakopi_codex": "5.4854821945",
+        "ekstrakopi_repo": "5.513496517499999",
+        "ekstrakopi_blend": "5.499489356"
+      }
+    ]
+  },
+  "top_snitt": [
+    {
+      "navn": "Haaland",
+      "codex_snitt": 5.983269542754938,
+      "repo_snitt": 7.522259850082096
+    },
+    {
+      "navn": "B.Fernandes",
+      "codex_snitt": 4.593585549446134,
+      "repo_snitt": 6.308924514489476
+    },
+    {
+      "navn": "Isak",
+      "codex_snitt": 5.029415499022262,
+      "repo_snitt": 4.540573020651842
+    },
+    {
+      "navn": "Rogers",
+      "codex_snitt": 4.000269297369776,
+      "repo_snitt": 4.911381727001156
+    }
+  ]
+}

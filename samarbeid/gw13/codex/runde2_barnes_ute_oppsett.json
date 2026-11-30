@@ -1,0 +1,12 @@
+{
+  "FT": 2,
+  "FH": 18,
+  "skadesim": false,
+  "utestengt_fra_kjopsunivers": [
+    453
+  ],
+  "antall_lovlige": 5698,
+  "antall_baner": 197,
+  "antall_uttommende": 38,
+  "begrensning": "Alle enkeltbytter og par med salg bare Bogle/Mbeumo; tre_ft: alle ettbytteutvidelser av C som beholder Odegaard. Siling: topp 25 per poengsett i fire vinduer med Motor.approx, pluss alle enkeltbytter. Beste testede, ikke bevist globalt optimum. Utestengte spillere kan ikke kjopes i R13-R19."
+}

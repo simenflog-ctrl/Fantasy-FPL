@@ -1,0 +1,82 @@
+{
+  "kjopsunivers": 201,
+  "blokkerte": 177,
+  "ulovlige_kjop": [],
+  "under_halv_start": [
+    {
+      "id": 575,
+      "navn": "Yirenkyi",
+      "status": "d",
+      "chance": 75,
+      "p_start_R13": 0.4293,
+      "p_start_R14": 0.4293,
+      "pris": 4.7
+    }
+  ],
+  "retur": [
+    [
+      330,
+      14
+    ],
+    [
+      330,
+      15
+    ],
+    [
+      330,
+      16
+    ],
+    [
+      330,
+      17
+    ],
+    [
+      330,
+      18
+    ],
+    [
+      330,
+      19
+    ]
+  ],
+  "lagstyrke_kamper": {
+    "ARS": 11,
+    "COV": 11,
+    "HUL": 11,
+    "MUN": 11,
+    "EVE": 11,
+    "CRY": 11,
+    "IPS": 11,
+    "SUN": 11,
+    "NFO": 11,
+    "LEE": 11,
+    "BRE": 11,
+    "TOT": 11,
+    "BHA": 11,
+    "AVL": 11,
+    "MCI": 11,
+    "BOU": 11,
+    "NEW": 11,
+    "LIV": 11,
+    "FUL": 11,
+    "CHE": 11
+  },
+  "R12_finished": 0,
+  "R12_provisional": 10,
+  "repo_runder": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "repo_fallback": 1062,
+  "repo_R19_lik_codex": true,
+  "hash": {
+    "samarbeid/gw13/motor/input/player_matches.csv": "e0e6fb980b51db9a0a0dc5885d5062236db1a1867b6b320e5a64cc28284b09f9",
+    "samarbeid/gw13/motor/input/expected_points.csv": "f3a7bfb0339ae0018b2added1ea5d08393eb77f22aed8f7f9f8cbd6f439f1ca0",
+    "samarbeid/gw13/motor/oppsett.json": "2c6c7fb156a22648b71ced3905b3890e00ebec2efa9c9f9c190f565e38ab651f",
+    "samarbeid/gw13/claude/minutter_overstyring.csv": "aecc429796a9c065a3c527f40c67c7d74714d33db0e82d68a16adbabfeca9c8b"
+  }
+}

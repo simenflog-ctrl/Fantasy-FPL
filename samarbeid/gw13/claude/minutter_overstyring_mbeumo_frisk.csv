@@ -1,0 +1,2 @@
+id,lag,gw_fra,gw_til,faktor,p_start,forventede_min,kilde
+330,,14,19,,0.9,82,utestengt R13 (API status s til 5. des); startet alle 12 runder (API); tilbake R14 med vanlig spilletid (antakelse)

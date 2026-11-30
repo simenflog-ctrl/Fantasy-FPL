@@ -1,0 +1,20 @@
+[
+  {
+    "plan": "C",
+    "kortliste": "Behold_Odegaard",
+    "rader": 6,
+    "maks_avvik": 0.0
+  },
+  {
+    "plan": "Codex_Enkel_GW",
+    "kortliste": "Enkel_GW",
+    "rader": 6,
+    "maks_avvik": 0.0
+  },
+  {
+    "plan": "Selg_Odegaard",
+    "kortliste": "Selg_Odegaard",
+    "rader": 6,
+    "maks_avvik": 0.0
+  }
+]

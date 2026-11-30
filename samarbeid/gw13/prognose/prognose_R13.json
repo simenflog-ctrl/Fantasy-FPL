@@ -1,0 +1,337 @@
+{
+ "frosset_utc": "2026-11-30T20:18:11+00:00",
+ "frist_utc": "2026-12-01T18:30:00Z",
+ "data_hentet_utc": "2026-11-30T07:42:48Z",
+ "lag_id": 7089878,
+ "merknad": "Faste ellever og kaptein. Ingen autobytter. R14-R15 forutsetter samme ellever. Ingen chip i R13; FH planlagt R18. Poengsett fra ukemotoren (motor/spillerpoeng.csv): 'codex' og 'repo_hybrid' (repoets xP R13-18 skalert med motorens minutter; R19 = codex). Repoets poengfiler er bygget lokalt 30. nov (reserveløsning, se oppgaver.md).",
+ "planer": {
+  "anbefalt": {
+   "beskrivelse": "C: Bogle → Silva, Mbeumo → Barnes (2 gratisbytter); kaptein Haaland, vise Tavernier",
+   "bytter_inn": [
+    "Silva",
+    "Barnes"
+   ],
+   "bytter_ut": [
+    "Bogle",
+    "Mbeumo"
+   ],
+   "trekk": 0,
+   "bank": 1.5,
+   "chip": null,
+   "elleve": [
+    "Tzolakis",
+    "Gabriel",
+    "Van Hecke",
+    "Silva",
+    "Tavernier",
+    "Groß",
+    "Rudoni",
+    "Barnes",
+    "Barry",
+    "Isak",
+    "Haaland"
+   ],
+   "benk": [
+    "Trafford",
+    "Ødegaard",
+    "De Cuyper",
+    "Justin"
+   ],
+   "kaptein": "Haaland",
+   "visekaptein": "Tavernier",
+   "elleve_blanding_R13_maks": 53.61,
+   "elleve_blanding_R13": 53.61,
+   "forventet_codex": {
+    "R13": 57.13,
+    "R13_R15": 169.47
+   },
+   "spiller_xp_R13_codex": {
+    "Tzolakis": 4.07,
+    "Gabriel": 4.24,
+    "Van Hecke": 4.55,
+    "Silva": 4.24,
+    "Tavernier": 5.3,
+    "Groß": 4.02,
+    "Rudoni": 4.36,
+    "Barnes": 4.71,
+    "Barry": 4.45,
+    "Isak": 5.34,
+    "Haaland": 5.92,
+    "Trafford": 3.34,
+    "Ødegaard": 3.86,
+    "De Cuyper": 3.61,
+    "Justin": 3.24
+   },
+   "forventet_repo_hybrid": {
+    "R13": 63.71,
+    "R13_R15": 187.78
+   },
+   "spiller_xp_R13_repo_hybrid": {
+    "Tzolakis": 4.17,
+    "Gabriel": 5.2,
+    "Van Hecke": 5.29,
+    "Silva": 4.24,
+    "Tavernier": 5.52,
+    "Groß": 4.62,
+    "Rudoni": 5.08,
+    "Barnes": 5.08,
+    "Barry": 4.31,
+    "Isak": 4.83,
+    "Haaland": 7.69,
+    "Trafford": 2.93,
+    "Ødegaard": 4.38,
+    "De Cuyper": 3.83,
+    "Justin": 3.13
+   }
+  },
+  "rull": {
+   "beskrivelse": "Ingen bytter (plan A)",
+   "bytter_inn": [],
+   "bytter_ut": [],
+   "trekk": 0,
+   "bank": 0.1,
+   "chip": null,
+   "elleve": [
+    "Tzolakis",
+    "Gabriel",
+    "De Cuyper",
+    "Groß",
+    "Tavernier",
+    "Haaland",
+    "Barry",
+    "Isak",
+    "Ødegaard",
+    "Van Hecke",
+    "Rudoni"
+   ],
+   "benk": [
+    "Trafford",
+    "Mbeumo",
+    "Justin",
+    "Bogle"
+   ],
+   "kaptein": "Haaland",
+   "visekaptein": "Tavernier",
+   "elleve_blanding_R13_maks": 52.32,
+   "elleve_blanding_R13": 52.32,
+   "forventet_codex": {
+    "R13": 55.65,
+    "R13_R15": 167.06
+   },
+   "spiller_xp_R13_codex": {
+    "Tzolakis": 4.07,
+    "Gabriel": 4.24,
+    "De Cuyper": 3.61,
+    "Groß": 4.02,
+    "Tavernier": 5.3,
+    "Haaland": 5.92,
+    "Barry": 4.45,
+    "Isak": 5.34,
+    "Ødegaard": 3.86,
+    "Van Hecke": 4.55,
+    "Rudoni": 4.36,
+    "Trafford": 3.34,
+    "Mbeumo": 3.47,
+    "Justin": 3.24,
+    "Bogle": 0.0
+   },
+   "forventet_repo_hybrid": {
+    "R13": 62.6,
+    "R13_R15": 187.48
+   },
+   "spiller_xp_R13_repo_hybrid": {
+    "Tzolakis": 4.17,
+    "Gabriel": 5.2,
+    "De Cuyper": 3.83,
+    "Groß": 4.62,
+    "Tavernier": 5.52,
+    "Haaland": 7.69,
+    "Barry": 4.31,
+    "Isak": 4.83,
+    "Ødegaard": 4.38,
+    "Van Hecke": 5.29,
+    "Rudoni": 5.08,
+    "Trafford": 2.93,
+    "Mbeumo": 3.36,
+    "Justin": 3.13,
+    "Bogle": 0.0
+   }
+  },
+  "claude_P": {
+   "beskrivelse": "Claudes forslag P: Isak → N.Jackson, Mbeumo → Rogers",
+   "bytter_inn": [
+    "N.Jackson",
+    "Rogers"
+   ],
+   "bytter_ut": [
+    "Isak",
+    "Mbeumo"
+   ],
+   "trekk": 0,
+   "bank": 1.4,
+   "chip": null,
+   "elleve": [
+    "Tzolakis",
+    "Gabriel",
+    "De Cuyper",
+    "Groß",
+    "Tavernier",
+    "Haaland",
+    "Barry",
+    "Van Hecke",
+    "Rudoni",
+    "N.Jackson",
+    "Rogers"
+   ],
+   "benk": [
+    "Trafford",
+    "Ødegaard",
+    "Justin",
+    "Bogle"
+   ],
+   "kaptein": "Haaland",
+   "visekaptein": "Tavernier",
+   "elleve_blanding_R13_maks": 52.95,
+   "elleve_blanding_R13": 52.95,
+   "forventet_codex": {
+    "R13": 55.21,
+    "R13_R15": 164.84
+   },
+   "spiller_xp_R13_codex": {
+    "Tzolakis": 4.07,
+    "Gabriel": 4.24,
+    "De Cuyper": 3.61,
+    "Groß": 4.02,
+    "Tavernier": 5.3,
+    "Haaland": 5.92,
+    "Barry": 4.45,
+    "Van Hecke": 4.55,
+    "Rudoni": 4.36,
+    "N.Jackson": 4.22,
+    "Rogers": 4.54,
+    "Trafford": 3.34,
+    "Ødegaard": 3.86,
+    "Justin": 3.24,
+    "Bogle": 0.0
+   },
+   "forventet_repo_hybrid": {
+    "R13": 64.31,
+    "R13_R15": 190.54
+   },
+   "spiller_xp_R13_repo_hybrid": {
+    "Tzolakis": 4.17,
+    "Gabriel": 5.2,
+    "De Cuyper": 3.83,
+    "Groß": 4.62,
+    "Tavernier": 5.52,
+    "Haaland": 7.69,
+    "Barry": 4.31,
+    "Van Hecke": 5.29,
+    "Rudoni": 5.08,
+    "N.Jackson": 4.75,
+    "Rogers": 6.16,
+    "Trafford": 2.93,
+    "Ødegaard": 4.38,
+    "Justin": 3.13,
+    "Bogle": 0.0
+   }
+  },
+  "anbefalt_1FT": {
+   "beskrivelse": "Med bare ett gratisbytte: Mbeumo → Barnes",
+   "bytter_inn": [
+    "Barnes"
+   ],
+   "bytter_ut": [
+    "Mbeumo"
+   ],
+   "trekk": 0,
+   "bank": 1.8,
+   "chip": null,
+   "elleve": [
+    "Tzolakis",
+    "Gabriel",
+    "De Cuyper",
+    "Groß",
+    "Tavernier",
+    "Haaland",
+    "Barry",
+    "Isak",
+    "Van Hecke",
+    "Rudoni",
+    "Barnes"
+   ],
+   "benk": [
+    "Trafford",
+    "Ødegaard",
+    "Justin",
+    "Bogle"
+   ],
+   "kaptein": "Haaland",
+   "visekaptein": "Tavernier",
+   "elleve_blanding_R13_maks": 53.09,
+   "elleve_blanding_R13": 53.09,
+   "forventet_codex": {
+    "R13": 56.5,
+    "R13_R15": 168.79
+   },
+   "spiller_xp_R13_codex": {
+    "Tzolakis": 4.07,
+    "Gabriel": 4.24,
+    "De Cuyper": 3.61,
+    "Groß": 4.02,
+    "Tavernier": 5.3,
+    "Haaland": 5.92,
+    "Barry": 4.45,
+    "Isak": 5.34,
+    "Van Hecke": 4.55,
+    "Rudoni": 4.36,
+    "Barnes": 4.71,
+    "Trafford": 3.34,
+    "Ødegaard": 3.86,
+    "Justin": 3.24,
+    "Bogle": 0.0
+   },
+   "forventet_repo_hybrid": {
+    "R13": 63.3,
+    "R13_R15": 188.73
+   },
+   "spiller_xp_R13_repo_hybrid": {
+    "Tzolakis": 4.17,
+    "Gabriel": 5.2,
+    "De Cuyper": 3.83,
+    "Groß": 4.62,
+    "Tavernier": 5.52,
+    "Haaland": 7.69,
+    "Barry": 4.31,
+    "Isak": 4.83,
+    "Van Hecke": 5.29,
+    "Rudoni": 5.08,
+    "Barnes": 5.08,
+    "Trafford": 2.93,
+    "Ødegaard": 4.38,
+    "Justin": 3.13,
+    "Bogle": 0.0
+   }
+  }
+ },
+ "forventet_gevinst_anbefalt_minus_rull": {
+  "codex": {
+   "R13": 1.48,
+   "R13_R15": 2.41
+  },
+  "repo_hybrid": {
+   "R13": 1.11,
+   "R13_R15": 0.3
+  }
+ },
+ "forventet_gevinst_anbefalt_minus_claude_P": {
+  "codex": {
+   "R13": 1.92,
+   "R13_R15": 4.63
+  },
+  "repo_hybrid": {
+   "R13": -0.6,
+   "R13_R15": -2.76
+  }
+ }
+}

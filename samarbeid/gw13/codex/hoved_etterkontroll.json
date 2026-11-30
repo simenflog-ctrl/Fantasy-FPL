@@ -1,0 +1,60 @@
+{
+  "mappe": "/Users/simenflogstad/Documents/GitHub/Fantasy-FPL/samarbeid/gw13/motor",
+  "antall_planer": 8,
+  "maks_rundeavvik": 2.459782436403657e-06,
+  "maks_totalavvik": 6.758545623597456e-06,
+  "benk_under_halv": [
+    {
+      "alternativ": "A",
+      "gw": 13,
+      "id": 330,
+      "navn": "Bogle",
+      "p_start": "0.0",
+      "status": "s",
+      "opprinnelig_eid": 1,
+      "under_halv": 1
+    },
+    {
+      "alternativ": "B",
+      "gw": 13,
+      "id": 330,
+      "navn": "Bogle",
+      "p_start": "0.0",
+      "status": "s",
+      "opprinnelig_eid": 1,
+      "under_halv": 1
+    },
+    {
+      "alternativ": "C",
+      "gw": 13,
+      "id": 330,
+      "navn": "Bogle",
+      "p_start": "0.0",
+      "status": "s",
+      "opprinnelig_eid": 1,
+      "under_halv": 1
+    },
+    {
+      "alternativ": "Claude_P",
+      "gw": 13,
+      "id": 330,
+      "navn": "Bogle",
+      "p_start": "0.0",
+      "status": "s",
+      "opprinnelig_eid": 1,
+      "under_halv": 1
+    },
+    {
+      "alternativ": "Claude_P3",
+      "gw": 13,
+      "id": 330,
+      "navn": "Bogle",
+      "p_start": "0.0",
+      "status": "s",
+      "opprinnelig_eid": 1,
+      "under_halv": 1
+    }
+  ],
+  "kjop_med_blokkert_status": 0,
+  "sok_beste": "C"
+}

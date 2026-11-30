@@ -1,0 +1,40 @@
+{
+  "mappe": "/Users/simenflogstad/Documents/GitHub/Fantasy-FPL/samarbeid/gw13/codex/kortliste_skadesim",
+  "antall_planer": 4,
+  "maks_rundeavvik": 1.6721192395152684e-06,
+  "maks_totalavvik": 6.340629283840826e-06,
+  "benk_under_halv": [
+    {
+      "alternativ": "A",
+      "gw": 13,
+      "id": 330,
+      "navn": "Bogle",
+      "p_start": "0.0",
+      "status": "s",
+      "opprinnelig_eid": 1,
+      "under_halv": 1
+    },
+    {
+      "alternativ": "Enkel_GW",
+      "gw": 13,
+      "id": 330,
+      "navn": "Bogle",
+      "p_start": "0.0",
+      "status": "s",
+      "opprinnelig_eid": 1,
+      "under_halv": 1
+    },
+    {
+      "alternativ": "Selg_Odegaard",
+      "gw": 13,
+      "id": 330,
+      "navn": "Bogle",
+      "p_start": "0.0",
+      "status": "s",
+      "opprinnelig_eid": 1,
+      "under_halv": 1
+    }
+  ],
+  "kjop_med_blokkert_status": 0,
+  "sok_beste": "A"
+}

@@ -166,5 +166,5 @@ visekaptein, benk, åttesrundersplan, begrunnelse mot alternativene, forventet g
 | Triple Captain 1 | Brukt R3 | – |
 | Wildcard 1 | Brukt R9 | – |
 | Bench Boost 1 | Brukt R11 (bekreftet i `entry_history`) | – |
-| Free Hit 1 | Tilgjengelig, utløper etter R19 | R15 (planleggingsdato fra gw12; R13 like god i repo-settet), eller blank runde |
+| Free Hit 1 | Tilgjengelig, utløper etter R19 | R18 (planleggingsdato fra gw13; R14 nesten like god i codex-settet, men FH i inneværende runde er ikke bygget i motoren), eller blank runde |
 | Andre halvdel | Nytt sett WC/FH/BB/TC fra R20 | – |

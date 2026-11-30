@@ -1,0 +1,4 @@
+id,navn_frisk,lag_frisk,gw,p_start_frisk,forventede_min_frisk,retur_frisk,kilde_frisk,navn_base,lag_base,p_start_base,forventede_min_base,retur_base,kilde_base
+427,Mbeumo,MUN,13,0.7822,74.73,0,Modell: vektede starter R1-R12 + prior; egne min/start,Mbeumo,MUN,0.6,55.0,0,Modell: vektede starter R1-R12 + prior; egne min/start; 21 min som starter R11 og innbytter 45 min R12 (API); status a uten nyhet; ukjent årsak (antakelse)
+427,Mbeumo,MUN,14,0.7822,74.73,0,Modell: vektede starter R1-R12 + prior; egne min/start,Mbeumo,MUN,0.8,70.0,0,Modell: vektede starter R1-R12 + prior; egne min/start; gradvis tilbake til fast plass (antakelse)
+427,Mbeumo,MUN,15,0.7822,74.73,0,Modell: vektede starter R1-R12 + prior; egne min/start,Mbeumo,MUN,0.8,70.0,0,Modell: vektede starter R1-R12 + prior; egne min/start; gradvis tilbake til fast plass (antakelse)
