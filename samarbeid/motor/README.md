@@ -37,6 +37,7 @@ Mal: `tester/gw10_oppsett.json`. Feltene:
 | `alternativer` | Claudes egne forslag: `[{"navn": "...", "ut": [id, ...], "inn": [id, ...]}]`. Bruk spiller-ID; navn godtas bare når de er entydige. |
 | `felles_chip` | `{"BB": runde, "FH": runde}` som alle alternativer sammenlignes på. Standard: beste fra rutenettet. FH kan ikke være inneværende runde (Free Hit nå er et eget alternativ). |
 | `ft_folsomhet` | Liste over andre antall gratisbytter som skal testes, f.eks. `[1, 2, 3]`. Med Free Hit nå: ikke 0. |
+| `behold` | Spiller-ID-er byttepolitikken ikke selger i senere runder så lenge de er tilgjengelige, f.eks. `[15]` for Ødegaard-regelen (`samarbeid/modell/motorpunkter-r13.md`). Søket og egne alternativer kan fortsatt selge dem nå, Free Hit-lag kan stå over dem, og i en skadeverden kan de selges når de er ute. Standard: ingen, og da er alle tall som før. |
 | `skadesim` | `{"trekk": 200, "rater": [0.01, 0.02], "fro": 7089878}`. `trekk: 0` slår den av. |
 | `input_mappe`, `sesong` | Bare for tester og historiske kjøringer. |
 
@@ -154,6 +155,7 @@ python -m pytest tester -q -p no:cacheprovider --langsom    # + ca. 4 min
 - `test_oppsett.py`: ugyldige oppsett og chipkombinasjoner skal stoppes (Codex' funn F1–F12).
 - `test_fh_naa.py`: Free Hit nå. Etter runden skal banen være lik rull med ett gratisbytte mindre (samme tilstand, ulik
   kodegren); de andre planenes tall skal være uendret; ulovlige kombinasjoner stoppes; alle sammenligningstabellene har planen.
+- `test_behold.py`: `behold` (spillere byttepolitikken ikke selger senere).
 
 **Endrer du noe i `poeng.py`, `lag.py` eller `motor.py`, skal `test_gw10.py` fortsatt bestå.** Skal tallene endres med vilje
 (en modellendring), krever det forhåndsregistrering i `samarbeid/modell/`, og fasiten byttes da til en ny frossen uke.

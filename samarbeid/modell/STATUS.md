@@ -34,7 +34,8 @@ Plan og forhåndsregistrering: `plan-v2.md`. Bruksanvisning: `samarbeid/motor/RE
 over; logg `claude/pytest-langsom-d428750.log`).
 1. desember, med Free Hit nå og rettingene etter Codex' kontroll (b2c1987): **84 av 84 bestått** med `--langsom` (277 s;
 standardkjøringen 82 bestått, 2 hoppet over; logg `fh-naa/pytest-langsom.log`). 18 nye tester (`test_fh_naa.py` og
-`test_oppsett.py`); tallene under er uendret.
+`test_oppsett.py`); tallene under er uendret. Med `behold` (motorpunkt 3 fra R13): **88 av 88** (282 s; standardkjøringen 86
+bestått, 2 hoppet over; logg `fh-naa/pytest-langsom-behold.log`).
 
 | Krav i plan-v2 del B | Resultat |
 |---|---|
@@ -194,6 +195,10 @@ rutinen for R12 og ikke krever en ny søkealgoritme først. Derfor i tre trinn:
    **Gjenstår:** Wildcard og Triple Captain trengs **før R20** (nytt chipsett), hver med egen syntetisk test.
    `ny_tropp(fh=False)` er wildcard-grenen fra gw09/gw10; den er flyttet, men ikke brukt eller testet.
 5. Når den første dobbeltrunden er annonsert: minutter per kamp i overstyringsfilen (i dag like for begge kampene).
+6. **Motorpunktene fra R13** (`gw13/oppgaver.md`), 1. desember på samme gren, se `motorpunkter-r13.md`: Ødegaard-regelen i senere
+   bytter er løst med valgfri `behold` i oppsettet (uten den er tallene som før; 4 tester). Lagstyrken med foreløpige kamper og
+   kjøpsuniversets grense for tvilsomme spillere er **ikke endret**: begge endrer tall for gyldige planer og er modellvalg; forslag
+   til forhåndsregistrering står i notatet, og Simen velger.
 
 ### Nøyaktig neste steg for en ny økt
 
@@ -203,7 +208,7 @@ export PATH=/Users/simenflogstad/opt/anaconda3/bin:$PATH PYTHONDONTWRITEBYTECODE
 # gw10-fasiten trenger rådata som ikke ligger i git:
 cp -R /Users/simenflogstad/Documents/GitHub/Fantasy-FPL/samarbeid/gw10/data/element_summary samarbeid/gw10/data/
 (cd samarbeid/motor && python -m pytest tester -q -p no:cacheprovider)     # 64 bestått, 2 hoppet over på main (siden d428750);
-                                                                           # 82 og 2 med Free Hit nå (grenen fra 1. des)
+                                                                           # 86 og 2 på grenen fra 1. des (Free Hit nå, behold)
 ```
 
 Motoren er godkjent (punkt 1) og flettet (punkt 3). Free Hit nå (punkt 4) er bygget, men ikke flettet; Simen bestemmer fletting

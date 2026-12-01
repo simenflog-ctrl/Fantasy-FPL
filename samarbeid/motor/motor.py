@@ -33,7 +33,7 @@ def per_navn(v, navn):
 
 
 class Motor:
-    def __init__(self, u, pr, ft=2, vekt=.5, bb_runder=None, fh_runder=None, fh_start=None, tmp=None):
+    def __init__(self, u, pr, ft=2, vekt=.5, bb_runder=None, fh_runder=None, fh_start=None, tmp=None, behold=None):
         """u: Uke. pr: resultat fra poeng.prognose. ft: gratisbytter nå.
 
         bb_runder / fh_runder: runder der chipen lovlig kan brukes (tom liste = ikke tilgjengelig), alle i horisonten.
@@ -41,6 +41,9 @@ class Motor:
         (Free Hit nå, se modulteksten og `bane`); den kommer da i tillegg til planene, den endrer ikke tallene deres.
         fh_start: FH-runden som antas mens byttekandidater lages og rangeres (rutenettet finner den beste etterpå).
                   Aldri inneværende runde: kandidatene har bytter nå. Standard: første tilgjengelige runde etter den.
+        behold: spiller-ID-er byttepolitikken ikke selger i senere runder så lenge de er tilgjengelige (Ødegaard-regelen,
+                motorpunkt 3 fra R13). Søket og Claudes alternativer kan selge dem nå. Standard: ingen, og da er tallene
+                de samme som før.
         """
         # Samme grenser som kjor.kontroller_oppsett, slik at direkte bruk av Motor heller ikke regner stille på
         # ugyldige verdier (Codex' kontroll 21. nov, F1, F2 og F7).
@@ -77,6 +80,9 @@ class Motor:
         self.TEMPLATES = []
         self.MALER_NAA = []
         self.tmp = tmp or tempfile.gettempdir()
+        ukjent = [p for p in (behold or []) if heltall(p) is None or heltall(p) not in u.ix]
+        assert not ukjent, 'behold: ukjente spiller-ID-er %s' % ukjent
+        self.BEHOLD = frozenset(u.ix[heltall(p)] for p in (behold or []))
 
     # ------------------------------------------------------------ små hjelpere
 
@@ -207,7 +213,9 @@ class Motor:
         for _ in range(min(5, ft + 1)):
             ps = self.pools(pred, cols, avail)
             liquid = int(cash + sv[s].sum())
-            nn = self.neighbors(s, ps, sv, liquid)
+            # behold: selges ikke så lenge de er i troppen og tilgjengelige (i en skadeverden kan de selges når de er ute).
+            vern = [i for i in self.BEHOLD if i in s and avail[i]]
+            nn = self.beholder(self.neighbors(s, ps, sv, liquid), vern)
             if not len(nn):
                 break
             ap = self.approx(nn, pred, pp, cols)
@@ -221,7 +229,7 @@ class Motor:
                             extra.append(q)
                 if extra:
                     nn = np.concatenate([nn, np.array(extra)])
-            nn = np.unique(nn, axis=0)
+            nn = self.beholder(np.unique(nn, axis=0), vern)
             ap = self.approx(nn, pred, pp, cols)
             counts = np.array([len(set(q) - set(s)) for q in nn])
             valid = counts <= ft - n + 1
@@ -249,6 +257,11 @@ class Motor:
             if paid:
                 break
         return s, sv, cash, n, hits
+
+    @staticmethod
+    def beholder(nn, vern):
+        """Troppene i nn som har med alle spillerne i vern (uendret når vern er tom)."""
+        return nn[np.isin(nn, vern).sum(axis=1) == len(vern)] if vern and len(nn) else nn
 
     def ny_tropp(self, g, s, sv, cash, pred, pp, avail, fh=False, ban=None, keep=None):
         """Bygg en helt ny tropp i runde g. fh=True: Free Hit (bare runde g teller). (gw10: `renew`)

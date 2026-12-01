@@ -73,7 +73,7 @@ codex er liten fordi troppen fra wildcarden i R9 alt er nær codex-optimal i R13
 Troppen etter R13-byttene (Bogle → Silva, Mbeumo → Barnes), 1 gratisbytte, bank 1,5, `"FH": [14, ..., 19]`, `fh_start` 18,
 `ft_folsomhet` [2]. Dataene er fra 30. november (R13 er ikke spilt), og overstyringen for Mbeumo i R13 er fjernet. **Dette er en
 demonstrasjon av motoren, ikke et beslutningsgrunnlag for R14.** 283 s; kjørt på nytt med rettingene i b2c1987 med byte-like
-filer (startroppen ble ikke kontrollert: kopien har ingen `picks_gw13.json`).
+filer (starttroppen ble ikke kontrollert: kopien har ingen `picks_gw13.json`).
 
 | Plan (R14–R19, codex / repo_hybrid) | R14 | Horisont | Blanding | Paret mot A, 2 % nye fravær |
 |---|---|---|---|---|
@@ -88,6 +88,9 @@ filer (startroppen ble ikke kontrollert: kopien har ingen `picks_gw13.json`).
 - Etter runden: tilbake til dagens tropp med 1 gratisbytte og bank 1,5 i R15.
 - I rutenettet er FH14 beste FH-runde for rull (389,97 mot 388,03 for FH18), men beste celle er B med FH18 (390,90). Poengsettene
   er uenige om B mot A_FH14 (−0,06 / +1,92), og B selger Ødegaard. Hvordan dette slår ut, avgjøres i R14-analysen med ferske data.
+- Både A og A_FH14 selger Ødegaard i R15 i motorens bane. Med Ødegaard-regelen håndhevet (`"behold": [15]`, nytt valg i
+  oppsettet, `../motorpunkter-r13.md`) blir A_FH14 366,19 / 409,09 og A 365,78 / 408,98, og B mot A_FH14 +1,91 / +4,61
+  (`c-r14-behold-odegaard/`).
 
 ## Bruk i R14-analysen
 

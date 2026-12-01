@@ -76,6 +76,9 @@ def kontroller_oppsett(o, uke_mappe=None):
         vekt_ok = False
     if not vekt_ok:
         feil.append('vekt_codex må være et tall i [0, 1], ikke %r' % (vekt,))
+    for p in o.get('behold') or []:
+        if heltall(p) is None or heltall(p) <= 0:
+            feil.append('behold: %r er ikke en spiller-ID' % (p,))
     if heltall(o.get('maks_bytter', 4)) is None or heltall(o.get('maks_bytter', 4)) < 0:
         feil.append('maks_bytter må være et heltall >= 0')
     h = o.get('horisont_til')
@@ -229,7 +232,7 @@ def kjor(uke_mappe, ut=None, bare_poeng=False, uten_skadesim=False, oppsett=None
     # 2. Standardanalyse: søk, rutenett, A-D, E, F, G
     chips = o.get('chips', {})
     m = Motor(u, pr, ft=o['gratisbytter'], vekt=vekt, bb_runder=chips.get('BB'), fh_runder=chips.get('FH'),
-              fh_start=o.get('fh_start'), tmp=ut)
+              fh_start=o.get('fh_start'), tmp=ut, behold=o.get('behold'))
     res = m.standardanalyse(maks_bytter=int(o.get('maks_bytter', 4)), logg=logg)
     skriv_csv(ut / 'alternativer.csv', res['alternativer'])
     skriv_csv(ut / 'byttesok.csv', res['byttesok'])
@@ -273,7 +276,8 @@ def kjor(uke_mappe, ut=None, bare_poeng=False, uten_skadesim=False, oppsett=None
     kontroll.update(valg=res['valg'], BB=res['bb'], FH=res['fh'], FH_rutenett_beste=res['fh_beste'],
                     FH_naa=dict(navn=m.FH_NAA, runde=m.g0, BB=bbs[m.FH_NAA], starttropp=starttropp,
                                 kjopsunivers=len(m.UI_NAA)) if m.FH_NAA else None,
-                    felles_BB=bb, felles_FH=fh, alternativer=list(tropper), maks_avvik_gjenregning=avvik)
+                    felles_BB=bb, felles_FH=fh, alternativer=list(tropper), behold=list(o.get('behold') or []),
+                    maks_avvik_gjenregning=avvik)
 
     # 4. Paret skadesimulering på de samme troppene og chipdatoene. Uten tilgjengelig Bench Boost sammenlignes totalene
     #    uten BB; før 21. nov ble simuleringen da hoppet over uten melding (Codex' kontroll, F6).
