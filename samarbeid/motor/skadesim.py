@@ -9,6 +9,8 @@ Kampflaks og modellfeil er IKKE med: spredningen her er spredning i forventede p
 """
 import numpy as np
 
+from motor import per_navn
+
 BLOKK = 100     # verdener trekkes i blokker på 100, så tidligere verdener gjenskapes når flere legges til
 
 
@@ -35,10 +37,11 @@ def verden(U, varighet, rate):
 
 
 def simuler_raa(motor, tropper, fh, rate, trekk, fro, logg=None):
-    """Kjør alle tropper gjennom de samme verdenene.
+    """Kjør alle tropper gjennom de samme verdenene. fh: én FH-runde (eller None) for alle, eller {navn: runde}.
 
     Returnerer {navn: array (trekk, H + 1, 2)}: rad t < H er totalen med Bench Boost i runde g0 + t (`alle_BB`),
     og siste rad (indeks H) er totalen uten Bench Boost.
+    Free Hit nå rammes ikke i inneværende runde (nye fravær starter i runde to), men byttene etterpå gjør det.
     """
     U, D = trekk_verdener(motor.N, motor.H, trekk, fro)
     motor.lag_maler()
@@ -46,7 +49,7 @@ def simuler_raa(motor, tropper, fh, rate, trekk, fro, logg=None):
     for d in range(trekk):
         w = verden(U[d], D[d], rate)
         for k, s in tropper.items():
-            p = motor.bane(s, fh=fh, world=w, record=False)
+            p = motor.bane(s, fh=per_navn(fh, k), world=w, record=False)
             ut[k].append(p['alle_BB'] + [p['total_uten_BB']])
         if logg and (d + 1) % 20 == 0:
             logg('Skadesim rate %.2f: %d / %d' % (rate, d + 1, trekk))
@@ -58,22 +61,23 @@ def simuler(motor, tropper, bb, fh, rater=(.01, .02), trekk=200, fro=7089878, re
 
     bb: Bench Boost-runden, eller None når BB ikke er tilgjengelig (da sammenlignes totalene uten BB; før 21. nov
         ble simuleringen da hoppet over uten melding, Codex' kontroll F6).
+    bb, fh: én runde for alle, eller {navn: runde} fra `Motor.chipdatoer` (Free Hit nå har FH i inneværende runde).
     referanse: navnet på alternativet de andre sammenlignes mot (standard: det første, normalt «A» = rull).
     """
     navn = list(tropper)
     referanse = referanse or navn[0]
-    col = motor.H if bb is None else bb - motor.g0
     sett = ['codex', 'repo_hybrid', 'blend']
     trials, sim, par = [], [], []
     for rate in rater:
         raa = simuler_raa(motor, tropper, fh, rate, trekk, fro, logg)
         res = {}
         for k in navn:
-            v = raa[k][:, col, :]
+            bbk, fhk = per_navn(bb, k), per_navn(fh, k)
+            v = raa[k][:, motor.H if bbk is None else bbk - motor.g0, :]
             res[k] = np.column_stack([v[:, 0], v[:, 1], motor.bland([v[:, 0], v[:, 1]])])
             for d in range(trekk):
-                trials.append(dict(p=rate, verden=d, alternativ=k, BB=bb if bb is not None else '',
-                                   FH=fh if fh is not None else '', codex=res[k][d, 0],
+                trials.append(dict(p=rate, verden=d, alternativ=k, BB=bbk if bbk is not None else '',
+                                   FH=fhk if fhk is not None else '', codex=res[k][d, 0],
                                    repo_hybrid=res[k][d, 1], blend=res[k][d, 2]))
         ref = res[referanse]
         for k in navn:
