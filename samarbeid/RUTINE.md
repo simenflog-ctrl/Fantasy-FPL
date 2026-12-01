@@ -85,7 +85,8 @@ Verifiser og skriv `grunnlag.md`:
    `claude/minutter_overstyring.csv` (format og regler i `samarbeid/motor/README.md`; `kilde` på hver rad).
 2. `claude/forslag.md` (eget forslag med enkel kontrollregning), ferdig **før** motorens tall leses. Notér klokkeslett.
 3. `motor/oppsett.json`: `runde`, `gratisbytter`, `bank` (oppgis hvis Simen har byttet etter forrige frist), `chips` (lovlige runder
-   innenfor horisonten; Free Hit kan ikke stå i inneværende runde), `fh_start`, Claudes forslag som `alternativer` (spiller-ID), `ft_folsomhet` med
+   innenfor horisonten, også inneværende runde når Free Hit er tilgjengelig: da regner motoren Free Hit nå som eget alternativ
+   `A_FH<runde>`, se «Free Hit nå» i motorens README), `fh_start` (en senere runde), Claudes forslag som `alternativer` (spiller-ID), `ft_folsomhet` med
    FT−1 og FT+1 (innenfor 1–5), og `skadesim`.
 4. Frys repoets poengfiler én gang: `python samarbeid/motor/kjor.py samarbeid/gwNN --frys`
    (Anaconda: `export PATH=/Users/simenflogstad/opt/anaconda3/bin:$PATH PYTHONDONTWRITEBYTECODE=1`).
@@ -114,7 +115,8 @@ modellskript. Stopper Codex på bruksgrensen før motoren er kjørt, kjører Cla
   aldri endret motorkode. Uenighet avgjøres med beregninger, ikke enighet.
 - Alternativer sammenlignes i `motor/alternativer_felles.csv` (samme BB- og FH-runde for alle), ikke i `alternativer.csv`.
 - `fh_start` styrer hvilke kandidater søket finner (R11). Er rutenettets beste FH-runde en annen enn `fh_start`, kjøres motoren
-  på nytt med `fh_start` lik den før beslutningen.
+  på nytt med `fh_start` lik den før beslutningen. Det gjelder `FH` i `motor/kontroll.json` (beste runde planene med bytter nå
+  kan bruke); Free Hit nå (`A_FH<runde>`, `FH_rutenett_beste`) krever ingen ny kjøring.
 - Faste kontroller som avslørte feil i gw08:
   - Toppspillernes nivå (Haaland, Fernandes) mot observert snitt og repoets `data/derived/expected_points.csv`.
   - Kjøpsuniverset: ingen status `u`/`n`/`i`/0 %, benkespillere med p_start ≥ 0,5.
@@ -166,5 +168,5 @@ visekaptein, benk, åttesrundersplan, begrunnelse mot alternativene, forventet g
 | Triple Captain 1 | Brukt R3 | – |
 | Wildcard 1 | Brukt R9 | – |
 | Bench Boost 1 | Brukt R11 (bekreftet i `entry_history`) | – |
-| Free Hit 1 | Tilgjengelig, utløper etter R19 | R18 (planleggingsdato fra gw13; R14 nesten like god i codex-settet, men FH i inneværende runde er ikke bygget i motoren), eller blank runde |
+| Free Hit 1 | Tilgjengelig, utløper etter R19 | R18 (planleggingsdato fra gw13; R14 nesten like god i codex-settet; FH i inneværende runde er bygget i motoren 1. des, så R14-analysen regner FH14 som `A_FH14`), eller blank runde |
 | Andre halvdel | Nytt sett WC/FH/BB/TC fra R20 | – |

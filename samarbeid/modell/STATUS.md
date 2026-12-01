@@ -1,10 +1,12 @@
-# Status modellarbeid (27. november 2026)
+# Status modellarbeid (1. desember 2026)
 
 To spor. **Ukemotoren** (nytt, øverst) er det som gjelder nå. Repo-modellens P1/P2 (nederst) er parkert.
 
 Motoren, denne mappen og ny `RUTINE.md` ble flettet til `main` 27. november, etter R12-fristen. Fra R13 regnes uken med
 motoren. Utviklingsgrenen `ukemotor-fletting` har i tillegg `modellforbedring` (endringer i `src/`), som ikke er flettet.
 R11 og R12 ble regnet på gammel måte fra `main`, R11 med motoren som prøvekjøring ved siden av (`samarbeid/gw11/motor/`).
+**1. desember:** Free Hit i inneværende runde er bygget på grenen `claude/xenodochial-swartz-6de304` (punkt 4 under; rapport
+`fh-naa/rapport.md`). Ikke flettet til `main` ennå: venter på Simens ja etter R13-fristen.
 
 ## Ukemotoren (`samarbeid/motor/`)
 
@@ -17,6 +19,7 @@ Plan og forhåndsregistrering: `plan-v2.md`. Bruksanvisning: `samarbeid/motor/RE
 | `uke.py`, `poeng.py` | Innlesing, lagstyrke, minuttabell med overstyringsfil, `codex` og `repo_hybrid`. Dobbel og blank runde håndtert. | bestått |
 | `lag.py` | Eksakte autobytter, kaptein/vise, valg av ellever. | bestått |
 | `motor.py` | Byttesøk, byttepolitikk, Free Hit, eierbane, rutenett BB × FH, kapteintabell, felles chipdatoer. | bestått |
+| `motor.py`, `skadesim.py`, `kjor.py` | Free Hit i inneværende runde (`A_FH<runde>`), chipdatoer per alternativ (1. des, ikke flettet). | bestått |
 | `skadesim.py` | Paret skadesimulering. | bestått |
 | `kjor.py` | Kommandolinje som skriver alle utdatafiler. | bestått |
 | `historikk.py` | Historisk måling av poengsettene. | kjørt, se under |
@@ -29,6 +32,8 @@ Plan og forhåndsregistrering: `plan-v2.md`. Bruksanvisning: `samarbeid/motor/RE
 75 s; logg `claude/pytest-langsom-4ed2cbc.log`). Tallene under er uendret: rettingene stopper bare ugyldige oppsett.
 23. november, etter F3 og F7 i d428750: **66 av 66 bestått** med `--langsom` (245 s; standardkjøringen 64 bestått, 2 hoppet
 over; logg `claude/pytest-langsom-d428750.log`).
+1. desember, med Free Hit nå (1f9ce9b): **81 av 81 bestått** med `--langsom` (263 s; standardkjøringen 79 bestått, 2 hoppet over;
+logg `fh-naa/pytest-langsom.log`). 15 nye tester (`test_fh_naa.py` og `test_oppsett.py`); tallene under er uendret.
 
 | Krav i plan-v2 del B | Resultat |
 |---|---|
@@ -178,11 +183,15 @@ rutinen for R12 og ikke krever en ny søkealgoritme først. Derfor i tre trinn:
    **Merk:** `ukemotor-fletting` inneholder også `modellforbedring` (endringer i `src/`, bak flagg som står av), som ikke skal til
    `main`. Motoren selv bruker ikke `src/`; bare `historikk.py` (`src/eval_engine.py`) og P1/P2-skriptene i `modell/codex/` gjør det,
    så de virker ikke fra `main` før `modellforbedring` eventuelt flettes.
-4. **Free Hit i inneværende runde haster mer enn resten av chipene.** Free Hit 1 kan brukes til og med R19, og planleggingsdatoen er
-   R15. Verken gw10-, gw11-skriptene eller motoren regner FH i den runden beslutningen gjelder, så motoren må kunne det **før
-   analysen for den runden FH faktisk vurderes nå** (senest R15, torsdag 10. desember). Wildcard og Triple Captain trengs
-   **før R20** (nytt chipsett). Hver med egen syntetisk test. `ny_tropp(fh=False)` er wildcard-grenen fra gw09/gw10; den er
-   flyttet, men ikke brukt eller testet.
+4. **Free Hit i inneværende runde: bygget 1. desember** på grenen `claude/xenodochial-swartz-6de304`, før R14-analysen (frist
+   lørdag 5. des 11:00 UTC; i R13 var FH14 nesten like god som FH18). **Ikke flettet til `main`**: venter på Simens ja etter
+   R13-fristen. Står inneværende runde i `chips.FH`, regner motoren planen `A_FH<runde>` (eget lag for runden, deretter tilbake til
+   dagens tropp med samme gratisbytter) i rutenettet, `alternativer_felles.csv`, `chiprutenett*.csv`, `ft_folsomhet.csv` og
+   skadesimuleringen; tallene for de andre planene er uendret. Rapport med tester og to prøvekjøringer på R13-dataene:
+   `fh-naa/rapport.md`; Codex' kontroll: `codex/fh-naa-kontroll.md`. Antakelse: gratisbyttene står uendret gjennom en
+   Free Hit-runde (som motoren alltid har regnet; FPL-regelen er ikke verifisert).
+   **Gjenstår:** Wildcard og Triple Captain trengs **før R20** (nytt chipsett), hver med egen syntetisk test.
+   `ny_tropp(fh=False)` er wildcard-grenen fra gw09/gw10; den er flyttet, men ikke brukt eller testet.
 5. Når den første dobbeltrunden er annonsert: minutter per kamp i overstyringsfilen (i dag like for begge kampene).
 
 ### Nøyaktig neste steg for en ny økt
@@ -192,10 +201,12 @@ cd <repo>   # main (motoren ble flettet 27. november)
 export PATH=/Users/simenflogstad/opt/anaconda3/bin:$PATH PYTHONDONTWRITEBYTECODE=1
 # gw10-fasiten trenger rådata som ikke ligger i git:
 cp -R /Users/simenflogstad/Documents/GitHub/Fantasy-FPL/samarbeid/gw10/data/element_summary samarbeid/gw10/data/
-(cd samarbeid/motor && python -m pytest tester -q -p no:cacheprovider)     # skal gi 64 bestått, 2 hoppet over (siden d428750)
+(cd samarbeid/motor && python -m pytest tester -q -p no:cacheprovider)     # 64 bestått, 2 hoppet over på main (siden d428750);
+                                                                           # 79 og 2 med Free Hit nå (grenen fra 1. des)
 ```
 
-Motoren er godkjent (punkt 1) og flettet (punkt 3). Neste modellarbeid er punkt 4: Free Hit i inneværende runde, før R15.
+Motoren er godkjent (punkt 1) og flettet (punkt 3). Free Hit nå (punkt 4) er bygget, men ikke flettet; Simen bestemmer fletting
+etter R13-fristen. Neste modellarbeid er Wildcard og Triple Captain før R20.
 Oppsettet for en ny uke er forrige ukes `motor/oppsett.json`, første gang `samarbeid/gw11/motor/oppsett.json` (kopier og endre
 runde, gratisbytter, bank, chips og `fh_start`; BB ble brukt i R11, så `"BB": []` ut R19; chiprundene må ligge i horisonten),
 og overstyringene skrives i `gwNN/claude/minutter_overstyring.csv`.

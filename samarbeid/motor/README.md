@@ -153,6 +153,8 @@ python -m pytest tester -q -p no:cacheprovider --langsom    # + ca. 4 min
 
 - Wildcard og Triple Captain er ikke bygget (trengs før R20, se `plan-v2.md` og `samarbeid/modell/STATUS.md` punkt 4).
 - Free Hit nå er én plan (ingen faste bytter nå, deretter motorens byttepolitikk); søket leter ikke etter bytter rundt den.
+- Kjøpsuniverset filtreres på spilletiden i runden etter inneværende (som gw10), også for Free Hit-lag. En spiller som
+  spiller nå, men som en overstyring setter ute fra neste runde, kan derfor ikke velges til Free Hit-laget nå.
 - Minutter gjelder per kamp og er like for begge kampene i en dobbeltrunde.
 - Horisonten stopper ved chipvinduet; ingen verdi av tropp, bank og gratisbytter etter siste runde.
 - Prisendringer er ikke modellert. Søket er avgrenset (12 beste + 4 billigste per posisjon, enkeltbytter og par).

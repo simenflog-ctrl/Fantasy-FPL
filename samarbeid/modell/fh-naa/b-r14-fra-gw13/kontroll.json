@@ -1,0 +1,64 @@
+{
+  "runde": 14,
+  "horisont_til": 19,
+  "spillere": 675,
+  "bank": 1.5,
+  "budsjett": 99.9,
+  "gratisbytter": 1,
+  "vekt_codex": 0.5,
+  "repo_runder": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "repo_rader_uten_bruk": 885,
+  "kjopsunivers": 201,
+  "ute": 177,
+  "overstyringsfil": "/private/tmp/claude-501/-Users-simenflogstad-Documents-GitHub-Fantasy-FPL--claude-worktrees-xenodochial-swartz-6de304/b9d26c8c-485f-47f4-a991-0a8b0ebf4c2a/scratchpad/proverun/gw14_proj/claude/minutter_overstyring.csv",
+  "minuttabell": null,
+  "retur_fra_fravaer": 6,
+  "dobbeltrunder": [],
+  "blanke_runder": [],
+  "inndata_sha256": {
+    "player_matches.csv": "e0e6fb980b51db9a0a0dc5885d5062236db1a1867b6b320e5a64cc28284b09f9",
+    "expected_points.csv": "f3a7bfb0339ae0018b2added1ea5d08393eb77f22aed8f7f9f8cbd6f439f1ca0"
+  },
+  "valg": "B",
+  "BB": null,
+  "FH": 18,
+  "FH_rutenett_beste": 18,
+  "FH_naa": {
+    "navn": "A_FH14",
+    "runde": 14,
+    "BB": null
+  },
+  "felles_BB": null,
+  "felles_FH": 18,
+  "alternativer": [
+    "A",
+    "B",
+    "C",
+    "D3",
+    "D4",
+    "A_FH14"
+  ],
+  "maks_avvik_gjenregning": 0.0,
+  "skadesim": {
+    "trekk": 200,
+    "rater": [
+      0.01,
+      0.02
+    ],
+    "BB": null,
+    "FH": 18,
+    "FH_naa": {
+      "BB": null,
+      "FH": 14
+    }
+  },
+  "status": "OK",
+  "sekunder": 282.6
+}

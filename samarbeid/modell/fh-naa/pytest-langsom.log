@@ -1,0 +1,5 @@
+Tue Dec  1 09:15:20 UTC 2026
+........................................................................ [ 88%]
+.........                                                                [100%]
+81 passed in 263.22s (0:04:23)
+python -m pytest tester -q -p no:cacheprovider --langsom  252.54s user 8.89s system 98% cpu 4:24.68 total
