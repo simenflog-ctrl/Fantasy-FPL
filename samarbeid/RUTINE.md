@@ -86,7 +86,8 @@ Verifiser og skriv `grunnlag.md`:
 2. `claude/forslag.md` (eget forslag med enkel kontrollregning), ferdig **før** motorens tall leses. Notér klokkeslett.
 3. `motor/oppsett.json`: `runde`, `gratisbytter`, `bank` (oppgis hvis Simen har byttet etter forrige frist), `chips` (lovlige runder
    innenfor horisonten, også inneværende runde når Free Hit er tilgjengelig: da regner motoren Free Hit nå som eget alternativ
-   `A_FH<runde>`, se «Free Hit nå» i motorens README), `fh_start` (en senere runde), Claudes forslag som `alternativer` (spiller-ID), `ft_folsomhet` med
+   `A_FH<runde>`, se «Free Hit nå» i motorens README; har Simen alt byttet i runden, tas runden ut av FH), `fh_start` (en senere
+   runde), Claudes forslag som `alternativer` (spiller-ID), `ft_folsomhet` med
    FT−1 og FT+1 (innenfor 1–5), og `skadesim`.
 4. Frys repoets poengfiler én gang: `python samarbeid/motor/kjor.py samarbeid/gwNN --frys`
    (Anaconda: `export PATH=/Users/simenflogstad/opt/anaconda3/bin:$PATH PYTHONDONTWRITEBYTECODE=1`).

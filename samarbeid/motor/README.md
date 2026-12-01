@@ -50,8 +50,16 @@ chipvinduet, WC/TC, felles FH i inneværende runde, og 0 gratisbytter (også i `
 Bygget 1. desember 2026. Står inneværende runde i `chips.FH`, regner motoren planen **`A_FH<runde>`** (f.eks. `A_FH14`):
 et eget Free Hit-lag for runden, deretter tilbake til dagens tropp med de samme salgsverdiene, den samme banken og de samme
 gratisbyttene som før runden. Laget bygges som ved Free Hit senere i horisonten, med heltallsforslagene for runden som
-ekstra frø. Gratisbyttene står uendret gjennom Free Hit-runden (ingen +1), som motoren alltid har regnet Free Hit; FPL-regelen
-er ikke verifisert (`RUTINE.md` steg 1).
+ekstra frø, og kjøpes fra spillere som spiller **i inneværende runde** (eget kjøpsunivers, `FH_naa.kjopsunivers` i
+`kontroll.json`).
+
+- **Inndata må beskrive starten av runden:** troppen i `salgspriser.json` og banken ved forrige frist, før eventuelle bytter i
+  runden, for det er dit Free Hit-laget går tilbake. `kjor.py` kontrollerer det mot `data/picks_gw<runde-1>.json` og stopper ved
+  avvik (`FH_naa.starttropp` i `kontroll.json` sier om det ble kontrollert). Er det alt byttet i runden, kan ikke Free Hit nå
+  regnes riktig: ta runden ut av `chips.FH`.
+- **Gratisbytter (antakelse):** de står uendret gjennom Free Hit-runden, uten +1, som motoren alltid har regnet Free Hit.
+  At lagrede gratisbytter beholdes ved Free Hit, er støttet av offentlige kilder; om ukas +1 kommer i tillegg, er ikke avklart
+  (`RUTINE.md` steg 1). Raden for `A_FH<runde>` med FT+1 i `ft_folsomhet.csv` er Free Hit nå regnet med +1.
 
 - Byttene i en Free Hit-runde går tilbake etter runden, så **bare planen uten faste bytter nå kan ha Free Hit nå**. I
   `chiprutenett.csv` står inneværende runde derfor bare i radene med 0 bytter, og i `chiprutenett_egne.csv` bare for egne
@@ -61,7 +69,8 @@ er ikke verifisert (`RUTINE.md` steg 1).
   inneværende. `F_FH<runde>` i `alternativer.csv` er Free Hit nå.
 - `A_FH<runde>` står som eget alternativ i `alternativer_felles.csv`, `ft_folsomhet.csv` og skadesimuleringen, på samme BB-runde
   som de andre. Er den felles BB-runden inneværende runde, får Free Hit nå sin egen beste BB-runde (BB og FH kan ikke brukes i
-  samme runde). `kontroll.json` viser runden og BB-runden under `FH_naa`.
+  samme runde), og er det ingen annen BB-runde, regnes den uten BB, også i rutenettene. `kontroll.json` viser runden og
+  BB-runden under `FH_naa`.
 - `kapteiner_fh_naa.csv`: kaptein og vise for Free Hit-laget. Hele laget (ellever, benk, kaptein) står i `planer.json`.
 - I skadesimuleringen starter nye fravær i runde to, så Free Hit-laget selv rammes ikke; byttene etterpå gjør det.
 - Å legge inneværende runde til i `chips.FH` endrer ikke tallene for de andre planene; det kommer bare nye rader
@@ -153,8 +162,8 @@ python -m pytest tester -q -p no:cacheprovider --langsom    # + ca. 4 min
 
 - Wildcard og Triple Captain er ikke bygget (trengs før R20, se `plan-v2.md` og `samarbeid/modell/STATUS.md` punkt 4).
 - Free Hit nå er én plan (ingen faste bytter nå, deretter motorens byttepolitikk); søket leter ikke etter bytter rundt den.
-- Kjøpsuniverset filtreres på spilletiden i runden etter inneværende (som gw10), også for Free Hit-lag. En spiller som
-  spiller nå, men som en overstyring setter ute fra neste runde, kan derfor ikke velges til Free Hit-laget nå.
+- Kjøpsuniverset filtreres på spilletiden i runden etter inneværende (som gw10), også for Free Hit-lag senere i horisonten.
+  Bare Free Hit-laget nå har eget univers for inneværende runde.
 - Minutter gjelder per kamp og er like for begge kampene i en dobbeltrunde.
 - Horisonten stopper ved chipvinduet; ingen verdi av tropp, bank og gratisbytter etter siste runde.
 - Prisendringer er ikke modellert. Søket er avgrenset (12 beste + 4 billigste per posisjon, enkeltbytter og par).

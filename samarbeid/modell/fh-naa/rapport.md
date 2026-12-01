@@ -25,8 +25,9 @@ modellresultater, ikke observasjoner.
 |---|---|
 | `motor.py` | `bane`: grenen for Free Hit nå (ingen transact, tilstanden står). `fh_valg`, `uten_bytter`, `FH_NAA`, `MALER_NAA` (malene for runden brukes bare i runden). `standardanalyse`: lovlige par i rutenettet, `fh` / `fh_beste` / `fh_naa`, F-raden, reserverunden ved BB-kollisjon er aldri inneværende. `chipdatoer`; `faste_planer`, `ft_folsomhet` og `rutenett_for` med chipdatoer per alternativ. `fh_start` kan ikke være inneværende runde. |
 | `skadesim.py` | BB- og FH-runde per alternativ. |
-| `kjor.py` | `kontroller_oppsett` slipper inneværende runde gjennom, men ikke som felles FH-runde og ikke med 0 gratisbytter (også i `ft_folsomhet`). `A_FH<runde>` i tabellene, `kapteiner_fh_naa.csv`, nye felt i `planer.json` og `kontroll.json`, og gjenregningskontrollen dekker også F-planene. |
-| `tester/` | `test_fh_naa.py` (12 tester). `test_oppsett.py`: tilfellet som ventet stopp på FH i inneværende runde, er byttet med fire nye stopp. `skriv_uke` flyttet til `syntetisk.py`. |
+| `poeng.py` | `UI_naa`: kjøpsuniverset for Free Hit-laget nå, filtrert på inneværende runde (etter Codex' F2). `UI` er uendret. |
+| `kjor.py` | `kontroller_oppsett` slipper inneværende runde gjennom, men ikke som felles FH-runde og ikke med 0 gratisbytter (også i `ft_folsomhet`). `kontroller_starttropp` (etter Codex' F1). `A_FH<runde>` i tabellene, `kapteiner_fh_naa.csv`, nye felt i `planer.json` og `kontroll.json`, og gjenregningskontrollen dekker også F-planene. |
+| `tester/` | `test_fh_naa.py` (15 tester, tre av dem for Codex' F1–F3). `test_oppsett.py`: tilfellet som ventet stopp på FH i inneværende runde, er byttet med fire nye stopp. `skriv_uke` flyttet til `syntetisk.py`. |
 | Dokumenter | Motorens `README.md` (nytt avsnitt «Free Hit nå»), `STATUS.md`, og tre steder i `RUTINE.md` (steg 3 punkt 3, steg 4 og sesongplanen), siden rutinen ellers sier at Free Hit ikke kan stå i inneværende runde. |
 
 ## Tester
@@ -51,9 +52,9 @@ modellresultater, ikke observasjoner.
 Kopi av `samarbeid/gw13/` (i Claudes kladdemappe, ikke i ukemappen), samme oppsett som den offisielle kjøringen (`fh_start` 18,
 2 FT, sju egne alternativer), men `"FH": [13, ..., 19]`. 749 s med skadesimulering (offisielt 700 s).
 
-**Alle andre tall er like den offisielle kjøringen**, byte for byte: spillerpoeng, minutter, søk, rutenett, alle alternativer,
-FT-følsomhet, kapteiner, planer og hver skadeverden (`sammenligning.log`, skript `../sammenlign_gw13.py`). Bare radene for Free Hit
-nå er nye.
+**Alle andre tall er like den offisielle kjøringen**: hvert eksisterende CSV-felt og alt planinnhold er eksakt likt (spillerpoeng,
+minutter, søk, rutenett, alle alternativer, FT-følsomhet, kapteiner, planer og hver skadeverden; `sammenligning.log`, skript
+`../sammenlign_gw13.py`). Bare radene for Free Hit nå er nye. Codex kontrollerte det uavhengig med eget skript.
 
 | Plan (R13–R19, codex / repo_hybrid) | R13 | Horisont | Blanding | Paret mot A, 2 % nye fravær |
 |---|---|---|---|---|
@@ -77,7 +78,8 @@ demonstrasjon av motoren, ikke et beslutningsgrunnlag for R14.** 283 s.
 | **A_FH14: Free Hit nå** | 61,22 / 71,84 | 368,16 / 411,78 | 389,97 | +1,40 / +1,61 |
 | B: Ødegaard → Gibbs-White, FH18 | 60,64 / 68,43 | 368,10 / 413,70 | 390,90 | +1,54 / +2,98 |
 
-- Gjenregnet uavhengig fra `planer.json` og `spillerpoeng.csv`: likt motoren på alle desimaler for A_FH14, A og B.
+- Gjenregnet uavhengig fra `planer.json` og `spillerpoeng.csv`: likt motoren innenfor avrundingen i `spillerpoeng.csv` (seks
+  desimaler) for alle seks planene; største avvik i en runde 0,000003 (Codex).
 - Free Hit-laget er lovlig (2/5/5/3, maks tre per klubb, alle med status `a`) og koster 98,4 av 99,9. Det er bedre enn alle tre
   heltallsforslag for R14 (blanding 66,53 mot 65,09–66,15). Kaptein B.Fernandes, vise Haaland (`kapteiner_fh_naa.csv`).
 - Etter runden: tilbake til dagens tropp med 1 gratisbytte og bank 1,5 i R15.
@@ -88,14 +90,29 @@ demonstrasjon av motoren, ikke et beslutningsgrunnlag for R14.** 283 s.
 
 `motor/oppsett.json`: `"chips": {"BB": [], "FH": [14, 15, 16, 17, 18, 19]}`, `fh_start` en senere runde (18, eller `FH` fra en
 første kjøring), og `ft_folsomhet` uten 0 (med 1 gratisbytte: `[2]`; FT−1 = 0 er utenfor 1–5 i rutinen uansett).
-Sammenlign `A_FH14` med de andre i `motor/alternativer_felles.csv` etter beslutningsregelen (rull = `A`, med FH senere).
+Inndataene må være troppen og banken ved R13-fristen (`data/picks_gw13.json`); motoren stopper hvis ikke. Har Simen alt byttet
+for R14, tas 14 ut av FH. Sammenlign `A_FH14` med de andre i `motor/alternativer_felles.csv` etter beslutningsregelen (rull = `A`,
+med FH senere), og les `A_FH14` med FT 2 i `ft_folsomhet.csv` som følsomhet for regelen om gratisbytter.
 
 ## Åpne punkter
 
-- Regelen for gratisbytter gjennom en Free Hit-runde (over).
-- Kjøpsuniverset filtreres på spilletiden i runden etter inneværende (som før), også for Free Hit-laget nå.
+- **Gratisbytter etter Free Hit.** Søk 1. desember: offentlige kilder sier at lagrede gratisbytter beholdes ved Free Hit
+  (Fantasy Football Scout, 8. des 2025) og Wildcard (premierleague.com), men ingen av dem sier om ukas +1 kommer i tillegg; begge
+  eksemplene står på taket på fem. Motoren regner uten +1. Codex påpeker at marginene i R14-framskrivingen (1–2 poeng) er av samme
+  størrelse som denne usikkerheten. Raden `A_FH14` med FT+1 i `ft_folsomhet.csv` er Free Hit nå regnet med +1 (i
+  framskrivingen 368,13 / 411,67, altså ingen gevinst der, på grunn av søkestøy).
 - Free Hit nå er én plan (dagens tropp, deretter motorens byttepolitikk); søket leter ikke etter bytter rundt den.
 
 ## Codex' kontroll
 
-Se `samarbeid/modell/codex/fh-naa-kontroll.md` (oppdrag: `samarbeid/modell/codex/oppdrag-fh-naa.md`).
+`samarbeid/modell/codex/fh-naa-kontroll.md` (oppdrag `samarbeid/modell/codex/oppdrag-fh-naa.md`; ny tråd, modellen i
+`config.toml`; 09:28–09:36 UTC, uten å nå bruksgrensen). **Dom: «klar til bruk fra R14»**, avgrenset til Simens oppsett (BB brukt,
+analyse fra troppen ved starten av R14, motorens FT-antakelse). Codex gjenskapte R13-invariansen og R14-gjenregningen med egne skript
+og fant fire ting, alle rettet samme dag med egne tester (hver test feiler når rettingen fjernes):
+
+| Funn | Hva | Retting |
+|---|---|---|
+| F1, middels | Positive gratisbytter beviser ikke at troppen er troppen ved starten av runden; er det alt byttet, går Free Hit-laget tilbake til feil tropp. | `kjor.py` kontrollerer troppen og banken mot `data/picks_gw<runde-1>.json` og stopper ved avvik (ikke når forrige runde var Free Hit). Står i README og `RUTINE.md` steg 3. |
+| F2, middels | Free Hit-laget nå ble kjøpt fra universet for neste runde. | Eget kjøpsunivers for inneværende runde (`UI_naa`), brukt i malene, reparasjonen og nabosøket for Free Hit nå. Like universer i begge prøvekjøringene, så tallene der er uendret. |
+| F3, middels | Med BB bare i inneværende runde og Free Hit nå falt cellen «FH nå uten BB» ut av rutenettene. | BB-rundene velges per FH-bane (`bb_valg`); uten noen igjen regnes banen uten BB. Endrer ingen eksisterende celle. |
+| F4, lav | «Likt på alle desimaler» og «byte for byte» var for sterkt. | Ordlyden over er rettet. |

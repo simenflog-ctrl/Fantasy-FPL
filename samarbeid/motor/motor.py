@@ -56,6 +56,8 @@ class Motor:
         self.BLEND = self.bland(self.M)
         self.PP = pr.PP.copy()
         self.UI = pr.UI
+        # Kjøpsuniverset for Free Hit-laget nå ser på inneværende runde (Codex' kontroll 1. des, F2); UI ser på neste.
+        self.UI_NAA = getattr(pr, 'UI_naa', pr.UI)
         self.ft = heltall(ft)
         # En oppgitt chiprunde utenfor horisonten ble før filtrert bort uten melding (Codex' kontroll 23. nov, F7).
         for navn, runder in (('BB', bb_runder), ('FH', fh_runder)):
@@ -105,6 +107,12 @@ class Motor:
         naa = [self.g0] if self.FH_NAA and self.uten_bytter(s) else []
         return naa + (senere or [None])
 
+    def bb_valg(self, fh):
+        """BB-rundene en bane med Free Hit i runde fh kan bruke (None = ingen BB). BB og FH kan ikke stå i samme runde, og
+        er det ingen BB-runde igjen, regnes banen uten BB. Før 1. desember falt banen da ut av rutenettet (Codex'
+        kontroll, F3); ellers er listen den samme som før."""
+        return [b for b in self.bb_runder if b != fh] or [None]
+
     def tropp_etter(self, ut, inn):
         """Troppen etter å ha solgt `ut` og kjøpt `inn` (ID-er eller entydige navn)."""
         ut = {self.u.finn(x, self.ORIG) for x in ut}
@@ -143,9 +151,9 @@ class Motor:
             best = np.maximum(best, z)
         return best.sum(axis=1)
 
-    def pools(self, pred, cols, avail):
-        """Kjøpskandidater per posisjon: de 12 beste over `cols` og de 4 billigste."""
-        UI, POS, COST = self.UI, self.POS, self.COST
+    def pools(self, pred, cols, avail, univers=None):
+        """Kjøpskandidater per posisjon: de 12 beste over `cols` og de 4 billigste. univers: standard UI."""
+        UI, POS, COST = self.UI if univers is None else univers, self.POS, self.COST
         result = []
         for k in range(1, 5):
             q = UI[(POS[UI] == k) & avail[UI]]
@@ -246,11 +254,16 @@ class Motor:
         """Bygg en helt ny tropp i runde g. fh=True: Free Hit (bare runde g teller). (gw10: `renew`)
 
         fh=False er wildcard-grenen fra gw09/gw10. Den er flyttet, men ikke brukt eller testet ennå.
+        Free Hit nå (fh=True i inneværende runde) kjøper fra UI_NAA, som ser på spilletiden i inneværende runde, og en
+        spiller fra en annen rundes mal som ikke er i det universet, byttes ut som en utilgjengelig (Codex' kontroll, F2).
         """
-        g0, UI, POS, TEAM = self.g0, self.UI, self.POS, self.TEAM
+        naa = fh and g == self.g0
+        g0, POS, TEAM = self.g0, self.POS, self.TEAM
+        UI = self.UI_NAA if naa else self.UI
+        kan = set(int(z) for z in UI)
         cols = list(range(g - g0, self.H)) if not fh else [g - g0]
         cols = [t for t in cols if fh or self.FH is None or t != self.FH - g0]
-        ps = self.pools(pred, cols, avail)
+        ps = self.pools(pred, cols, avail, UI)
         liquid = int(cash + sv[s].sum())
         seeds = []
 
@@ -259,7 +272,7 @@ class Motor:
             used = set(cur)
             clubs = Counter(TEAM[cur])
             for slot, i in enumerate(cur):
-                if (avail[i] or i in s) and i != ban:
+                if ((avail[i] and (not naa or i in kan)) or i in s) and i != ban:
                     continue
                 used.remove(i)
                 clubs[TEAM[i]] -= 1
@@ -322,14 +335,15 @@ class Motor:
             assert ban not in best
         return self.ordered(best)
 
-    def heltallsforslag(self, runder, nmoves=None, model=2, bb=None):
+    def heltallsforslag(self, runder, nmoves=None, model=2, bb=None, univers=None):
         """Heltallsoptimering som FORESLÅR en tropp (gw10: `seed`). Alle sluttall regnes med eksakte autobytter.
 
         runder: rundene som teller. nmoves: nøyaktig antall bytter fra dagens tropp (None = fri tropp, for Free Hit).
-        model: 0 = codex, 1 = repo_hybrid, 2 = blanding.
+        model: 0 = codex, 1 = repo_hybrid, 2 = blanding. univers: kjøpsuniverset for en fri tropp (standard UI).
         """
         POS, TEAM, ORIG, g0 = self.POS, self.TEAM, self.ORIG, self.g0
-        candidates = sorted(set(self.UI) | set(ORIG)) if nmoves is not None else list(self.UI)
+        candidates = sorted(set(self.UI) | set(ORIG)) if nmoves is not None else \
+            list(self.UI if univers is None else univers)
         pred = self.BLEND if model == 2 else self.M[model]
         prob = pulp.LpProblem('motor', pulp.LpMaximize)
         x = pulp.LpVariable.dicts('s', candidates, cat='Binary')
@@ -377,7 +391,7 @@ class Motor:
             for g in self.GWS[1:]:
                 self.TEMPLATES.extend([self.heltallsforslag([g], model=m) for m in [0, 1, 2]])
         if self.FH_NAA and not self.MALER_NAA:
-            self.MALER_NAA = [self.heltallsforslag([self.g0], model=m) for m in [0, 1, 2]]
+            self.MALER_NAA = [self.heltallsforslag([self.g0], model=m, univers=self.UI_NAA) for m in [0, 1, 2]]
 
     # ------------------------------------------------------------ eierbane
 
@@ -574,16 +588,14 @@ class Motor:
             chosen[n] = ranked[0][1]
         # Rutenett: alle lovlige par av FH- og BB-runde for hvert antall bytter, samme politikk i hver celle.
         # Free Hit nå er bare lovlig uten faste bytter nå, så den står bare i radene med 0 bytter (`fh_valg`).
-        bb_liste = self.bb_runder or [None]
         joint = []
         for n, s in chosen.items():
             for fh in self.fh_valg(s):
                 p = self.bane(s, fh=fh)
-                for bb in bb_liste:
-                    if bb is None or bb != fh:
-                        v = self.total(p, bb)
-                        joint.append(dict(bytter=n, FH=fh if fh is not None else '', BB=bb if bb is not None else '',
-                                          codex=v[0], repo_hybrid=v[1], blend=self.bland(v)))
+                for bb in self.bb_valg(fh):
+                    v = self.total(p, bb)
+                    joint.append(dict(bytter=n, FH=fh if fh is not None else '', BB=bb if bb is not None else '',
+                                      codex=v[0], repo_hybrid=v[1], blend=self.bland(v)))
         # Felles FH for A-D4: beste celle blant rundene alle planene kan bruke. Uten Free Hit nå er det alle cellene.
         fh = max((r for r in joint if r['FH'] != g0), key=lambda r: r['blend'])['FH']
         fh = None if fh == '' else fh
@@ -700,11 +712,10 @@ class Motor:
             n = len(set(s) - set(self.ORIG))
             for fh in self.fh_valg(s):
                 p = self.bane(s, fh=fh)
-                for bb in self.bb_runder or [None]:
-                    if bb is None or bb != fh:
-                        v = self.total(p, bb)
-                        rader.append(dict(alternativ=navn, bytter=n, FH=fh if fh is not None else '',
-                                          BB=bb if bb is not None else '', codex=v[0], repo_hybrid=v[1], blend=self.bland(v)))
+                for bb in self.bb_valg(fh):
+                    v = self.total(p, bb)
+                    rader.append(dict(alternativ=navn, bytter=n, FH=fh if fh is not None else '',
+                                      BB=bb if bb is not None else '', codex=v[0], repo_hybrid=v[1], blend=self.bland(v)))
         return rader
 
     def ft_folsomhet(self, tropper, bb, fh, ft_verdier):

@@ -1,0 +1,96 @@
+{
+  "only_bb_now": {
+    "grid": [
+      {
+        "bytter": 0,
+        "FH": "",
+        "BB": 6,
+        "codex": 209.33909590620104,
+        "repo_hybrid": 248.8260056703198,
+        "blend": 229.08255078826042
+      }
+    ],
+    "own_grid": [
+      {
+        "alternativ": "A",
+        "bytter": 0,
+        "FH": "",
+        "BB": 6,
+        "codex": 209.33909590620104,
+        "repo_hybrid": 248.8260056703198,
+        "blend": 229.08255078826042
+      }
+    ],
+    "fh_beste": null,
+    "FH_now_blend": 240.56822660969078,
+    "chipdatoer": [
+      {
+        "A": 6,
+        "A_FH6": null
+      },
+      {
+        "A": null,
+        "A_FH6": 6
+      }
+    ]
+  },
+  "only_fh_now_without_bb": {
+    "fh": null,
+    "fh_beste": 6,
+    "grid": [
+      {
+        "bytter": 0,
+        "FH": 6,
+        "BB": "",
+        "codex": 212.90538973920565,
+        "repo_hybrid": 268.2310634801759,
+        "blend": 240.56822660969078
+      },
+      {
+        "bytter": 0,
+        "FH": "",
+        "BB": "",
+        "codex": 204.26940755125125,
+        "repo_hybrid": 243.6877290321948,
+        "blend": 223.97856829172304
+      }
+    ]
+  },
+  "next_round_filter": {
+    "id": 8,
+    "current_start": 1.0,
+    "next_start": 0.0,
+    "original_round_points": [
+      49.555817172896504,
+      63.762974571498624
+    ],
+    "expanded_round_points": [
+      239.34072662108696,
+      253.97355516391707
+    ]
+  },
+  "sale_discount_preserved": {
+    "all_sale_values_equal": true,
+    "all_original_ids_equal": true,
+    "bank": 2.0,
+    "ft": 2,
+    "fh_cost": 82.0,
+    "budget": 82.2
+  },
+  "positive_ft_validation": {
+    "accepted": true,
+    "setup": {
+      "runde": 6,
+      "horisont_til": 9,
+      "gratisbytter": 2,
+      "chips": {
+        "BB": [],
+        "FH": [
+          6,
+          8
+        ]
+      }
+    },
+    "note": "No provenance check for squad at start of gameweek."
+  }
+}

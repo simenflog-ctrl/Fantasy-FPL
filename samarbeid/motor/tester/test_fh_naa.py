@@ -52,6 +52,12 @@ def ids(u, s):
     return sorted(u.ids[int(i)] for i in s)
 
 
+def skriv_picks(w, runde, tropp, bank, chip=None):
+    """data/picks_gw<runde>.json slik FPL-API-et gir den: troppen og banken ved fristen for runden."""
+    (w / 'data' / ('picks_gw%d.json' % runde)).write_text(json.dumps(dict(
+        active_chip=chip, picks=[dict(element=int(p)) for p in sorted(tropp)], entry_history=dict(bank=int(bank)))))
+
+
 # ------------------------------------------------------------------ oppsett
 
 @pytest.mark.parametrize('o', [
@@ -204,7 +210,9 @@ def test_felles_bb_i_inneverende_runde_gir_fh_naa_egen_bb(liga):
 
 def test_kjoring_med_fh_naa(tmp_path):
     """Hele kjor.kjor med Free Hit nå: alle tabellene der alternativene sammenlignes, har A_FH6."""
-    w = skriv_uke(syntetisk.bygg(kommende=BLANK_NAA), tmp_path / 'uke')
+    u = syntetisk.bygg(kommende=BLANK_NAA)
+    w = skriv_uke(u, tmp_path / 'uke')
+    skriv_picks(w, 5, u.orig, u.bank)
     o = dict(runde=6, horisont_til=9, gratisbytter=1, chips={'BB': [7, 9], 'FH': [6, 8, 9]}, maks_bytter=1,
              alternativer=[dict(navn='Claude_test', ut=[3], inn=[4]), dict(navn='Claude_ingen', ut=[], inn=[])],
              ft_folsomhet=[2], skadesim=dict(trekk=2, rater=[.02]))
@@ -212,7 +220,8 @@ def test_kjoring_med_fh_naa(tmp_path):
     k, m, ut = res['kontroll'], res['motor'], w / 'motor'
     assert k['status'] == 'OK' and k['maks_avvik_gjenregning'] < 1e-6
     assert k['FH_rutenett_beste'] == 6 and k['FH'] in (8, 9) and k['felles_FH'] == k['FH']
-    assert k['FH_naa'] == dict(navn='A_FH6', runde=6, BB=k['felles_BB']) and k['felles_BB'] in (7, 9)
+    assert k['FH_naa'] == dict(navn='A_FH6', runde=6, BB=k['felles_BB'], starttropp='kontrollert mot picks_gw5.json',
+                               kjopsunivers=len(m.UI_NAA)) and k['felles_BB'] in (7, 9)
     assert k['skadesim']['FH_naa'] == dict(BB=k['felles_BB'], FH=6)
     assert k['alternativer'] == ['A', 'B', 'A_FH6', 'Claude_test', 'Claude_ingen']
     # alternativer_felles.csv: alle på felles BB; A_FH6 med FH nå, de andre på felles FH.
@@ -243,3 +252,71 @@ def test_kjoring_med_fh_naa(tmp_path):
     assert pj['felles']['planer']['A_FH6']['rows'][0]['chip'] == 'FH'
     kap = les_csv(ut / 'kapteiner_fh_naa.csv')
     assert len(kap) == 4 and int(kap[0]['id']) in pj['felles']['planer']['A_FH6']['rows'][0]['elleve']
+
+
+# ------------------------------------------------------------------ Codex' kontroll 1. desember: F1, F2, F3
+
+def test_starttropp_kontrolleres_mot_forrige_frist(tmp_path):
+    """F1: Free Hit nå går tilbake til troppen ved starten av runden. Er det alt gjort et bytte i runden (tre gratisbytter
+    ved forrige frist, to igjen), beskriver salgspriser.json en annen tropp, og kjøringen skal stoppe."""
+    u = syntetisk.bygg()
+    w = skriv_uke(u, tmp_path / 'uke')
+    assert kjor.kontroller_starttropp(u, w) == 'ikke kontrollert: picks_gw5.json mangler'
+    skriv_picks(w, 5, u.orig, u.bank)
+    assert kjor.kontroller_starttropp(u, w) == 'kontrollert mot picks_gw5.json'
+    forrige = set(u.orig) - {3} | {4}                   # troppen ved fristen hadde 4, ikke 3: bytte 4 -> 3 alt gjort
+    skriv_picks(w, 5, forrige, u.bank)
+    with pytest.raises(ValueError, match='troppen i salgspriser.json er ikke troppen ved forrige frist'):
+        kjor.kontroller_starttropp(u, w)
+    o = dict(runde=6, horisont_til=9, gratisbytter=2, chips={'BB': [], 'FH': [6, 8]}, maks_bytter=1,
+             skadesim=dict(trekk=0))
+    with pytest.raises(ValueError, match='forutsetter troppen og banken ved starten av runden'):
+        kjor.kjor(w, oppsett=o, **STILLE)
+    o_uten = dict(o, chips={'BB': [], 'FH': [8]})       # uten Free Hit nå gjelder ikke kontrollen
+    assert kjor.kjor(w, oppsett=o_uten, bare_poeng=True, **STILLE)['kontroll']['status'] == 'OK (bare poeng)'
+    skriv_picks(w, 5, u.orig, u.bank + 3)
+    with pytest.raises(ValueError, match='banken 2.0 er ikke banken ved forrige frist \\(2.3\\)'):
+        kjor.kontroller_starttropp(u, w)
+    skriv_picks(w, 5, forrige, u.bank, chip='freehit')  # forrige runde var Free Hit: filen viser det midlertidige laget
+    assert kjor.kontroller_starttropp(u, w) == 'ikke kontrollert: Free Hit i runde 5'
+
+
+def test_fh_naa_kjoper_fra_spillere_som_spiller_naa():
+    """F2: kjøpsuniverset ser på neste runde, men Free Hit-laget nå skal velges blant dem som spiller nå. Spiller 8 spiller
+    i R6, men er ute fra R7 (overstyring), og får høye poeng i R6. Han skal med i Free Hit-laget nå, ikke i et senere."""
+    u = syntetisk.bygg()
+    blocked = poeng.blokkerte(u)
+    md = poeng.grunnminutter(u, poeng.roller(u), blocked)
+    rad = dict(id='8', lag='', gw_fra='7', gw_til='9', faktor='0', p_start='', forventede_min='', kilde='test')
+    poeng.bruk_overstyringer(u, md, [rad], blocked)
+    pr = poeng.prognose(u, poeng.avrund(md))
+    i = u.ix[8]
+    assert i not in pr.UI and i in pr.UI_naa and 8 not in u.orig
+    pr.XP[i, 0] = pr.REPO[i, 0] = 30.
+    m = Motor(u, pr, ft=1, bb_runder=[], fh_runder=[6, 8])
+    m.lag_maler()
+    naa = m.bane(u.ORIG, fh=6, full=True)
+    assert 8 in naa['rows'][0]['elleve'] and naa['rows'][0]['kaptein'] == 8
+    assert 8 not in naa['rows'][1]['permanent']        # Free Hit-laget går tilbake; han kjøpes ikke fast (ute fra R7)
+    senere = m.bane(u.ORIG, fh=8, full=True)
+    assert 8 not in senere['rows'][2]['tropp']         # Free Hit i R8: han er ute, og universet der er uendret
+    # Uten et eget univers for nå ble han aldri valgt (Codex' reproduksjon); tallene for de andre planene er uendret.
+    m_gammel = Motor(u, pr, ft=1, bb_runder=[], fh_runder=[6, 8])
+    m_gammel.UI_NAA = pr.UI
+    m_gammel.lag_maler()
+    assert 8 not in m_gammel.bane(u.ORIG, fh=6, full=True)['rows'][0]['tropp']
+    assert json.dumps(m_gammel.bane(u.ORIG, fh=8, full=True)) == json.dumps(senere)     # NaN i FH-runden: sammenlign tekst
+
+
+def test_rutenett_har_fh_naa_uten_bb_naar_eneste_bb_er_naa(blank_naa):
+    """F3: BB [6] og FH [6]. Free Hit nå uten BB skal stå i rutenettet (før falt cellen bort, og fh_beste ble feil)."""
+    u, pr = blank_naa
+    m = Motor(u, pr, ft=1, bb_runder=[6], fh_runder=[6])
+    res = m.standardanalyse(maks_bytter=0, **STILLE)
+    assert [(r['FH'], r['BB']) for r in res['rutenett']] == [(6, ''), ('', 6)]
+    assert res['fh_beste'] == 6 and res['fh'] is None
+    celle = res['rutenett'][0]
+    assert [celle['codex'], celle['repo_hybrid']] == pytest.approx(m.total(m.bane(u.ORIG, fh=6), None))   # som rutenettet
+    assert [(r['FH'], r['BB']) for r in m.rutenett_for({'A': u.ORIG})] == [(6, ''), ('', 6)]
+    f6 = {r['alternativ']: r for r in res['alternativer']}['F_FH6']
+    assert f6['BB'] == '' and f6['FH'] == 6

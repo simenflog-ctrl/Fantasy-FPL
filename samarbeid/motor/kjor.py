@@ -133,6 +133,34 @@ def kontroller_oppsett(o, uke_mappe=None):
         raise ValueError('Feil i oppsett.json: ' + '; '.join(feil))
 
 
+def kontroller_starttropp(u, uke_mappe):
+    """Free Hit nå forutsetter troppen, salgsverdiene og banken ved starten av runden, for Free Hit-laget går tilbake til
+    dem. Er det alt gjort bytter i runden, beskriver `salgspriser.json` og `bank` en annen tropp, og motoren ville regnet
+    med feil tropp etter runden; positive gratisbytter beviser ikke at ingen bytter er gjort (Codex' kontroll 1. des, F1).
+
+    Kontrolleres mot `data/picks_gw<runde-1>.json` (troppen og banken ved forrige frist) når filen finnes, og ikke når
+    forrige runde var en Free Hit (da viser filen det midlertidige laget). Returnerer en kort tekst til kontroll.json.
+    """
+    fil = Path(uke_mappe) / 'data' / ('picks_gw%d.json' % (u.g0 - 1))
+    if not fil.exists():
+        return 'ikke kontrollert: %s mangler' % fil.name
+    pk = les_json(fil)
+    if pk.get('active_chip') == 'freehit':
+        return 'ikke kontrollert: Free Hit i runde %d' % (u.g0 - 1)
+    feil = []
+    if {int(x['element']) for x in pk['picks']} != set(u.orig):
+        feil.append('troppen i salgspriser.json er ikke troppen ved forrige frist')
+    bank = (pk.get('entry_history') or {}).get('bank')
+    if bank is not None and int(bank) != u.bank:
+        feil.append('banken %.1f er ikke banken ved forrige frist (%.1f)' % (u.bank / 10, int(bank) / 10))
+    if feil:
+        raise ValueError('Free Hit i inneværende runde (%d) forutsetter troppen og banken ved starten av runden, men %s '
+                         '(%s). Byttene i en Free Hit-runde går tilbake til troppen ved forrige frist, så motoren ville '
+                         'regnet med feil tropp etter runden. Ta runden ut av chips FH, eller regn med troppen og banken '
+                         'ved forrige frist.' % (u.g0, ' og '.join(feil), fil.name))
+    return 'kontrollert mot ' + fil.name
+
+
 def sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
@@ -163,6 +191,8 @@ def kjor(uke_mappe, ut=None, bare_poeng=False, uten_skadesim=False, oppsett=None
     u = Uke.fra_mappe(uke_mappe, runde, slutt, bank=bank, sesong=o.get('sesong'), input_mappe=inn)
     u.kontroller_input()
     u.kontroller_tropp()
+    fh_naa = runde in ((o.get('chips') or {}).get('FH') or [])
+    starttropp = kontroller_starttropp(u, uke_mappe) if fh_naa else None
 
     # 1. Minutter og spillerpoeng
     tabell = o.get('minuttabell')
@@ -241,7 +271,8 @@ def kjor(uke_mappe, ut=None, bare_poeng=False, uten_skadesim=False, oppsett=None
     avvik = max(m.kontroller_bane(p) for p in sjekk)
     assert avvik < 1e-6, 'Planene kan ikke regnes på nytt fra spillerpoeng og vekter'
     kontroll.update(valg=res['valg'], BB=res['bb'], FH=res['fh'], FH_rutenett_beste=res['fh_beste'],
-                    FH_naa=dict(navn=m.FH_NAA, runde=m.g0, BB=bbs[m.FH_NAA]) if m.FH_NAA else None,
+                    FH_naa=dict(navn=m.FH_NAA, runde=m.g0, BB=bbs[m.FH_NAA], starttropp=starttropp,
+                                kjopsunivers=len(m.UI_NAA)) if m.FH_NAA else None,
                     felles_BB=bb, felles_FH=fh, alternativer=list(tropper), maks_avvik_gjenregning=avvik)
 
     # 4. Paret skadesimulering på de samme troppene og chipdatoene. Uten tilgjengelig Bench Boost sammenlignes totalene

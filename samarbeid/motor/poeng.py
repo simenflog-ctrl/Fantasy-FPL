@@ -254,7 +254,8 @@ def prognose(u, md, retur=frozenset()):
     Returnerer et objekt med
       XP, REPO : (N, H) forventede poeng (codex og repo_hybrid)
       PP       : (N, H) sannsynlighet for minst ett minutt i runden
-      UI       : indekser til spillere som kan kjøpes
+      UI       : indekser til spillere som kan kjøpes (spilletid i runden etter den første)
+      UI_naa   : det samme for Free Hit-laget i inneværende runde (spilletid i inneværende runde)
       blocked, strength, mean, roles, rates, dc_rates, repo_mangler
     """
     E, sc, ix = u.E, u.sc, u.ix
@@ -328,12 +329,16 @@ def prognose(u, md, retur=frozenset()):
                 XP[ix[p], g - g0] = 0
                 REPO[ix[p], g - g0] = 0
                 PP[ix[p], g - g0] = 0
-    g_kjop = u.GWS[1] if H > 1 else u.GWS[0]     # kjøpsfilteret ser på runden etter den første (som gw10)
-    UI = np.array([ix[p] for p in u.ids if p not in blocked and E[p].get('can_select', True)
-                   and md[p, g_kjop][0] >= (.35 if E[p]['status'] == 'd' else .5)], dtype=np.int64)
-    return SimpleNamespace(XP=XP, REPO=REPO, PP=PP, BONUS=BONUS, UI=UI, blocked=blocked, strength=strength,
-                           mean=mean, tm=tm, roles=roles, rates=rates, dc_rates=dc_rates, repo_mangler=mangler,
-                           repo_runder=sorted({g for _, g in repo_raw}))
+    def kjopsunivers(g):
+        return np.array([ix[p] for p in u.ids if p not in blocked and E[p].get('can_select', True)
+                         and md[p, g][0] >= (.35 if E[p]['status'] == 'd' else .5)], dtype=np.int64)
+
+    UI = kjopsunivers(u.GWS[1] if H > 1 else u.GWS[0])     # kjøpsfilteret ser på runden etter den første (som gw10)
+    # Free Hit nå velger lag for inneværende runde, så universet for det laget ser på den runden (Codex' kontroll 1. des, F2).
+    UI_naa = kjopsunivers(u.GWS[0])
+    return SimpleNamespace(XP=XP, REPO=REPO, PP=PP, BONUS=BONUS, UI=UI, UI_naa=UI_naa, blocked=blocked,
+                           strength=strength, mean=mean, tm=tm, roles=roles, rates=rates, dc_rates=dc_rates,
+                           repo_mangler=mangler, repo_runder=sorted({g for _, g in repo_raw}))
 
 
 def lag_minutter(u, overstyringer=None, minuttabell=None):
