@@ -32,8 +32,8 @@ modellresultater, ikke observasjoner.
 
 ## Tester
 
-- `python -m pytest tester -q -p no:cacheprovider`: **79 bestått, 2 hoppet over** (før: 64 og 2). Med `--langsom`: **81 av 81
-  bestått** (263 s, `pytest-langsom.log`). gw10-fasiten (`test_gw10.py`) er uendret og består.
+- `python -m pytest tester -q -p no:cacheprovider`: **82 bestått, 2 hoppet over** (før: 64 og 2). Med `--langsom`: **84 av 84
+  bestått** (277 s, `pytest-langsom.log`, etter rettingene i b2c1987). gw10-fasiten (`test_gw10.py`) er uendret og består.
 - `test_fh_naa.py` viser:
   - Free Hit-laget er lovlig og innenfor budsjettet; ingen trekk; tropp, bank og gratisbytter står; R7 starter fra dagens tropp.
   - **Uavhengig kontroll av grenen:** fra runde to er banen lik rull med ett gratisbytte mindre (samme tilstand, annen kodegren),
@@ -50,7 +50,9 @@ modellresultater, ikke observasjoner.
 ## Prøvekjøring A: de offisielle R13-dataene med Free Hit også i R13 (`a-gw13-fh13/`)
 
 Kopi av `samarbeid/gw13/` (i Claudes kladdemappe, ikke i ukemappen), samme oppsett som den offisielle kjøringen (`fh_start` 18,
-2 FT, sju egne alternativer), men `"FH": [13, ..., 19]`. 749 s med skadesimulering (offisielt 700 s).
+2 FT, sju egne alternativer), men `"FH": [13, ..., 19]`. 749 s med skadesimulering (offisielt 700 s). Kjørt på nytt med
+rettingene i b2c1987 (772 s): alle filer byte-like den første kjøringen, bare `kontroll.json` har fått `FH_naa.starttropp`
+(«kontrollert mot picks_gw12.json») og `FH_naa.kjopsunivers`.
 
 **Alle andre tall er like den offisielle kjøringen**: hvert eksisterende CSV-felt og alt planinnhold er eksakt likt (spillerpoeng,
 minutter, søk, rutenett, alle alternativer, FT-følsomhet, kapteiner, planer og hver skadeverden; `sammenligning.log`, skript
@@ -70,7 +72,8 @@ codex er liten fordi troppen fra wildcarden i R9 alt er nær codex-optimal i R13
 
 Troppen etter R13-byttene (Bogle → Silva, Mbeumo → Barnes), 1 gratisbytte, bank 1,5, `"FH": [14, ..., 19]`, `fh_start` 18,
 `ft_folsomhet` [2]. Dataene er fra 30. november (R13 er ikke spilt), og overstyringen for Mbeumo i R13 er fjernet. **Dette er en
-demonstrasjon av motoren, ikke et beslutningsgrunnlag for R14.** 283 s.
+demonstrasjon av motoren, ikke et beslutningsgrunnlag for R14.** 283 s; kjørt på nytt med rettingene i b2c1987 med byte-like
+filer (startroppen ble ikke kontrollert: kopien har ingen `picks_gw13.json`).
 
 | Plan (R14–R19, codex / repo_hybrid) | R14 | Horisont | Blanding | Paret mot A, 2 % nye fravær |
 |---|---|---|---|---|

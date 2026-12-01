@@ -32,8 +32,9 @@ Plan og forhåndsregistrering: `plan-v2.md`. Bruksanvisning: `samarbeid/motor/RE
 75 s; logg `claude/pytest-langsom-4ed2cbc.log`). Tallene under er uendret: rettingene stopper bare ugyldige oppsett.
 23. november, etter F3 og F7 i d428750: **66 av 66 bestått** med `--langsom` (245 s; standardkjøringen 64 bestått, 2 hoppet
 over; logg `claude/pytest-langsom-d428750.log`).
-1. desember, med Free Hit nå (1f9ce9b): **81 av 81 bestått** med `--langsom` (263 s; standardkjøringen 79 bestått, 2 hoppet over;
-logg `fh-naa/pytest-langsom.log`). 15 nye tester (`test_fh_naa.py` og `test_oppsett.py`); tallene under er uendret.
+1. desember, med Free Hit nå og rettingene etter Codex' kontroll (b2c1987): **84 av 84 bestått** med `--langsom` (277 s;
+standardkjøringen 82 bestått, 2 hoppet over; logg `fh-naa/pytest-langsom.log`). 18 nye tester (`test_fh_naa.py` og
+`test_oppsett.py`); tallene under er uendret.
 
 | Krav i plan-v2 del B | Resultat |
 |---|---|
@@ -202,7 +203,7 @@ export PATH=/Users/simenflogstad/opt/anaconda3/bin:$PATH PYTHONDONTWRITEBYTECODE
 # gw10-fasiten trenger rådata som ikke ligger i git:
 cp -R /Users/simenflogstad/Documents/GitHub/Fantasy-FPL/samarbeid/gw10/data/element_summary samarbeid/gw10/data/
 (cd samarbeid/motor && python -m pytest tester -q -p no:cacheprovider)     # 64 bestått, 2 hoppet over på main (siden d428750);
-                                                                           # 79 og 2 med Free Hit nå (grenen fra 1. des)
+                                                                           # 82 og 2 med Free Hit nå (grenen fra 1. des)
 ```
 
 Motoren er godkjent (punkt 1) og flettet (punkt 3). Free Hit nå (punkt 4) er bygget, men ikke flettet; Simen bestemmer fletting

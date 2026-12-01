@@ -33,7 +33,9 @@
   "FH_naa": {
     "navn": "A_FH13",
     "runde": 13,
-    "BB": null
+    "BB": null,
+    "starttropp": "kontrollert mot picks_gw12.json",
+    "kjopsunivers": 201
   },
   "felles_BB": null,
   "felles_FH": 18,
@@ -67,5 +69,5 @@
     }
   },
   "status": "OK",
-  "sekunder": 749.2
+  "sekunder": 772.3
 }
