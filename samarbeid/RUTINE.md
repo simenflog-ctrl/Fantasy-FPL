@@ -78,6 +78,49 @@ Verifiser og skriv `grunnlag.md`:
    En skjevhet regnes som tydelig først når den er over 2 standardfeil, har samme fortegn i minst fire runder og bygger på minst
    fire runder. Svakere mønstre noteres, men brukes ikke.
 
+## Codex-oppdrag: hold forbruket nede (fra R15)
+
+Codex bruker ChatGPT Plus uten kreditter. I R13 og R14 brukte hvert oppdrag 2,1–2,6 millioner input-tokens og nådde bruksgrensen,
+og neste oppdrag måtte vente til grensen ble nullstilt (ca. 5 timer). Hele samtalen sendes på nytt ved hvert av Codex' ca. 30
+verktøykall, så det Codex leser tidlig, betales i hvert kall etterpå. Det meste var lesing: ca. 220 000 tegn per oppdrag, særlig
+motorkoden (uendret siden 27. nov) og forrige ukes `beslutning.md` og `codex/kontroll.md` (34 000 tegn i gw13).
+Mål: under 1 million input-tokens per oppdrag, slik at to oppdrag får plass innenfor samme grense. Simen godkjente reglene 4. des.
+Første prøve (R14, oppdrag 2): 1,85 millioner i 30 kall, ferdig uten å nå grensen. Mye gikk fortsatt til leting etter `AGENTS.md`,
+mappelister og kode som måtte leses da et oppsett ble avvist.
+
+Claude skriver hvert oppdrag (1, 2 og 3) slik:
+- **Selvstendig.** `<facts>` har det Codex trenger: tropp med ID og salgspris, bank, gratisbytter, chips, frist, de viktigste
+  antakelsene og forslagene (ID), beslutningsregelen, Ødegaard-regelen og andre faste regler, og de tydelige skjevhetene.
+  Oppdraget ber ikke Codex lese `RUTINE.md`, `grunnlag.md` eller forrige ukes filer; trengs noen linjer derfra, siteres de.
+  Ukens korte filer fra Claude (`claude/forutsetninger.md`, `claude/forslag.md`, `claude/kritikk.md`) kan Codex lese hele.
+- **`<budget>`-blokk** med reglene Codex selv skal følge:
+  - Ikke les motorkoden (`samarbeid/motor/*.py`): den er uendret siden commit `<hash>` (oppgi `git log -1 --format=%h -- samarbeid/motor`)
+    og er kontrollert. Utdatafilene er beskrevet i `sed -n '70,95p' samarbeid/motor/README.md`. Les kode bare når en kjøring feiler
+    eller et tall ikke stemmer, og da bare den aktuelle funksjonen (`rg -n` og `sed -n`, høyst ca. 80 linjer).
+  - Ikke `cat` hele CSV-, JSON- eller MD-filer over ca. 60 linjer. Bruk `head -1` for kolonnene og et lite Python-utdrag som skriver
+    bare radene og kolonnene som trengs (for eksempel de ti beste, sortert). Hvert kall bør gi under ca. 8 000 tegn.
+  - Kjøringer skriver til en loggfil; vis bare `tail -n 5`. Samle kommandoer i ett kall, og vent på lange kjøringer med få, lange kall.
+  - Det finnes ingen `AGENTS.md`; ikke let etter den. Ikke list hele mapper (`rg --files`, `ls -R`): oppdraget sier hvilke filer
+    som finnes.
+  - Skriv `codex/kontroll.md` tidlig og oppdater den underveis.
+- **Egne kjøringer** gis som ferdig kall, så Codex ikke trenger koden for å finne det:
+  ```bash
+  export PATH=/Users/simenflogstad/opt/anaconda3/bin:$PATH PYTHONDONTWRITEBYTECODE=1
+  python - > samarbeid/gwNN/codex/<navn>.log 2>&1 <<'PY'
+  import sys, json, copy; sys.path.insert(0, 'samarbeid/motor'); import kjor
+  o = copy.deepcopy(json.load(open('samarbeid/gwNN/motor/oppsett.json')))  # endre o her
+  kjor.kjor('samarbeid/gwNN', ut='samarbeid/gwNN/codex/<navn>', oppsett=o)
+  PY
+  tail -n 5 samarbeid/gwNN/codex/<navn>.log
+  ```
+- **Ny tråd for hvert oppdrag** (`task --fresh`). `--resume-last` sender hele forrige runde på nytt i hvert kall (ca. 100 000 tokens
+  i R14). Oppdrag 2 og 3 sier hvilke deler av `codex/kontroll.md` Codex skal lese først, og gjentar punktene som gjenstår.
+- **Mål forbruket** etter hvert oppdrag, og før input-tokens og antall verktøykall i loggen i `oppgaver.md`:
+  ```bash
+  f=$(ls -t ~/.codex/sessions/*/*/*/rollout-*.jsonl | head -1); grep -o '"total_token_usage":{"input_tokens":[0-9]*' "$f" | tail -1; grep -cE '"type":"(custom_tool_call|function_call)"' "$f"
+  ```
+  Over 1,5 millioner: se hvilke kall som ga mest utdata i samme fil, og stram inn neste ukes oppdrag.
+
 ## Steg 3: Antakelser, oppsett og motorkjøring
 
 **Claude først** (motoren trenger Claudes antakelser):
@@ -90,8 +133,8 @@ Verifiser og skriv `grunnlag.md`:
 4. Frys repoets poengfiler én gang: `python samarbeid/motor/kjor.py samarbeid/gwNN --frys`
    (Anaconda: `export PATH=/Users/simenflogstad/opt/anaconda3/bin:$PATH PYTHONDONTWRITEBYTECODE=1`).
 
-**Codex (i bakgrunnen):** skriv `codex/oppdrag-1.md` (XML-blokker: `<task>`, `<required_checks>`, `<action_safety>`,
-`<deliverables>`, `<completeness_contract>`) og kjør:
+**Codex (i bakgrunnen):** skriv `codex/oppdrag-1.md` etter reglene i «Codex-oppdrag» over (XML-blokker: `<task>`, `<facts>`,
+`<budget>`, `<required_checks>`, `<action_safety>`, `<deliverables>`, `<completeness_contract>`) og kjør:
 
 ```bash
 node <companion> task --fresh --write --prompt-file samarbeid/gwNN/codex/oppdrag-1.md
@@ -107,9 +150,9 @@ modellskript. Stopper Codex på bruksgrensen før motoren er kjørt, kjører Cla
 
 ## Steg 4: Kritikk og revisjon (maks tre runder)
 
-- Claude kontrollerer motorens tall og Codex' kontroll i `claude/kritikk.md`, og sender `codex/oppdrag-2.md` med `task --write --resume-last`.
-  Etter en omstart av økten finner ikke `--resume-last` tråden (pluginens jobbliste tømmes når økten avsluttes): gi da
-  oppdraget med `task --fresh` og be Codex lese sin egen `codex/kontroll.md` først.
+- Claude kontrollerer motorens tall og Codex' kontroll i `claude/kritikk.md`, og sender `codex/oppdrag-2.md` med
+  `task --fresh --write --prompt-file samarbeid/gwNN/codex/oppdrag-2.md` (ny tråd, se «Codex-oppdrag»). Oppdraget sier hvilke deler
+  av `codex/kontroll.md` Codex skal lese først, og gjentar punktene som gjenstår.
 - Codex kritiserer Claudes forslag og tester innvendingene med motoren: endret oppsett eller egen overstyringsfil i `codex/`,
   aldri endret motorkode. Uenighet avgjøres med beregninger, ikke enighet.
 - Alternativer sammenlignes i `motor/alternativer_felles.csv` (samme BB- og FH-runde for alle), ikke i `alternativer.csv`.
