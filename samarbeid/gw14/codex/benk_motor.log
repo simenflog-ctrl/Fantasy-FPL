@@ -1,0 +1,6 @@
+Vurdert 4496 nøyaktig 4496 baseline [61.659164789687395, 72.78939595760284]
+Sterkere benk ['Crooks', 'Muharemović'] ['Justin', 'Rudoni'] [61.643285678286816, 72.77768191464341] [13.876275000000001, 15.607712]
+Sterkere benk ['Hall', 'Crooks'] ['Affengruber', 'Rudoni'] [61.62608770861482, 72.71649735990067] [12.878193000000001, 14.651316000000001]
+Beste [] [] [61.659164789687395, 72.78939595760284]
+Prisreserve 99.9 ['Crooks', 'Muharemović'] ['Justin', 'Rudoni'] [61.643285678286816, 72.77768191464341] 99.8
+Prisreserve 99.6 ['Hall', 'Crooks'] ['Thomas', 'Rudoni'] [61.6147261097351, 72.58001154374901] 99.5

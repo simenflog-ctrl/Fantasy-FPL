@@ -1,0 +1,16 @@
+{
+  "tropp_lik": true,
+  "bank_picks": 1.5,
+  "bank_entry": 1.5,
+  "bytter_R14": [],
+  "salgsverdi": 98.5,
+  "salgspris_avvik": [],
+  "siste_kjopspris_avvik": [],
+  "kilder": [
+    "../data/picks_gw13.json",
+    "../data/entry.json",
+    "../data/salgspriser.json",
+    "../data/transfers.json",
+    "../data/bootstrap.json"
+  ]
+}

@@ -1,0 +1,14 @@
+fil,status,main_rader,gren_rader,main_rader_som_avviker,ekstra_grenrader,identiske_bytes
+spillerpoeng.csv,OK,4062,4062,0,0,True
+minutter.csv,OK,4062,4062,0,0,True
+lagstyrke.csv,OK,20,20,0,0,True
+alternativer.csv,OK,14,15,0,1,False
+alternativer_felles.csv,OK,8,9,0,1,False
+byttesok.csv,OK,50,50,0,0,True
+chiprutenett.csv,OK,25,26,0,1,False
+chiprutenett_egne.csv,OK,15,15,0,0,True
+ft_folsomhet.csv,OK,8,9,0,1,False
+kapteiner.csv,OK,4,4,0,0,True
+skadesim.csv,OK,48,54,0,6,False
+parvise.csv,OK,48,54,0,6,False
+skadetrekk.csv,OK,3200,3600,0,400,False

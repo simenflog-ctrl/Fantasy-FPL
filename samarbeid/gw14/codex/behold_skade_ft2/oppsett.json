@@ -1,0 +1,57 @@
+{
+  "runde": 14,
+  "horisont_til": 19,
+  "gratisbytter": 2,
+  "bank": 1.5,
+  "vekt_codex": 0.5,
+  "chips": {
+    "BB": [],
+    "FH": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
+  },
+  "fh_start": 15,
+  "maks_bytter": 0,
+  "alternativer": [
+    {
+      "navn": "Codex_VH_Muh",
+      "ut": [
+        112
+      ],
+      "inn": [
+        334
+      ]
+    },
+    {
+      "navn": "Codex_Tav_Gibbs_VH_Muh",
+      "ut": [
+        68,
+        112
+      ],
+      "inn": [
+        480,
+        334
+      ]
+    }
+  ],
+  "ft_folsomhet": [],
+  "skadesim": {
+    "trekk": 200,
+    "rater": [
+      0.01,
+      0.02
+    ],
+    "fro": 7089878
+  },
+  "behold": [
+    15
+  ],
+  "felles_chip": {
+    "FH": 15
+  }
+}

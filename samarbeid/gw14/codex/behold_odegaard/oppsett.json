@@ -1,0 +1,141 @@
+{
+  "runde": 14,
+  "horisont_til": 19,
+  "gratisbytter": 1,
+  "bank": 1.5,
+  "vekt_codex": 0.5,
+  "chips": {
+    "BB": [],
+    "FH": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
+  },
+  "fh_start": 15,
+  "maks_bytter": 4,
+  "alternativer": [
+    {
+      "navn": "Claude_P",
+      "ut": [
+        249
+      ],
+      "inn": [
+        79
+      ]
+    },
+    {
+      "navn": "Claude_P2",
+      "ut": [
+        379
+      ],
+      "inn": [
+        79
+      ]
+    },
+    {
+      "navn": "Claude_P3",
+      "ut": [
+        249
+      ],
+      "inn": [
+        346
+      ]
+    },
+    {
+      "navn": "Codex_Tav_Gibbs",
+      "ut": [
+        68
+      ],
+      "inn": [
+        480
+      ]
+    },
+    {
+      "navn": "Codex_VH_Muh",
+      "ut": [
+        112
+      ],
+      "inn": [
+        334
+      ]
+    },
+    {
+      "navn": "Codex_Justin_Muh",
+      "ut": [
+        332
+      ],
+      "inn": [
+        334
+      ]
+    },
+    {
+      "navn": "Codex_Isak_Jackson",
+      "ut": [
+        379
+      ],
+      "inn": [
+        166
+      ]
+    },
+    {
+      "navn": "Codex_Rudoni_Manzambi",
+      "ut": [
+        183
+      ],
+      "inn": [
+        "Manzambi"
+      ]
+    },
+    {
+      "navn": "Codex_Tav_Gibbs_VH_Muh",
+      "ut": [
+        68,
+        112
+      ],
+      "inn": [
+        480,
+        334
+      ]
+    },
+    {
+      "navn": "Codex_VH_Muh_Barry_Evan",
+      "ut": [
+        112,
+        249
+      ],
+      "inn": [
+        334,
+        79
+      ]
+    },
+    {
+      "navn": "Codex_Justin_Muh_Isak_Jackson",
+      "ut": [
+        332,
+        379
+      ],
+      "inn": [
+        334,
+        166
+      ]
+    }
+  ],
+  "ft_folsomhet": [
+    2
+  ],
+  "skadesim": {
+    "trekk": 0,
+    "rater": [
+      0.01,
+      0.02
+    ],
+    "fro": 7089878
+  },
+  "behold": [
+    15
+  ]
+}

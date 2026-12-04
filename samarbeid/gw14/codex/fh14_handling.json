@@ -1,0 +1,128 @@
+{
+  "ut": [
+    {
+      "id": 4,
+      "navn": "Gabriel",
+      "salg": 8.0
+    },
+    {
+      "id": 15,
+      "navn": "Ødegaard",
+      "salg": 6.6
+    },
+    {
+      "id": 112,
+      "navn": "Van Hecke",
+      "salg": 5.2
+    },
+    {
+      "id": 115,
+      "navn": "De Cuyper",
+      "salg": 5.4
+    },
+    {
+      "id": 124,
+      "navn": "Groß",
+      "salg": 6.0
+    },
+    {
+      "id": 183,
+      "navn": "Rudoni",
+      "salg": 4.9
+    },
+    {
+      "id": 249,
+      "navn": "Barry",
+      "salg": 5.6
+    },
+    {
+      "id": 332,
+      "navn": "Justin",
+      "salg": 4.5
+    },
+    {
+      "id": 379,
+      "navn": "Isak",
+      "salg": 9.3
+    },
+    {
+      "id": 572,
+      "navn": "Tzolakis",
+      "salg": 4.7
+    }
+  ],
+  "inn": [
+    {
+      "id": 60,
+      "navn": "Hill",
+      "kjop": 5.8
+    },
+    {
+      "id": 166,
+      "navn": "N.Jackson",
+      "kjop": 7.2
+    },
+    {
+      "id": 250,
+      "navn": "Leno",
+      "kjop": 4.5
+    },
+    {
+      "id": 289,
+      "navn": "Crooks",
+      "kjop": 4.3
+    },
+    {
+      "id": 304,
+      "navn": "O'Shea",
+      "kjop": 3.9
+    },
+    {
+      "id": 334,
+      "navn": "Muharemović",
+      "kjop": 5.3
+    },
+    {
+      "id": 346,
+      "navn": "Calvert-Lewin",
+      "kjop": 6.1
+    },
+    {
+      "id": 426,
+      "navn": "B.Fernandes",
+      "kjop": 11.6
+    },
+    {
+      "id": 449,
+      "navn": "Hall",
+      "kjop": 5.1
+    },
+    {
+      "id": 480,
+      "navn": "Gibbs-White",
+      "kjop": 7.9
+    }
+  ],
+  "startbank": 1.5,
+  "FH_bank": 0.0,
+  "permanent_bank_etter_FH": 1.5,
+  "elleve": [
+    "Trafford",
+    "Hill",
+    "Muharemović",
+    "Silva",
+    "Tavernier",
+    "B.Fernandes",
+    "Barnes",
+    "Gibbs-White",
+    "N.Jackson",
+    "Calvert-Lewin",
+    "Haaland"
+  ],
+  "benk": [
+    "Leno",
+    "Hall",
+    "O'Shea",
+    "Crooks"
+  ]
+}

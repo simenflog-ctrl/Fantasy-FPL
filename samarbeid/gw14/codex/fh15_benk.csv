@@ -1,0 +1,193 @@
+plan,gw,plass,id,navn,p_start
+A,14,0,572,Tzolakis,0.9447
+A,14,1,115,De Cuyper,0.9447
+A,14,2,15,Ødegaard,0.9447
+A,14,3,112,Van Hecke,0.8974
+A,15,0,300,Walton,0.8402
+A,15,1,249,Barry,0.9447
+A,15,2,259,Diop,0.9447
+A,15,3,316,Emersonn,0.8329
+A,16,0,572,Tzolakis,0.9447
+A,16,1,453,Barnes,0.9447
+A,16,2,249,Barry,0.9447
+A,16,3,183,Rudoni,0.9249
+A,17,0,385,Trafford,0.9447
+A,17,1,453,Barnes,0.9447
+A,17,2,334,Muharemović,0.9447
+A,17,3,332,Justin,0.9447
+A,18,0,572,Tzolakis,0.9447
+A,18,1,332,Justin,0.9447
+A,18,2,115,De Cuyper,0.9447
+A,18,3,183,Rudoni,0.9249
+A,19,0,572,Tzolakis,0.9447
+A,19,1,332,Justin,0.9447
+A,19,2,127,Gomez,0.9447
+A,19,3,249,Barry,0.9447
+B,14,0,572,Tzolakis,0.9447
+B,14,1,183,Rudoni,0.9249
+B,14,2,115,De Cuyper,0.9447
+B,14,3,112,Van Hecke,0.8974
+B,15,0,300,Walton,0.8402
+B,15,1,249,Barry,0.9447
+B,15,2,259,Diop,0.9447
+B,15,3,316,Emersonn,0.8329
+B,16,0,572,Tzolakis,0.9447
+B,16,1,453,Barnes,0.9447
+B,16,2,249,Barry,0.9447
+B,16,3,183,Rudoni,0.9249
+B,17,0,385,Trafford,0.9447
+B,17,1,453,Barnes,0.9447
+B,17,2,334,Muharemović,0.9447
+B,17,3,332,Justin,0.9447
+B,18,0,572,Tzolakis,0.9447
+B,18,1,332,Justin,0.9447
+B,18,2,115,De Cuyper,0.9447
+B,18,3,183,Rudoni,0.9249
+B,19,0,572,Tzolakis,0.9447
+B,19,1,332,Justin,0.9447
+B,19,2,127,Gomez,0.9447
+B,19,3,249,Barry,0.9447
+C,14,0,572,Tzolakis,0.9447
+C,14,1,124,Groß,0.9447
+C,14,2,183,Rudoni,0.9249
+C,14,3,115,De Cuyper,0.9447
+C,15,0,300,Walton,0.8402
+C,15,1,249,Barry,0.9447
+C,15,2,259,Diop,0.9447
+C,15,3,553,Isidor,0.5052
+C,16,0,572,Tzolakis,0.9447
+C,16,1,453,Barnes,0.9447
+C,16,2,249,Barry,0.9447
+C,16,3,183,Rudoni,0.9249
+C,17,0,385,Trafford,0.9447
+C,17,1,453,Barnes,0.9447
+C,17,2,334,Muharemović,0.9447
+C,17,3,332,Justin,0.9447
+C,18,0,572,Tzolakis,0.9447
+C,18,1,332,Justin,0.9447
+C,18,2,115,De Cuyper,0.9447
+C,18,3,183,Rudoni,0.9249
+C,19,0,572,Tzolakis,0.9447
+C,19,1,332,Justin,0.9447
+C,19,2,127,Gomez,0.9447
+C,19,3,249,Barry,0.9447
+D3,14,0,572,Tzolakis,0.9447
+D3,14,1,115,De Cuyper,0.9447
+D3,14,2,15,Ødegaard,0.9447
+D3,14,3,259,Diop,0.9447
+D3,15,0,300,Walton,0.8402
+D3,15,1,304,O'Shea,0.9447
+D3,15,2,316,Emersonn,0.8329
+D3,15,3,553,Isidor,0.5052
+D3,16,0,572,Tzolakis,0.9447
+D3,16,1,249,Barry,0.9447
+D3,16,2,183,Rudoni,0.9249
+D3,16,3,259,Diop,0.9447
+D3,17,0,385,Trafford,0.9447
+D3,17,1,79,Evanilson,0.9447
+D3,17,2,332,Justin,0.9447
+D3,17,3,259,Diop,0.9447
+D3,18,0,572,Tzolakis,0.9447
+D3,18,1,115,De Cuyper,0.9447
+D3,18,2,183,Rudoni,0.9249
+D3,18,3,259,Diop,0.9447
+D3,19,0,572,Tzolakis,0.9447
+D3,19,1,127,Gomez,0.9447
+D3,19,2,249,Barry,0.9447
+D3,19,3,259,Diop,0.9447
+D4,14,0,572,Tzolakis,0.9447
+D4,14,1,115,De Cuyper,0.9447
+D4,14,2,553,Isidor,0.5052
+D4,14,3,259,Diop,0.9447
+D4,15,0,300,Walton,0.8402
+D4,15,1,304,O'Shea,0.9447
+D4,15,2,316,Emersonn,0.8329
+D4,15,3,553,Isidor,0.5052
+D4,16,0,572,Tzolakis,0.9447
+D4,16,1,553,Isidor,0.5052
+D4,16,2,183,Rudoni,0.9249
+D4,16,3,259,Diop,0.9447
+D4,17,0,385,Trafford,0.9447
+D4,17,1,332,Justin,0.9447
+D4,17,2,553,Isidor,0.5052
+D4,17,3,259,Diop,0.9447
+D4,18,0,572,Tzolakis,0.9447
+D4,18,1,183,Rudoni,0.9249
+D4,18,2,553,Isidor,0.5052
+D4,18,3,259,Diop,0.9447
+D4,19,0,572,Tzolakis,0.9447
+D4,19,1,127,Gomez,0.9447
+D4,19,2,249,Barry,0.9447
+D4,19,3,259,Diop,0.9447
+Claude_P,14,0,572,Tzolakis,0.9447
+Claude_P,14,1,115,De Cuyper,0.9447
+Claude_P,14,2,15,Ødegaard,0.9447
+Claude_P,14,3,112,Van Hecke,0.8974
+Claude_P,15,0,300,Walton,0.8402
+Claude_P,15,1,249,Barry,0.9447
+Claude_P,15,2,259,Diop,0.9447
+Claude_P,15,3,553,Isidor,0.5052
+Claude_P,16,0,572,Tzolakis,0.9447
+Claude_P,16,1,332,Justin,0.9447
+Claude_P,16,2,453,Barnes,0.9447
+Claude_P,16,3,183,Rudoni,0.9249
+Claude_P,17,0,385,Trafford,0.9447
+Claude_P,17,1,79,Evanilson,0.9447
+Claude_P,17,2,334,Muharemović,0.9447
+Claude_P,17,3,332,Justin,0.9447
+Claude_P,18,0,572,Tzolakis,0.9447
+Claude_P,18,1,332,Justin,0.9447
+Claude_P,18,2,115,De Cuyper,0.9447
+Claude_P,18,3,183,Rudoni,0.9249
+Claude_P,19,0,572,Tzolakis,0.9447
+Claude_P,19,1,453,Barnes,0.9447
+Claude_P,19,2,332,Justin,0.9447
+Claude_P,19,3,127,Gomez,0.9447
+Claude_P2,14,0,572,Tzolakis,0.9447
+Claude_P2,14,1,115,De Cuyper,0.9447
+Claude_P2,14,2,15,Ødegaard,0.9447
+Claude_P2,14,3,112,Van Hecke,0.8974
+Claude_P2,15,0,300,Walton,0.8402
+Claude_P2,15,1,249,Barry,0.9447
+Claude_P2,15,2,259,Diop,0.9447
+Claude_P2,15,3,316,Emersonn,0.8329
+Claude_P2,16,0,572,Tzolakis,0.9447
+Claude_P2,16,1,453,Barnes,0.9447
+Claude_P2,16,2,249,Barry,0.9447
+Claude_P2,16,3,112,Van Hecke,0.9447
+Claude_P2,17,0,385,Trafford,0.9447
+Claude_P2,17,1,79,Evanilson,0.9447
+Claude_P2,17,2,112,Van Hecke,0.9447
+Claude_P2,17,3,332,Justin,0.9447
+Claude_P2,18,0,572,Tzolakis,0.9447
+Claude_P2,18,1,15,Ødegaard,0.9447
+Claude_P2,18,2,115,De Cuyper,0.9447
+Claude_P2,18,3,112,Van Hecke,0.9447
+Claude_P2,19,0,572,Tzolakis,0.9447
+Claude_P2,19,1,334,Muharemović,0.9447
+Claude_P2,19,2,453,Barnes,0.9447
+Claude_P2,19,3,249,Barry,0.9447
+Claude_P3,14,0,572,Tzolakis,0.9447
+Claude_P3,14,1,115,De Cuyper,0.9447
+Claude_P3,14,2,15,Ødegaard,0.9447
+Claude_P3,14,3,112,Van Hecke,0.8974
+Claude_P3,15,0,300,Walton,0.8402
+Claude_P3,15,1,249,Barry,0.9447
+Claude_P3,15,2,259,Diop,0.9447
+Claude_P3,15,3,553,Isidor,0.5052
+Claude_P3,16,0,572,Tzolakis,0.9447
+Claude_P3,16,1,453,Barnes,0.9447
+Claude_P3,16,2,112,Van Hecke,0.9447
+Claude_P3,16,3,183,Rudoni,0.9249
+Claude_P3,17,0,385,Trafford,0.9447
+Claude_P3,17,1,79,Evanilson,0.9447
+Claude_P3,17,2,112,Van Hecke,0.9447
+Claude_P3,17,3,332,Justin,0.9447
+Claude_P3,18,0,572,Tzolakis,0.9447
+Claude_P3,18,1,115,De Cuyper,0.9447
+Claude_P3,18,2,183,Rudoni,0.9249
+Claude_P3,18,3,112,Van Hecke,0.9447
+Claude_P3,19,0,572,Tzolakis,0.9447
+Claude_P3,19,1,453,Barnes,0.9447
+Claude_P3,19,2,332,Justin,0.9447
+Claude_P3,19,3,127,Gomez,0.9447

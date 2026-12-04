@@ -1,0 +1,68 @@
+{
+  "runde": 14,
+  "horisont_til": 19,
+  "spillere": 677,
+  "bank": 1.5,
+  "budsjett": 100.0,
+  "gratisbytter": 1,
+  "vekt_codex": 0.5,
+  "repo_runder": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "repo_rader_uten_bruk": 895,
+  "kjopsunivers": 212,
+  "ute": 179,
+  "overstyringsfil": "/Users/simenflogstad/Documents/GitHub/Fantasy-FPL/samarbeid/gw14/claude/minutter_overstyring.csv",
+  "minuttabell": null,
+  "retur_fra_fravaer": 0,
+  "dobbeltrunder": [],
+  "blanke_runder": [],
+  "inndata_sha256": {
+    "player_matches.csv": "4d076fa4264732495973079081fb855c6c45703a3f37c4cc8c0ef1200fc71101",
+    "expected_points.csv": "5bbd84c5a09dd90d7f696b2bbfeff6b8f3657bfcca5d19013fa9ee6d6900fe03"
+  },
+  "valg": "B",
+  "BB": null,
+  "FH": 15,
+  "FH_rutenett_beste": 14,
+  "FH_naa": {
+    "navn": "A_FH14",
+    "runde": 14,
+    "BB": null,
+    "starttropp": "kontrollert mot picks_gw13.json",
+    "kjopsunivers": 212
+  },
+  "felles_BB": null,
+  "felles_FH": 15,
+  "alternativer": [
+    "A",
+    "B",
+    "C",
+    "D3",
+    "D4",
+    "A_FH14",
+    "Claude_P",
+    "Claude_P2",
+    "Claude_P3",
+    "Codex_Tav_Gibbs",
+    "Codex_VH_Muh",
+    "Codex_Justin_Muh",
+    "Codex_Isak_Jackson",
+    "Codex_Rudoni_Manzambi",
+    "Codex_Tav_Gibbs_VH_Muh",
+    "Codex_VH_Muh_Barry_Evan",
+    "Codex_Justin_Muh_Isak_Jackson"
+  ],
+  "behold": [
+    15
+  ],
+  "maks_avvik_gjenregning": 0.0,
+  "skadesim": "ikke kjørt (trekk: 0 i oppsettet)",
+  "status": "OK",
+  "sekunder": 46.2
+}

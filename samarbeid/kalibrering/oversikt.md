@@ -2,7 +2,7 @@
 
 Skrevet av `oppdater.py` fra `logg.csv`; ikke rediger for hånd.
 
-Runder i loggen: R8, R9, R10, R11, R12 (5 runde(r), 1391 rader).
+Runder i loggen: R8, R9, R10, R11, R12, R13 (6 runde(r), 1667 rader).
 
 Skjevhet = snitt av faktisk − forventet poeng (positiv = modellen undervurderer). SE = standardfeil (sd/√n).
 Tydelig skjevhet krever |skjevhet| > 2 SE, samme fortegn i minst fire runder og minst fire runder (RUTINE steg 2.4).
@@ -12,48 +12,49 @@ Svakere mønstre noteres, men brukes ikke.
 
 | Utvalg | n | Codex skjevhet | Codex SE | Repo skjevhet | Repo SE |
 |---|---|---|---|---|---|
-| Alle | 1391 | +0,33 | 0,08 | +0,09 | 0,08 |
+| Alle | 1667 | +0,31 | 0,07 | +0,08 | 0,07 |
 | R8 | 301 | +0,52 | 0,17 | +0,27 | 0,17 |
 | R9 | 267 | +0,18 | 0,16 | -0,05 | 0,16 |
 | R10 | 273 | +0,37 | 0,17 | +0,13 | 0,17 |
 | R11 | 277 | +0,28 | 0,18 | +0,04 | 0,19 |
 | R12 | 273 | +0,25 | 0,19 | +0,03 | 0,19 |
+| R13 | 276 | +0,24 | 0,16 | +0,02 | 0,16 |
 
 ## Posisjon × prisklasse, codex
 
 | Posisjon | Prisklasse | n | Runder | Snitt forventet | Snitt faktisk | Skjevhet | SE | Merknad |
 |---|---|---|---|---|---|---|---|---|
-| GKP | < 5,0 | 59 | 5 | 2,55 | 3,15 | +0,60 | 0,37 |  |
-| GKP | 5,0–7,4 | 45 | 5 | 3,08 | 3,69 | +0,61 | 0,41 |  |
-| DEF | < 5,0 | 319 | 5 | 2,28 | 2,42 | +0,14 | 0,15 |  |
-| DEF | 5,0–7,4 | 184 | 5 | 2,72 | 2,83 | +0,11 | 0,23 |  |
-| DEF | 7,5–9,9 | 5 | 5 | 4,83 | 6,60 | +1,77 | 2,95 |  |
-| MID | < 5,0 | 111 | 5 | 1,80 | 2,43 | +0,63 | 0,28 | **tydelig** |
-| MID | 5,0–7,4 | 488 | 5 | 2,39 | 2,83 | +0,44 | 0,13 | **tydelig** |
-| MID | 7,5–9,9 | 43 | 5 | 3,63 | 2,70 | -0,93 | 0,44 | **tydelig** |
-| MID | ≥ 10,0 | 5 | 5 | 4,36 | 3,60 | -0,76 | 1,71 |  |
+| GKP | < 5,0 | 70 | 6 | 2,58 | 3,24 | +0,66 | 0,34 |  |
+| GKP | 5,0–7,4 | 54 | 6 | 3,10 | 3,48 | +0,38 | 0,36 |  |
+| DEF | < 5,0 | 382 | 6 | 2,28 | 2,49 | +0,21 | 0,14 |  |
+| DEF | 5,0–7,4 | 218 | 6 | 2,73 | 2,91 | +0,18 | 0,21 |  |
+| DEF | 7,5–9,9 | 6 | 6 | 4,73 | 5,83 | +1,10 | 2,50 |  |
+| MID | < 5,0 | 138 | 6 | 1,81 | 2,29 | +0,48 | 0,23 | **tydelig** |
+| MID | 5,0–7,4 | 583 | 6 | 2,40 | 2,80 | +0,40 | 0,11 | **tydelig** |
+| MID | 7,5–9,9 | 53 | 6 | 3,64 | 2,96 | -0,67 | 0,41 |  |
+| MID | ≥ 10,0 | 6 | 6 | 4,39 | 3,17 | -1,23 | 1,47 |  |
 | FWD | < 5,0 | 1 | 1 | 0,75 | 0,00 | -0,75 | – |  |
-| FWD | 5,0–7,4 | 115 | 5 | 2,55 | 3,25 | +0,70 | 0,31 | **tydelig** |
-| FWD | 7,5–9,9 | 11 | 5 | 4,08 | 4,36 | +0,28 | 1,24 |  |
-| FWD | ≥ 10,0 | 5 | 5 | 5,87 | 4,60 | -1,27 | 1,79 |  |
+| FWD | 5,0–7,4 | 138 | 6 | 2,58 | 3,12 | +0,54 | 0,28 |  |
+| FWD | 7,5–9,9 | 12 | 6 | 4,19 | 4,17 | -0,02 | 1,17 |  |
+| FWD | ≥ 10,0 | 6 | 6 | 5,88 | 5,17 | -0,71 | 1,56 |  |
 
 ## Posisjon × prisklasse, repo_hybrid
 
 | Posisjon | Prisklasse | n | Runder | Snitt forventet | Snitt faktisk | Skjevhet | SE | Merknad |
 |---|---|---|---|---|---|---|---|---|
-| GKP | < 5,0 | 59 | 5 | 2,69 | 3,15 | +0,46 | 0,38 |  |
-| GKP | 5,0–7,4 | 45 | 5 | 3,26 | 3,69 | +0,43 | 0,42 |  |
-| DEF | < 5,0 | 319 | 5 | 2,49 | 2,42 | -0,07 | 0,15 |  |
-| DEF | 5,0–7,4 | 184 | 5 | 2,96 | 2,83 | -0,13 | 0,23 |  |
-| DEF | 7,5–9,9 | 5 | 5 | 5,90 | 6,60 | +0,70 | 2,93 |  |
-| MID | < 5,0 | 111 | 5 | 2,02 | 2,43 | +0,42 | 0,28 |  |
-| MID | 5,0–7,4 | 488 | 5 | 2,62 | 2,83 | +0,20 | 0,13 |  |
-| MID | 7,5–9,9 | 43 | 5 | 4,10 | 2,70 | -1,40 | 0,43 | **tydelig** |
-| MID | ≥ 10,0 | 5 | 5 | 6,11 | 3,60 | -2,51 | 1,82 |  |
+| GKP | < 5,0 | 70 | 6 | 2,73 | 3,24 | +0,51 | 0,34 |  |
+| GKP | 5,0–7,4 | 54 | 6 | 3,28 | 3,48 | +0,20 | 0,37 |  |
+| DEF | < 5,0 | 382 | 6 | 2,49 | 2,49 | +0,00 | 0,14 |  |
+| DEF | 5,0–7,4 | 218 | 6 | 2,97 | 2,91 | -0,07 | 0,21 |  |
+| DEF | 7,5–9,9 | 6 | 6 | 5,78 | 5,83 | +0,05 | 2,48 |  |
+| MID | < 5,0 | 138 | 6 | 2,02 | 2,29 | +0,27 | 0,23 |  |
+| MID | 5,0–7,4 | 583 | 6 | 2,63 | 2,80 | +0,17 | 0,11 |  |
+| MID | 7,5–9,9 | 53 | 6 | 4,12 | 2,96 | -1,16 | 0,40 | **tydelig** |
+| MID | ≥ 10,0 | 6 | 6 | 6,20 | 3,17 | -3,03 | 1,57 |  |
 | FWD | < 5,0 | 1 | 1 | 1,09 | 0,00 | -1,09 | – |  |
-| FWD | 5,0–7,4 | 115 | 5 | 2,74 | 3,25 | +0,52 | 0,31 |  |
-| FWD | 7,5–9,9 | 11 | 5 | 3,92 | 4,36 | +0,44 | 1,29 |  |
-| FWD | ≥ 10,0 | 5 | 5 | 7,80 | 4,60 | -3,20 | 1,94 |  |
+| FWD | 5,0–7,4 | 138 | 6 | 2,75 | 3,12 | +0,37 | 0,28 |  |
+| FWD | 7,5–9,9 | 12 | 6 | 4,00 | 4,17 | +0,17 | 1,21 |  |
+| FWD | ≥ 10,0 | 6 | 6 | 7,78 | 5,17 | -2,61 | 1,69 |  |
 
 ## Topp ti forventet per runde (kapteinskandidatene)
 
@@ -61,45 +62,44 @@ Topp ti velges separat for hvert poengsett.
 
 | Poengsett | n | Runder | Snitt forventet | Snitt faktisk | Skjevhet | SE | Merknad |
 |---|---|---|---|---|---|---|---|
-| codex | 50 | 5 | 4,75 | 4,68 | -0,07 | 0,58 |  |
-| repo_hybrid | 50 | 5 | 5,68 | 4,50 | -1,18 | 0,60 |  |
+| codex | 60 | 6 | 4,77 | 4,62 | -0,15 | 0,54 |  |
+| repo_hybrid | 60 | 6 | 5,70 | 4,48 | -1,22 | 0,54 | **tydelig** |
 
-### Topp ti codex, siste runde (R12)
-
-| Spiller | Pos | Pris | Forventet | Faktisk | Min |
-|---|---|---|---|---|---|
-| De Cuyper | DEF | 5,5 | 4,93 | 2 | 90 |
-| Haaland | FWD | 15,8 | 4,92 | 9 | 90 |
-| B.Fernandes | MID | 11,6 | 4,76 | 4 | 90 |
-| Isak | FWD | 9,4 | 4,70 | 2 | 90 |
-| Barry | FWD | 5,7 | 4,65 | 2 | 90 |
-| Groß | MID | 6,3 | 4,62 | 2 | 90 |
-| Gabriel | DEF | 8,1 | 4,62 | 1 | 90 |
-| Muharemović | DEF | 5,1 | 4,61 | 8 | 90 |
-| Justin | DEF | 4,5 | 4,51 | 6 | 90 |
-| Tavernier | MID | 6,8 | 4,51 | 10 | 90 |
-
-### Topp ti repo_hybrid, siste runde (R12)
+### Topp ti codex, siste runde (R13)
 
 | Spiller | Pos | Pris | Forventet | Faktisk | Min |
 |---|---|---|---|---|---|
-| B.Fernandes | MID | 11,6 | 6,95 | 4 | 90 |
-| Haaland | FWD | 15,8 | 5,94 | 9 | 90 |
-| De Cuyper | DEF | 5,5 | 5,78 | 2 | 90 |
-| Groß | MID | 6,3 | 5,61 | 2 | 90 |
-| Gibbs-White | MID | 7,8 | 5,29 | 13 | 90 |
-| Gabriel | DEF | 8,1 | 5,26 | 1 | 90 |
-| Muharemović | DEF | 5,1 | 5,21 | 8 | 90 |
-| E.Le Fée | MID | 5,7 | 5,20 | 1 | 68 |
-| Dewsbury-Hall | MID | 6,7 | 5,13 | 6 | 88 |
-| N.Jackson | FWD | 7,3 | 4,95 | 2 | 82 |
+| Haaland | FWD | 15,7 | 5,92 | 8 | 90 |
+| Isak | FWD | 9,4 | 5,34 | 2 | 90 |
+| Tavernier | MID | 6,8 | 5,30 | 1 | 28 |
+| Palmer | MID | 9,7 | 4,71 | 2 | 90 |
+| Barnes | MID | 6,0 | 4,71 | 15 | 90 |
+| Van Hecke | DEF | 5,3 | 4,55 | 0 | 45 |
+| B.Fernandes | MID | 11,6 | 4,54 | 1 | 90 |
+| Rogers | MID | 8,3 | 4,54 | 2 | 90 |
+| Wirtz | MID | 7,6 | 4,53 | 10 | 90 |
+| Evanilson | FWD | 6,7 | 4,50 | 2 | 78 |
+
+### Topp ti repo_hybrid, siste runde (R13)
+
+| Spiller | Pos | Pris | Forventet | Faktisk | Min |
+|---|---|---|---|---|---|
+| Haaland | FWD | 15,7 | 7,69 | 8 | 90 |
+| B.Fernandes | MID | 11,6 | 6,65 | 1 | 90 |
+| Rogers | MID | 8,3 | 6,16 | 2 | 90 |
+| Palmer | MID | 9,7 | 6,11 | 2 | 90 |
+| Tavernier | MID | 6,8 | 5,52 | 1 | 28 |
+| Wirtz | MID | 7,6 | 5,33 | 10 | 90 |
+| Van Hecke | DEF | 5,3 | 5,29 | 0 | 45 |
+| Gabriel | DEF | 8,1 | 5,20 | 2 | 90 |
+| Gibbs-White | MID | 7,8 | 5,13 | 8 | 90 |
+| Rudoni | MID | 5,0 | 5,08 | 10 | 90 |
 
 ## Konklusjon
 
 Tydelige skjevheter:
 
-- codex: MID < 5,0: +0,63 (SE 0,28, 5 runder)
-- codex: MID 5,0–7,4: +0,44 (SE 0,13, 5 runder)
-- codex: MID 7,5–9,9: -0,93 (SE 0,44, 5 runder)
-- codex: FWD 5,0–7,4: +0,70 (SE 0,31, 5 runder)
-- repo_hybrid: MID 7,5–9,9: -1,40 (SE 0,43, 5 runder)
+- codex: MID < 5,0: +0,48 (SE 0,23, 6 runder)
+- codex: MID 5,0–7,4: +0,40 (SE 0,11, 6 runder)
+- repo_hybrid: MID 7,5–9,9: -1,16 (SE 0,40, 6 runder)
+- repo_hybrid: topp ti: -1,22 (SE 0,54, 6 runder)

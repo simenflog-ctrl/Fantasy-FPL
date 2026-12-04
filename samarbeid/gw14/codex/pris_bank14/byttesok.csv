@@ -1,0 +1,49 @@
+bytter,ut,inn,BB,score
+0,,,,384.69127608925777
+1,Justin,Hill,,384.40721043400185
+1,De Cuyper,Hill,,385.2967907732284
+1,Van Hecke,Hill,,384.39295962351355
+1,Rudoni,Manzambi,,384.20130525552486
+1,Barnes,Dewsbury-Hall,,383.25213933351165
+1,Barry,Evanilson,,383.58071792578755
+1,Isak,N.Jackson,,386.639841549632
+1,Tavernier,Gibbs-White,,384.83001859599494
+1,Ødegaard,Dewsbury-Hall,,386.7992825711134
+1,Ødegaard,Gibbs-White,,387.4958160900461
+1,Justin,Muharemović,,385.0478157606688
+1,De Cuyper,Muharemović,,384.8270754486441
+1,Van Hecke,Muharemović,,386.88916501284825
+2,"Tzolakis, Ødegaard","Verbruggen, Gibbs-White",,382.98136609853105
+2,"De Cuyper, Ødegaard","Hill, Manzambi",,380.28362767055717
+2,"Ødegaard, Van Hecke","Hill, Manzambi",,380.9001601933776
+2,"De Cuyper, Van Hecke","Hill, Muharemović",,381.0641369625353
+2,"Ødegaard, Van Hecke","Ajer, Gibbs-White",,383.65216539884227
+2,"Isak, Barnes","N.Jackson, Gibbs-White",,383.08328757558047
+2,"Isak, Rudoni","Dewsbury-Hall, N.Jackson",,383.0920499898242
+2,"Isak, Rudoni","Evanilson, Gibbs-White",,382.6598658699486
+2,"Isak, Rudoni","N.Jackson, Gibbs-White",,383.1571169713811
+2,"Isak, Tavernier","N.Jackson, Gibbs-White",,381.8166632038552
+2,"Isak, Ødegaard","Dewsbury-Hall, N.Jackson",,381.95230828967595
+2,"Isak, Ødegaard","B.Fernandes, Emersonn",,383.3999850587022
+2,"Isak, Ødegaard","Isidor, B.Fernandes",,383.40484629009575
+2,"Isak, Ødegaard","N.Jackson, Gibbs-White",,383.8110740769864
+2,"Justin, Ødegaard","Elvedi, Gibbs-White",,384.66877265488347
+2,"De Cuyper, Ødegaard","Bogle, Gibbs-White",,382.8999114140447
+2,"De Cuyper, Ødegaard","Muharemović, Gibbs-White",,380.88548369156575
+2,"Isak, Van Hecke","Muharemović, N.Jackson",,382.46766322143355
+2,"Ødegaard, Van Hecke","Muharemović, Gibbs-White",,383.8379978118008
+2,"Tavernier, Van Hecke","Jacquet, Gibbs-White",,381.8752429806744
+2,"Ødegaard, Van Hecke","Jacquet, Gibbs-White",,383.1935181227485
+2,"Ødegaard, Van Hecke","Hall, Gibbs-White",,383.9177350461857
+2,"Ødegaard, Van Hecke","Elvedi, Gibbs-White",,383.8256308509616
+3,"Justin, Ødegaard, Van Hecke","Diop, Hill, Gibbs-White",,379.46845337266336
+3,"Isak, Barnes, Ødegaard","B.Fernandes, Gomez, Evanilson",,379.6993945433652
+3,"Isak, Justin, Rudoni","Muharemović, Evanilson, Gibbs-White",,379.2233052332166
+3,"De Cuyper, Ødegaard, Isak","B.Fernandes, Diop, N.Jackson",,378.58937178532494
+3,"De Cuyper, Gabriel, Ødegaard","Hill, Muharemović, Gibbs-White",,378.3416791446656
+3,"Isak, Gabriel, Ødegaard","B.Fernandes, Muharemović, N.Jackson",,377.267908590995
+4,"Tzolakis, Justin, Ødegaard, Van Hecke","Diop, Hill, Verbruggen, Gibbs-White",,374.9374147973174
+4,"Justin, Rudoni, Ødegaard, Van Hecke","Diop, Hill, Gomez, Gibbs-White",,375.3121806612725
+4,"Isak, Barnes, Ødegaard, Van Hecke","Isidor, B.Fernandes, Diop, Gibbs-White",,377.24694190748824
+4,"De Cuyper, Isak, Ødegaard, Van Hecke","B.Fernandes, Diop, Muharemović, N.Jackson",,375.17024079611735
+4,"Groß, De Cuyper, Gabriel, Ødegaard","Mbeumo, Hill, Muharemović, Gibbs-White",,371.54423863586976

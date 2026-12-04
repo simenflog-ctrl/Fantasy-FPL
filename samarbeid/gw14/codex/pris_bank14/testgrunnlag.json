@@ -1,0 +1,7 @@
+{
+  "type": "syntetisk budsjettfølsomhet",
+  "originalbank": 1.5,
+  "testbank": 1.4,
+  "endring": "Kun kopiens picks_gw13.entry_history.bank og oppsett.bank endret; opprinnelige data uendret.",
+  "tolkning": "R14-budsjettproxy; senere bank er også redusert, så horisonten er ikke en ren pristest."
+}

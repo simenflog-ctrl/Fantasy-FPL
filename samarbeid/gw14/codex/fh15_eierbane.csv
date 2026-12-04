@@ -1,0 +1,49 @@
+plan,gw,chip,odegaard_permanent,inn,ut,bank,FT_for,FT_etter,trekk
+A,14,,True,,,1.5,1,2,0
+A,15,FH,True,Diop;Walton;Emersonn;B.Fernandes;Gibbs-White;Vuskovic,Ødegaard;Tavernier;Justin;Isak;Trafford;Silva,1.5,2,2,0
+A,16,,False,Muharemović;Gibbs-White,Ødegaard;Van Hecke,0.1,2,1,0
+A,17,,False,,,0.1,1,2,0
+A,18,,False,,,0.1,2,3,0
+A,19,,False,Gomez;Jacquet,Rudoni;Muharemović,0.0,3,2,0
+B,14,,False,Gibbs-White,Ødegaard,0.2,1,1,0
+B,15,FH,False,Diop;Walton;Emersonn;B.Fernandes;Vuskovic,Tavernier;Justin;Isak;Trafford;Silva,0.2,1,1,0
+B,16,,False,Muharemović,Van Hecke,0.1,1,1,0
+B,17,,False,,,0.1,1,2,0
+B,18,,False,,,0.1,2,3,0
+B,19,,False,Gomez;Jacquet,Rudoni;Muharemović,0.0,3,2,0
+C,14,,False,Muharemović;Gibbs-White,Ødegaard;Van Hecke,0.1,1,1,4
+C,15,FH,False,Van Hecke;Diop;Walton;B.Fernandes;Vuskovic;Isidor,Tavernier;Justin;Muharemović;Isak;Trafford;Silva,0.1,1,1,0
+C,16,,False,,,0.1,1,2,0
+C,17,,False,,,0.1,2,3,0
+C,18,,False,,,0.1,3,4,0
+C,19,,False,Gomez;Jacquet,Rudoni;Muharemović,0.0,4,3,0
+D3,14,,True,Evanilson;Diop;B.Fernandes,Van Hecke;Isak;Barnes,0.0,1,1,8
+D3,15,FH,True,Van Hecke;Walton;O'Shea;Emersonn;Barnes;Gibbs-White;Vuskovic;Isidor,Ødegaard;Tavernier;Evanilson;Barry;Diop;Justin;Trafford;Silva,0.0,1,1,0
+D3,16,,True,,,0.0,1,2,0
+D3,17,,True,,,0.0,2,3,0
+D3,18,,True,,,0.0,3,4,0
+D3,19,,True,Gomez;Jacquet;Isak;Gibbs-White,Evanilson;Rudoni;Justin;B.Fernandes,0.0,4,1,0
+D4,14,,False,Diop;B.Fernandes;Gibbs-White;Isidor,Ødegaard;Van Hecke;Isak;Barnes,0.1,1,1,12
+D4,15,FH,False,Van Hecke;Walton;O'Shea;Emersonn;Barnes;Vuskovic,Tavernier;Barry;Diop;Justin;Trafford;Silva,0.1,1,1,0
+D4,16,,False,,,0.1,1,2,0
+D4,17,,False,,,0.1,2,3,0
+D4,18,,False,,,0.1,3,4,0
+D4,19,,True,Ødegaard;Gomez;Jacquet;Isak,Rudoni;Justin;B.Fernandes;Isidor,0.0,4,1,0
+Claude_P,14,,True,Evanilson,Barry,0.4,1,1,0
+Claude_P,15,FH,True,Barry;Diop;Walton;B.Fernandes;Gibbs-White;Vuskovic;Isidor,Ødegaard;Tavernier;Evanilson;Justin;Isak;Trafford;Silva,0.4,1,1,0
+Claude_P,16,,True,Muharemović,Van Hecke,0.3,1,1,0
+Claude_P,17,,True,,,0.3,1,2,0
+Claude_P,18,,True,,,0.3,2,3,0
+Claude_P,19,,True,Gomez;Jacquet,Rudoni;Muharemović,0.2,3,2,0
+Claude_P2,14,,True,Evanilson,Isak,4.1,1,1,0
+Claude_P2,15,FH,True,Diop;Walton;Emersonn;B.Fernandes;Gibbs-White;Vuskovic,Ødegaard;Tavernier;Evanilson;Justin;Trafford;Silva,4.1,1,1,0
+Claude_P2,16,,True,Gibbs-White,Rudoni,1.1,1,1,0
+Claude_P2,17,,True,,,1.1,1,2,0
+Claude_P2,18,,True,,,1.1,2,3,0
+Claude_P2,19,,True,Muharemović;Jacquet,Van Hecke;Justin,0.3,3,2,0
+Claude_P3,14,,True,Calvert-Lewin,Barry,1.0,1,1,0
+Claude_P3,15,FH,True,Barry;Diop;Walton;B.Fernandes;Gibbs-White;Vuskovic;Isidor,Ødegaard;Tavernier;Justin;Calvert-Lewin;Isak;Trafford;Silva,1.0,1,1,0
+Claude_P3,16,,True,Evanilson,Calvert-Lewin,0.4,1,1,0
+Claude_P3,17,,True,,,0.4,1,2,0
+Claude_P3,18,,True,,,0.4,2,3,0
+Claude_P3,19,,True,Gomez;Jacquet,Van Hecke;Rudoni,0.2,3,2,0

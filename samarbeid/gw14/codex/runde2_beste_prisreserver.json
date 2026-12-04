@@ -1,0 +1,212 @@
+{
+  "99.9": {
+    "tropp": [
+      250,
+      385,
+      60,
+      304,
+      332,
+      449,
+      566,
+      68,
+      183,
+      426,
+      453,
+      480,
+      166,
+      346,
+      411
+    ],
+    "elleve": [
+      385,
+      60,
+      332,
+      566,
+      68,
+      426,
+      453,
+      480,
+      166,
+      346,
+      411
+    ],
+    "benk": [
+      250,
+      449,
+      183,
+      304
+    ],
+    "kaptein": 426,
+    "vise": 411,
+    "poeng": [
+      61.643285678286816,
+      72.77768191464341
+    ],
+    "benk_brutto": [
+      13.876275000000001,
+      15.607712
+    ],
+    "benk_bidrag": [
+      3.0541237026868164,
+      3.462449212843408
+    ],
+    "blend": 67.2104837964651,
+    "kostnad": 99.8,
+    "tropp_navn": [
+      "Leno",
+      "Trafford",
+      "Hill",
+      "O'Shea",
+      "Justin",
+      "Hall",
+      "Silva",
+      "Tavernier",
+      "Rudoni",
+      "B.Fernandes",
+      "Barnes",
+      "Gibbs-White",
+      "N.Jackson",
+      "Calvert-Lewin",
+      "Haaland"
+    ],
+    "elleve_navn": [
+      "Trafford",
+      "Hill",
+      "Justin",
+      "Silva",
+      "Tavernier",
+      "B.Fernandes",
+      "Barnes",
+      "Gibbs-White",
+      "N.Jackson",
+      "Calvert-Lewin",
+      "Haaland"
+    ],
+    "benk_navn": [
+      "Leno",
+      "Hall",
+      "Rudoni",
+      "O'Shea"
+    ],
+    "ut": [
+      "Crooks",
+      "Muharemović"
+    ],
+    "inn": [
+      "Justin",
+      "Rudoni"
+    ],
+    "budsjett": 99.9,
+    "bank": 0.1,
+    "delta_mot_A_FH14": [
+      -0.015879111400579404,
+      -0.011714042959425797
+    ],
+    "kilde": "benk_motor_resultat.json: beste_prisreserver"
+  },
+  "99.6": {
+    "tropp": [
+      250,
+      385,
+      60,
+      173,
+      304,
+      334,
+      566,
+      68,
+      183,
+      426,
+      453,
+      480,
+      166,
+      346,
+      411
+    ],
+    "elleve": [
+      385,
+      60,
+      334,
+      566,
+      68,
+      426,
+      453,
+      480,
+      166,
+      346,
+      411
+    ],
+    "benk": [
+      250,
+      183,
+      173,
+      304
+    ],
+    "kaptein": 426,
+    "vise": 411,
+    "poeng": [
+      61.6147261097351,
+      72.58001154374901
+    ],
+    "benk_brutto": [
+      12.500174000000001,
+      13.680017
+    ],
+    "benk_bidrag": [
+      2.5834191341351,
+      2.783954841949011
+    ],
+    "blend": 67.09736882674204,
+    "kostnad": 99.5,
+    "tropp_navn": [
+      "Leno",
+      "Trafford",
+      "Hill",
+      "Thomas",
+      "O'Shea",
+      "Muharemović",
+      "Silva",
+      "Tavernier",
+      "Rudoni",
+      "B.Fernandes",
+      "Barnes",
+      "Gibbs-White",
+      "N.Jackson",
+      "Calvert-Lewin",
+      "Haaland"
+    ],
+    "elleve_navn": [
+      "Trafford",
+      "Hill",
+      "Muharemović",
+      "Silva",
+      "Tavernier",
+      "B.Fernandes",
+      "Barnes",
+      "Gibbs-White",
+      "N.Jackson",
+      "Calvert-Lewin",
+      "Haaland"
+    ],
+    "benk_navn": [
+      "Leno",
+      "Rudoni",
+      "Thomas",
+      "O'Shea"
+    ],
+    "ut": [
+      "Hall",
+      "Crooks"
+    ],
+    "inn": [
+      "Thomas",
+      "Rudoni"
+    ],
+    "budsjett": 99.6,
+    "bank": 0.1,
+    "delta_mot_A_FH14": [
+      -0.044438679952293114,
+      -0.2093844138538259
+    ],
+    "kilde": "benk_motor_resultat.json: beste_prisreserver"
+  }
+}

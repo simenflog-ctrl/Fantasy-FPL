@@ -1,0 +1,9 @@
+Motor: /Users/simenflogstad/Documents/GitHub/Fantasy-FPL/.claude/worktrees/xenodochial-swartz-6de304/samarbeid/motor/kjor.py
+Traceback (most recent call last):
+  File "samarbeid/gw14/codex/kjor_variant.py", line 13, in <module>
+    kjor.kjor(ROOT / 'samarbeid/gw14', ut=out, oppsett=oppsett)
+  File "/Users/simenflogstad/Documents/GitHub/Fantasy-FPL/.claude/worktrees/xenodochial-swartz-6de304/samarbeid/motor/kjor.py", line 198, in kjor
+    starttropp = kontroller_starttropp(u, uke_mappe) if fh_naa else None
+  File "/Users/simenflogstad/Documents/GitHub/Fantasy-FPL/.claude/worktrees/xenodochial-swartz-6de304/samarbeid/motor/kjor.py", line 160, in kontroller_starttropp
+    raise ValueError('Free Hit i inneværende runde (%d) forutsetter troppen og banken ved starten av runden, men %s '
+ValueError: Free Hit i inneværende runde (14) forutsetter troppen og banken ved starten av runden, men banken 1.4 er ikke banken ved forrige frist (1.5) (picks_gw13.json). Byttene i en Free Hit-runde går tilbake til troppen ved forrige frist, så motoren ville regnet med feil tropp etter runden. Ta runden ut av chips FH, eller regn med troppen og banken ved forrige frist.

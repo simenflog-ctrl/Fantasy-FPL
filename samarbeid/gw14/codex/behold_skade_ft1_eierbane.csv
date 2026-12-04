@@ -1,0 +1,25 @@
+plan,gw,chip,odegaard_permanent,inn,ut,bank,FT_for,FT_etter,trekk
+A,14,,True,,,1.5,1,2,0
+A,15,FH,True,Diop;Walton;Emersonn;B.Fernandes;Gibbs-White;Vuskovic,Ødegaard;Tavernier;Justin;Isak;Trafford;Silva,1.5,2,2,0
+A,16,,True,Muharemović;Gibbs-White,Tavernier;Van Hecke,0.0,2,1,0
+A,17,,True,,,0.0,1,2,0
+A,18,,True,,,0.0,2,3,0
+A,19,,True,Jacquet,Muharemović,0.1,3,3,0
+A_FH14,14,FH,True,Hill;N.Jackson;Leno;Crooks;O'Shea;Muharemović;Calvert-Lewin;B.Fernandes;Hall;Gibbs-White,Gabriel;Ødegaard;Van Hecke;De Cuyper;Groß;Rudoni;Barry;Justin;Isak;Tzolakis,1.5,1,1,0
+A_FH14,15,,True,Gibbs-White,Tavernier,0.1,1,1,0
+A_FH14,16,,True,Muharemović,Van Hecke,0.0,1,1,0
+A_FH14,17,,True,,,0.0,1,2,0
+A_FH14,18,,True,,,0.0,2,3,0
+A_FH14,19,,True,Jacquet,Muharemović,0.1,3,3,0
+Codex_VH_Muh,14,,True,Muharemović,Van Hecke,1.4,1,1,0
+Codex_VH_Muh,15,FH,True,Van Hecke;Diop;Walton;B.Fernandes;Gibbs-White;Vuskovic;Isidor,Ødegaard;Tavernier;Justin;Muharemović;Isak;Trafford;Silva,1.4,1,1,0
+Codex_VH_Muh,16,,True,Gibbs-White,Tavernier,0.0,1,1,0
+Codex_VH_Muh,17,,True,,,0.0,1,2,0
+Codex_VH_Muh,18,,True,,,0.0,2,3,0
+Codex_VH_Muh,19,,True,Jacquet,Muharemović,0.1,3,3,0
+Codex_Tav_Gibbs_VH_Muh,14,,True,Muharemović;Gibbs-White,Tavernier;Van Hecke,0.0,1,1,4
+Codex_Tav_Gibbs_VH_Muh,15,FH,True,Van Hecke;Diop;Walton;B.Fernandes;Vuskovic;Isidor,Ødegaard;Justin;Muharemović;Isak;Trafford;Silva,0.0,1,1,0
+Codex_Tav_Gibbs_VH_Muh,16,,True,,,0.0,1,2,0
+Codex_Tav_Gibbs_VH_Muh,17,,True,,,0.0,2,3,0
+Codex_Tav_Gibbs_VH_Muh,18,,True,,,0.0,3,4,0
+Codex_Tav_Gibbs_VH_Muh,19,,True,Jacquet,Muharemović,0.1,4,4,0

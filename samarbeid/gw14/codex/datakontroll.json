@@ -1,0 +1,60 @@
+{
+  "kjopsunivers": 212,
+  "ulovlig_status": [],
+  "under_halv_start": [
+    {
+      "id": 331,
+      "navn": "Gudmundsson",
+      "status": "d",
+      "sjanse": 50,
+      "p_start_R14": 0.3716,
+      "p_start_R15": 0.3716,
+      "min_p_start": 0.3716
+    },
+    {
+      "id": 471,
+      "navn": "Milenković",
+      "status": "d",
+      "sjanse": 75,
+      "p_start_R14": 0.4582,
+      "p_start_R15": 0.4582,
+      "min_p_start": 0.4582
+    },
+    {
+      "id": 575,
+      "navn": "Yirenkyi",
+      "status": "d",
+      "sjanse": 75,
+      "p_start_R14": 0.3604,
+      "p_start_R15": 0.3604,
+      "min_p_start": 0.3604
+    }
+  ],
+  "lagstyrke_kamper": [
+    12
+  ],
+  "lagstyrke_siste": 12,
+  "spillerhistorikk_siste": 13,
+  "repo_R19_lik_codex": true,
+  "inputkontroll": "OK",
+  "kilde_sha256": {
+    "samarbeid/motor/motor.py": "d3c549dc3587c1f72d1b26be707a5036e7cb6799df1cdb01e821fb787dc04e76",
+    "samarbeid/motor/skadesim.py": "7e766c063ba07566cee8fd98f59187a394ab533aa75d9dfdee420931469fa9e6",
+    "samarbeid/motor/historikk.py": "7b82cc7c7aa39cf79d807cdb31896b8f52d6b54de4a9d4d7a33b8a59b0f35e0e",
+    "samarbeid/motor/kjor.py": "97433802a927f2e44ae5efffcb5749124bdbd8be3c4e71709a05466102dc4559",
+    "samarbeid/motor/uke.py": "b54a0624654551d1ac3d13d29f42e32f10722093d1c625ff85b4745ae4f8cf51",
+    "samarbeid/motor/lag.py": "f3be43ccb655f223499bcb6b34ce010c83947e472b8d5d4564e542d724bebef6",
+    "samarbeid/motor/poeng.py": "80b47f5b94758f1cf5bc65d98b83d588aed5d9abd7f5b8353709763447a110a1",
+    ".claude/worktrees/xenodochial-swartz-6de304/samarbeid/motor/motor.py": "7856c3a7317188c75131b319350d1240de77cf5d148323bc0c0ca34b4e808b9e",
+    ".claude/worktrees/xenodochial-swartz-6de304/samarbeid/motor/skadesim.py": "8bd57b09dba9e568495f8bd15d0c6a8b0c8b296334cf82c445d26b76b5bbb9f7",
+    ".claude/worktrees/xenodochial-swartz-6de304/samarbeid/motor/historikk.py": "7b82cc7c7aa39cf79d807cdb31896b8f52d6b54de4a9d4d7a33b8a59b0f35e0e",
+    ".claude/worktrees/xenodochial-swartz-6de304/samarbeid/motor/kjor.py": "ace3790b614dc13282f47269460d04ae82aee75babc545eb48c39140e09538d7",
+    ".claude/worktrees/xenodochial-swartz-6de304/samarbeid/motor/uke.py": "b54a0624654551d1ac3d13d29f42e32f10722093d1c625ff85b4745ae4f8cf51",
+    ".claude/worktrees/xenodochial-swartz-6de304/samarbeid/motor/lag.py": "f3be43ccb655f223499bcb6b34ce010c83947e472b8d5d4564e542d724bebef6",
+    ".claude/worktrees/xenodochial-swartz-6de304/samarbeid/motor/poeng.py": "d3601f8a68cff45ad150d492f182c75e908322bef4aa1268d5d2722a649e519b",
+    "samarbeid/gw14/motor/input/player_matches.csv": "4d076fa4264732495973079081fb855c6c45703a3f37c4cc8c0ef1200fc71101",
+    "samarbeid/gw14/motor/input/expected_points.csv": "5bbd84c5a09dd90d7f696b2bbfeff6b8f3657bfcca5d19013fa9ee6d6900fe03",
+    "samarbeid/gw14/motor/oppsett.json": "8eb474a861c36e59664357aadcd87e2bcc6ae6abed0f15386cbe76d95e0015c6",
+    "samarbeid/gw14/claude/minutter_overstyring.csv": "36000b30580825d84c34407f5517775656784ce9141898b70d0ee02fc438a2b3"
+  }
+}

@@ -1,0 +1,1073 @@
+{
+  "metode": "Uendret grenmotor lag.select; frosne R14-poeng. 1/2 spillerbytter, minst én opprinnelig benkespiller. Per plass topp 12 etter blend og 5 billigste. Uttømmende lagvalg for alle lovlige forslag. Ikke globalt optimum.",
+  "vurderte_lovlige": 4496,
+  "uttommende_lagvalg": 4496,
+  "baseline": {
+    "tropp": [
+      250,
+      385,
+      60,
+      304,
+      334,
+      449,
+      566,
+      68,
+      289,
+      426,
+      453,
+      480,
+      166,
+      346,
+      411
+    ],
+    "elleve": [
+      385,
+      60,
+      334,
+      566,
+      68,
+      426,
+      453,
+      480,
+      166,
+      346,
+      411
+    ],
+    "benk": [
+      250,
+      449,
+      304,
+      289
+    ],
+    "kaptein": 426,
+    "vise": 411,
+    "poeng": [
+      61.659164789687395,
+      72.78939595760284
+    ],
+    "benk_brutto": [
+      10.897238000000002,
+      12.524056999999999
+    ],
+    "benk_bidrag": [
+      2.627857814087395,
+      2.9933392558028245
+    ],
+    "blend": 67.2242803736451,
+    "kostnad": 100.0,
+    "tropp_navn": [
+      "Leno",
+      "Trafford",
+      "Hill",
+      "O'Shea",
+      "Muharemović",
+      "Hall",
+      "Silva",
+      "Tavernier",
+      "Crooks",
+      "B.Fernandes",
+      "Barnes",
+      "Gibbs-White",
+      "N.Jackson",
+      "Calvert-Lewin",
+      "Haaland"
+    ],
+    "elleve_navn": [
+      "Trafford",
+      "Hill",
+      "Muharemović",
+      "Silva",
+      "Tavernier",
+      "B.Fernandes",
+      "Barnes",
+      "Gibbs-White",
+      "N.Jackson",
+      "Calvert-Lewin",
+      "Haaland"
+    ],
+    "benk_navn": [
+      "Leno",
+      "Hall",
+      "O'Shea",
+      "Crooks"
+    ],
+    "ut": [],
+    "inn": []
+  },
+  "beste_sterkere_benk": [
+    {
+      "tropp": [
+        250,
+        385,
+        60,
+        304,
+        332,
+        449,
+        566,
+        68,
+        183,
+        426,
+        453,
+        480,
+        166,
+        346,
+        411
+      ],
+      "elleve": [
+        385,
+        60,
+        332,
+        566,
+        68,
+        426,
+        453,
+        480,
+        166,
+        346,
+        411
+      ],
+      "benk": [
+        250,
+        449,
+        183,
+        304
+      ],
+      "kaptein": 426,
+      "vise": 411,
+      "poeng": [
+        61.643285678286816,
+        72.77768191464341
+      ],
+      "benk_brutto": [
+        13.876275000000001,
+        15.607712
+      ],
+      "benk_bidrag": [
+        3.0541237026868164,
+        3.462449212843408
+      ],
+      "blend": 67.2104837964651,
+      "kostnad": 99.8,
+      "tropp_navn": [
+        "Leno",
+        "Trafford",
+        "Hill",
+        "O'Shea",
+        "Justin",
+        "Hall",
+        "Silva",
+        "Tavernier",
+        "Rudoni",
+        "B.Fernandes",
+        "Barnes",
+        "Gibbs-White",
+        "N.Jackson",
+        "Calvert-Lewin",
+        "Haaland"
+      ],
+      "elleve_navn": [
+        "Trafford",
+        "Hill",
+        "Justin",
+        "Silva",
+        "Tavernier",
+        "B.Fernandes",
+        "Barnes",
+        "Gibbs-White",
+        "N.Jackson",
+        "Calvert-Lewin",
+        "Haaland"
+      ],
+      "benk_navn": [
+        "Leno",
+        "Hall",
+        "Rudoni",
+        "O'Shea"
+      ],
+      "ut": [
+        "Crooks",
+        "Muharemović"
+      ],
+      "inn": [
+        "Justin",
+        "Rudoni"
+      ]
+    },
+    {
+      "tropp": [
+        250,
+        385,
+        60,
+        304,
+        334,
+        566,
+        650,
+        68,
+        183,
+        426,
+        453,
+        480,
+        166,
+        346,
+        411
+      ],
+      "elleve": [
+        385,
+        60,
+        334,
+        566,
+        68,
+        426,
+        453,
+        480,
+        166,
+        346,
+        411
+      ],
+      "benk": [
+        250,
+        183,
+        650,
+        304
+      ],
+      "kaptein": 426,
+      "vise": 411,
+      "poeng": [
+        61.62608770861482,
+        72.71649735990067
+      ],
+      "benk_brutto": [
+        12.878193000000001,
+        14.651316000000001
+      ],
+      "benk_bidrag": [
+        2.5947807330148205,
+        2.9204406581006586
+      ],
+      "blend": 67.17129253425773,
+      "kostnad": 100.0,
+      "tropp_navn": [
+        "Leno",
+        "Trafford",
+        "Hill",
+        "O'Shea",
+        "Muharemović",
+        "Silva",
+        "Affengruber",
+        "Tavernier",
+        "Rudoni",
+        "B.Fernandes",
+        "Barnes",
+        "Gibbs-White",
+        "N.Jackson",
+        "Calvert-Lewin",
+        "Haaland"
+      ],
+      "elleve_navn": [
+        "Trafford",
+        "Hill",
+        "Muharemović",
+        "Silva",
+        "Tavernier",
+        "B.Fernandes",
+        "Barnes",
+        "Gibbs-White",
+        "N.Jackson",
+        "Calvert-Lewin",
+        "Haaland"
+      ],
+      "benk_navn": [
+        "Leno",
+        "Rudoni",
+        "Affengruber",
+        "O'Shea"
+      ],
+      "ut": [
+        "Hall",
+        "Crooks"
+      ],
+      "inn": [
+        "Affengruber",
+        "Rudoni"
+      ]
+    },
+    {
+      "tropp": [
+        250,
+        385,
+        60,
+        173,
+        304,
+        334,
+        566,
+        68,
+        183,
+        426,
+        453,
+        480,
+        166,
+        346,
+        411
+      ],
+      "elleve": [
+        385,
+        60,
+        334,
+        566,
+        68,
+        426,
+        453,
+        480,
+        166,
+        346,
+        411
+      ],
+      "benk": [
+        250,
+        183,
+        173,
+        304
+      ],
+      "kaptein": 426,
+      "vise": 411,
+      "poeng": [
+        61.6147261097351,
+        72.58001154374901
+      ],
+      "benk_brutto": [
+        12.500174000000001,
+        13.680017
+      ],
+      "benk_bidrag": [
+        2.5834191341351,
+        2.783954841949011
+      ],
+      "blend": 67.09736882674204,
+      "kostnad": 99.5,
+      "tropp_navn": [
+        "Leno",
+        "Trafford",
+        "Hill",
+        "Thomas",
+        "O'Shea",
+        "Muharemović",
+        "Silva",
+        "Tavernier",
+        "Rudoni",
+        "B.Fernandes",
+        "Barnes",
+        "Gibbs-White",
+        "N.Jackson",
+        "Calvert-Lewin",
+        "Haaland"
+      ],
+      "elleve_navn": [
+        "Trafford",
+        "Hill",
+        "Muharemović",
+        "Silva",
+        "Tavernier",
+        "B.Fernandes",
+        "Barnes",
+        "Gibbs-White",
+        "N.Jackson",
+        "Calvert-Lewin",
+        "Haaland"
+      ],
+      "benk_navn": [
+        "Leno",
+        "Rudoni",
+        "Thomas",
+        "O'Shea"
+      ],
+      "ut": [
+        "Hall",
+        "Crooks"
+      ],
+      "inn": [
+        "Thomas",
+        "Rudoni"
+      ]
+    },
+    {
+      "tropp": [
+        250,
+        385,
+        60,
+        332,
+        449,
+        566,
+        650,
+        68,
+        289,
+        426,
+        453,
+        480,
+        166,
+        346,
+        411
+      ],
+      "elleve": [
+        385,
+        60,
+        332,
+        566,
+        68,
+        426,
+        453,
+        480,
+        166,
+        346,
+        411
+      ],
+      "benk": [
+        250,
+        449,
+        650,
+        289
+      ],
+      "kaptein": 426,
+      "vise": 411,
+      "poeng": [
+        61.47277553729948,
+        72.66237413130003
+      ],
+      "benk_brutto": [
+        11.458993000000001,
+        13.547623
+      ],
+      "benk_bidrag": [
+        2.8836135616994865,
+        3.3471414295000153
+      ],
+      "blend": 67.06757483429975,
+      "kostnad": 99.8,
+      "tropp_navn": [
+        "Leno",
+        "Trafford",
+        "Hill",
+        "Justin",
+        "Hall",
+        "Silva",
+        "Affengruber",
+        "Tavernier",
+        "Crooks",
+        "B.Fernandes",
+        "Barnes",
+        "Gibbs-White",
+        "N.Jackson",
+        "Calvert-Lewin",
+        "Haaland"
+      ],
+      "elleve_navn": [
+        "Trafford",
+        "Hill",
+        "Justin",
+        "Silva",
+        "Tavernier",
+        "B.Fernandes",
+        "Barnes",
+        "Gibbs-White",
+        "N.Jackson",
+        "Calvert-Lewin",
+        "Haaland"
+      ],
+      "benk_navn": [
+        "Leno",
+        "Hall",
+        "Affengruber",
+        "Crooks"
+      ],
+      "ut": [
+        "O'Shea",
+        "Muharemović"
+      ],
+      "inn": [
+        "Affengruber",
+        "Justin"
+      ]
+    },
+    {
+      "tropp": [
+        250,
+        385,
+        60,
+        304,
+        334,
+        566,
+        656,
+        68,
+        183,
+        426,
+        453,
+        480,
+        166,
+        346,
+        411
+      ],
+      "elleve": [
+        385,
+        60,
+        334,
+        566,
+        68,
+        426,
+        453,
+        480,
+        166,
+        346,
+        411
+      ],
+      "benk": [
+        250,
+        183,
+        656,
+        304
+      ],
+      "kaptein": 426,
+      "vise": 411,
+      "poeng": [
+        61.56752172355458,
+        72.50261049629299
+      ],
+      "benk_brutto": [
+        12.492087000000001,
+        13.549487000000003
+      ],
+      "benk_bidrag": [
+        2.5362147479545762,
+        2.7065537944929794
+      ],
+      "blend": 67.03506610992378,
+      "kostnad": 99.5,
+      "tropp_navn": [
+        "Leno",
+        "Trafford",
+        "Hill",
+        "O'Shea",
+        "Muharemović",
+        "Silva",
+        "Mfuni",
+        "Tavernier",
+        "Rudoni",
+        "B.Fernandes",
+        "Barnes",
+        "Gibbs-White",
+        "N.Jackson",
+        "Calvert-Lewin",
+        "Haaland"
+      ],
+      "elleve_navn": [
+        "Trafford",
+        "Hill",
+        "Muharemović",
+        "Silva",
+        "Tavernier",
+        "B.Fernandes",
+        "Barnes",
+        "Gibbs-White",
+        "N.Jackson",
+        "Calvert-Lewin",
+        "Haaland"
+      ],
+      "benk_navn": [
+        "Leno",
+        "Rudoni",
+        "Mfuni",
+        "O'Shea"
+      ],
+      "ut": [
+        "Hall",
+        "Crooks"
+      ],
+      "inn": [
+        "Mfuni",
+        "Rudoni"
+      ]
+    }
+  ],
+  "beste_totalt": [
+    {
+      "tropp": [
+        250,
+        385,
+        60,
+        304,
+        334,
+        449,
+        566,
+        68,
+        289,
+        426,
+        453,
+        480,
+        166,
+        346,
+        411
+      ],
+      "elleve": [
+        385,
+        60,
+        334,
+        566,
+        68,
+        426,
+        453,
+        480,
+        166,
+        346,
+        411
+      ],
+      "benk": [
+        250,
+        449,
+        304,
+        289
+      ],
+      "kaptein": 426,
+      "vise": 411,
+      "poeng": [
+        61.659164789687395,
+        72.78939595760284
+      ],
+      "benk_brutto": [
+        10.897238000000002,
+        12.524056999999999
+      ],
+      "benk_bidrag": [
+        2.627857814087395,
+        2.9933392558028245
+      ],
+      "blend": 67.2242803736451,
+      "kostnad": 100.0,
+      "tropp_navn": [
+        "Leno",
+        "Trafford",
+        "Hill",
+        "O'Shea",
+        "Muharemović",
+        "Hall",
+        "Silva",
+        "Tavernier",
+        "Crooks",
+        "B.Fernandes",
+        "Barnes",
+        "Gibbs-White",
+        "N.Jackson",
+        "Calvert-Lewin",
+        "Haaland"
+      ],
+      "elleve_navn": [
+        "Trafford",
+        "Hill",
+        "Muharemović",
+        "Silva",
+        "Tavernier",
+        "B.Fernandes",
+        "Barnes",
+        "Gibbs-White",
+        "N.Jackson",
+        "Calvert-Lewin",
+        "Haaland"
+      ],
+      "benk_navn": [
+        "Leno",
+        "Hall",
+        "O'Shea",
+        "Crooks"
+      ],
+      "ut": [],
+      "inn": []
+    },
+    {
+      "tropp": [
+        385,
+        496,
+        60,
+        304,
+        334,
+        449,
+        566,
+        68,
+        289,
+        426,
+        453,
+        480,
+        166,
+        346,
+        411
+      ],
+      "elleve": [
+        385,
+        60,
+        334,
+        566,
+        68,
+        426,
+        453,
+        480,
+        166,
+        346,
+        411
+      ],
+      "benk": [
+        496,
+        449,
+        304,
+        289
+      ],
+      "kaptein": 426,
+      "vise": 411,
+      "poeng": [
+        61.6679948724874,
+        72.76484452720283
+      ],
+      "benk_brutto": [
+        11.056914,
+        12.080089000000001
+      ],
+      "benk_bidrag": [
+        2.636687896887395,
+        2.9687878254028246
+      ],
+      "blend": 67.2164196998451,
+      "kostnad": 100.0,
+      "tropp_navn": [
+        "Trafford",
+        "Kinsky",
+        "Hill",
+        "O'Shea",
+        "Muharemović",
+        "Hall",
+        "Silva",
+        "Tavernier",
+        "Crooks",
+        "B.Fernandes",
+        "Barnes",
+        "Gibbs-White",
+        "N.Jackson",
+        "Calvert-Lewin",
+        "Haaland"
+      ],
+      "elleve_navn": [
+        "Trafford",
+        "Hill",
+        "Muharemović",
+        "Silva",
+        "Tavernier",
+        "B.Fernandes",
+        "Barnes",
+        "Gibbs-White",
+        "N.Jackson",
+        "Calvert-Lewin",
+        "Haaland"
+      ],
+      "benk_navn": [
+        "Kinsky",
+        "Hall",
+        "O'Shea",
+        "Crooks"
+      ],
+      "ut": [
+        "Leno"
+      ],
+      "inn": [
+        "Kinsky"
+      ]
+    },
+    {
+      "tropp": [
+        250,
+        385,
+        60,
+        334,
+        449,
+        539,
+        566,
+        68,
+        289,
+        426,
+        453,
+        480,
+        166,
+        346,
+        411
+      ],
+      "elleve": [
+        385,
+        60,
+        334,
+        566,
+        68,
+        426,
+        453,
+        480,
+        166,
+        346,
+        411
+      ],
+      "benk": [
+        250,
+        449,
+        539,
+        289
+      ],
+      "kaptein": 426,
+      "vise": 411,
+      "poeng": [
+        61.62947842283625,
+        72.79544768496353
+      ],
+      "benk_brutto": [
+        10.541027000000001,
+        12.371867
+      ],
+      "benk_bidrag": [
+        2.5981714472362496,
+        2.999390983163543
+      ],
+      "blend": 67.21246305389988,
+      "kostnad": 100.0,
+      "tropp_navn": [
+        "Leno",
+        "Trafford",
+        "Hill",
+        "Muharemović",
+        "Hall",
+        "O'Nien",
+        "Silva",
+        "Tavernier",
+        "Crooks",
+        "B.Fernandes",
+        "Barnes",
+        "Gibbs-White",
+        "N.Jackson",
+        "Calvert-Lewin",
+        "Haaland"
+      ],
+      "elleve_navn": [
+        "Trafford",
+        "Hill",
+        "Muharemović",
+        "Silva",
+        "Tavernier",
+        "B.Fernandes",
+        "Barnes",
+        "Gibbs-White",
+        "N.Jackson",
+        "Calvert-Lewin",
+        "Haaland"
+      ],
+      "benk_navn": [
+        "Leno",
+        "Hall",
+        "O'Nien",
+        "Crooks"
+      ],
+      "ut": [
+        "O'Shea"
+      ],
+      "inn": [
+        "O'Nien"
+      ]
+    }
+  ],
+  "beste_prisreserver": {
+    "99.9": {
+      "tropp": [
+        250,
+        385,
+        60,
+        304,
+        332,
+        449,
+        566,
+        68,
+        183,
+        426,
+        453,
+        480,
+        166,
+        346,
+        411
+      ],
+      "elleve": [
+        385,
+        60,
+        332,
+        566,
+        68,
+        426,
+        453,
+        480,
+        166,
+        346,
+        411
+      ],
+      "benk": [
+        250,
+        449,
+        183,
+        304
+      ],
+      "kaptein": 426,
+      "vise": 411,
+      "poeng": [
+        61.643285678286816,
+        72.77768191464341
+      ],
+      "benk_brutto": [
+        13.876275000000001,
+        15.607712
+      ],
+      "benk_bidrag": [
+        3.0541237026868164,
+        3.462449212843408
+      ],
+      "blend": 67.2104837964651,
+      "kostnad": 99.8,
+      "tropp_navn": [
+        "Leno",
+        "Trafford",
+        "Hill",
+        "O'Shea",
+        "Justin",
+        "Hall",
+        "Silva",
+        "Tavernier",
+        "Rudoni",
+        "B.Fernandes",
+        "Barnes",
+        "Gibbs-White",
+        "N.Jackson",
+        "Calvert-Lewin",
+        "Haaland"
+      ],
+      "elleve_navn": [
+        "Trafford",
+        "Hill",
+        "Justin",
+        "Silva",
+        "Tavernier",
+        "B.Fernandes",
+        "Barnes",
+        "Gibbs-White",
+        "N.Jackson",
+        "Calvert-Lewin",
+        "Haaland"
+      ],
+      "benk_navn": [
+        "Leno",
+        "Hall",
+        "Rudoni",
+        "O'Shea"
+      ],
+      "ut": [
+        "Crooks",
+        "Muharemović"
+      ],
+      "inn": [
+        "Justin",
+        "Rudoni"
+      ]
+    },
+    "99.6": {
+      "tropp": [
+        250,
+        385,
+        60,
+        173,
+        304,
+        334,
+        566,
+        68,
+        183,
+        426,
+        453,
+        480,
+        166,
+        346,
+        411
+      ],
+      "elleve": [
+        385,
+        60,
+        334,
+        566,
+        68,
+        426,
+        453,
+        480,
+        166,
+        346,
+        411
+      ],
+      "benk": [
+        250,
+        183,
+        173,
+        304
+      ],
+      "kaptein": 426,
+      "vise": 411,
+      "poeng": [
+        61.6147261097351,
+        72.58001154374901
+      ],
+      "benk_brutto": [
+        12.500174000000001,
+        13.680017
+      ],
+      "benk_bidrag": [
+        2.5834191341351,
+        2.783954841949011
+      ],
+      "blend": 67.09736882674204,
+      "kostnad": 99.5,
+      "tropp_navn": [
+        "Leno",
+        "Trafford",
+        "Hill",
+        "Thomas",
+        "O'Shea",
+        "Muharemović",
+        "Silva",
+        "Tavernier",
+        "Rudoni",
+        "B.Fernandes",
+        "Barnes",
+        "Gibbs-White",
+        "N.Jackson",
+        "Calvert-Lewin",
+        "Haaland"
+      ],
+      "elleve_navn": [
+        "Trafford",
+        "Hill",
+        "Muharemović",
+        "Silva",
+        "Tavernier",
+        "B.Fernandes",
+        "Barnes",
+        "Gibbs-White",
+        "N.Jackson",
+        "Calvert-Lewin",
+        "Haaland"
+      ],
+      "benk_navn": [
+        "Leno",
+        "Rudoni",
+        "Thomas",
+        "O'Shea"
+      ],
+      "ut": [
+        "Hall",
+        "Crooks"
+      ],
+      "inn": [
+        "Thomas",
+        "Rudoni"
+      ]
+    }
+  }
+}

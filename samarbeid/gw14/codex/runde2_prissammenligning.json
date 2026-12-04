@@ -1,0 +1,125 @@
+[
+  {
+    "variant": "fh_naa",
+    "bank": 1.5,
+    "budsjett": 100.0,
+    "fh_bank": 0.0,
+    "poeng": [
+      61.65916513675438,
+      72.78939713250107
+    ],
+    "delta_mot_fh_naa": [
+      0.0,
+      0.0
+    ],
+    "elleve": [
+      "Trafford",
+      "Hill",
+      "Muharemović",
+      "Silva",
+      "Tavernier",
+      "B.Fernandes",
+      "Barnes",
+      "Gibbs-White",
+      "N.Jackson",
+      "Calvert-Lewin",
+      "Haaland"
+    ],
+    "benk": [
+      "Leno",
+      "Hall",
+      "O'Shea",
+      "Crooks"
+    ],
+    "ut": [],
+    "inn": [],
+    "kaptein": "B.Fernandes",
+    "vise": "Haaland"
+  },
+  {
+    "variant": "pris_bank14",
+    "bank": 1.4,
+    "budsjett": 99.9,
+    "fh_bank": 0.0,
+    "poeng": [
+      61.61205621553715,
+      72.72099582304357
+    ],
+    "delta_mot_fh_naa": [
+      -0.047108921217230204,
+      -0.06840130945749934
+    ],
+    "elleve": [
+      "Trafford",
+      "Hill",
+      "Muharemović",
+      "Silva",
+      "Tavernier",
+      "B.Fernandes",
+      "Barnes",
+      "Gibbs-White",
+      "N.Jackson",
+      "Calvert-Lewin",
+      "Haaland"
+    ],
+    "benk": [
+      "Walton",
+      "Hall",
+      "O'Shea",
+      "Crooks"
+    ],
+    "ut": [
+      "Leno"
+    ],
+    "inn": [
+      "Walton"
+    ],
+    "kaptein": "B.Fernandes",
+    "vise": "Haaland"
+  },
+  {
+    "variant": "pris_bank11",
+    "bank": 1.1,
+    "budsjett": 99.6,
+    "fh_bank": 0.0,
+    "poeng": [
+      61.527186755179756,
+      72.52825890163808
+    ],
+    "delta_mot_fh_naa": [
+      -0.13197838157462627,
+      -0.2611382308629828
+    ],
+    "elleve": [
+      "Trafford",
+      "Hill",
+      "Muharemović",
+      "Silva",
+      "Tavernier",
+      "B.Fernandes",
+      "Barnes",
+      "Gibbs-White",
+      "N.Jackson",
+      "Calvert-Lewin",
+      "Haaland"
+    ],
+    "benk": [
+      "Tzolakis",
+      "Rudoni",
+      "O'Nien",
+      "O'Shea"
+    ],
+    "ut": [
+      "Hall",
+      "Leno",
+      "Crooks"
+    ],
+    "inn": [
+      "O'Nien",
+      "Tzolakis",
+      "Rudoni"
+    ],
+    "kaptein": "B.Fernandes",
+    "vise": "Haaland"
+  }
+]
