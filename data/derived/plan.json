@@ -1,61 +1,11 @@
 {
- "generated_for_gw": 13,
+ "generated_for_gw": 14,
  "status": "Optimal",
- "objective": 340.33,
+ "objective": 346.68,
  "chip_note": "",
  "plan": [
   {
-   "gw": 13,
-   "chip": "",
-   "in": [
-    "Konsa"
-   ],
-   "out": [
-    "Bogle"
-   ],
-   "hits": 0,
-   "captain": "Haaland",
-   "xi": [
-    "Tzolakis",
-    "Gabriel",
-    "Van Hecke",
-    "Konsa",
-    "Mbeumo",
-    "Tavernier",
-    "Groß",
-    "Rudoni",
-    "Haaland",
-    "Isak",
-    "Barry"
-   ]
-  },
-  {
    "gw": 14,
-   "chip": "",
-   "in": [
-    "Evanilson"
-   ],
-   "out": [
-    "Isak"
-   ],
-   "hits": 0,
-   "captain": "Haaland",
-   "xi": [
-    "Trafford",
-    "Gabriel",
-    "Van Hecke",
-    "Konsa",
-    "Justin",
-    "Mbeumo",
-    "Tavernier",
-    "Groß",
-    "Haaland",
-    "Evanilson",
-    "Barry"
-   ]
-  },
-  {
-   "gw": 15,
    "chip": "",
    "in": [
     "Gibbs-White"
@@ -66,27 +16,50 @@
    "hits": 0,
    "captain": "Haaland",
    "xi": [
+    "Trafford",
+    "Gabriel",
+    "Van Hecke",
+    "Silva",
+    "Justin",
+    "Gibbs-White",
+    "Tavernier",
+    "Groß",
+    "Barnes",
+    "Haaland",
+    "Barry"
+   ]
+  },
+  {
+   "gw": 15,
+   "chip": "",
+   "in": [],
+   "out": [],
+   "hits": 0,
+   "captain": "Haaland",
+   "xi": [
     "Tzolakis",
     "Gabriel",
     "De Cuyper",
     "Van Hecke",
-    "Konsa",
     "Gibbs-White",
-    "Mbeumo",
     "Tavernier",
     "Groß",
+    "Barnes",
     "Rudoni",
-    "Haaland"
+    "Haaland",
+    "Isak"
    ]
   },
   {
    "gw": 16,
    "chip": "",
    "in": [
-    "Rogers"
+    "Rogers",
+    "Evanilson"
    ],
    "out": [
-    "Mbeumo"
+    "Isak",
+    "Barnes"
    ],
    "hits": 0,
    "captain": "Haaland",
@@ -94,7 +67,7 @@
     "Trafford",
     "Gabriel",
     "De Cuyper",
-    "Konsa",
+    "Silva",
     "Justin",
     "Rogers",
     "Gibbs-White",
@@ -118,8 +91,8 @@
    "xi": [
     "Raya",
     "Gabriel",
+    "De Cuyper",
     "Van Hecke",
-    "Konsa",
     "Rogers",
     "Gibbs-White",
     "Tavernier",
@@ -127,6 +100,31 @@
     "Haaland",
     "Evanilson",
     "Barry"
+   ]
+  },
+  {
+   "gw": 18,
+   "chip": "",
+   "in": [
+    "Konsa"
+   ],
+   "out": [
+    "De Cuyper"
+   ],
+   "hits": 0,
+   "captain": "Haaland",
+   "xi": [
+    "Raya",
+    "Gabriel",
+    "Van Hecke",
+    "Silva",
+    "Konsa",
+    "Rogers",
+    "Gibbs-White",
+    "Tavernier",
+    "Groß",
+    "Haaland",
+    "Evanilson"
    ]
   }
  ]
