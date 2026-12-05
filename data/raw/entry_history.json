@@ -14,6 +14,11 @@
    "event": 11,
    "name": "bboost",
    "time": "2026-11-21T08:55:00.838835Z"
+  },
+  {
+   "event": 14,
+   "name": "freehit",
+   "time": "2026-12-04T14:34:27.963668Z"
   }
  ],
  "current": [
@@ -202,15 +207,30 @@
    "event": 13,
    "event_transfers": 2,
    "event_transfers_cost": 0,
-   "overall_rank": 163349,
-   "overall_rank_percentage": "1",
+   "overall_rank": 182758,
+   "overall_rank_percentage": "2",
    "percentile_rank": 5,
    "points": 66,
    "points_on_bench": 8,
-   "rank": 144778,
-   "rank_sort": 149902,
+   "rank": 243839,
+   "rank_sort": 251125,
    "total_points": 830,
    "value": 1020
+  },
+  {
+   "bank": 15,
+   "event": 14,
+   "event_transfers": 0,
+   "event_transfers_cost": 0,
+   "overall_rank": 182758,
+   "overall_rank_percentage": null,
+   "percentile_rank": null,
+   "points": 0,
+   "points_on_bench": 0,
+   "rank": null,
+   "rank_sort": null,
+   "total_points": 830,
+   "value": 1025
   }
  ],
  "past": [
