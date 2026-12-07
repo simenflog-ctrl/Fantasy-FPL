@@ -1,7 +1,7 @@
 {
  "generated_for_gw": 15,
  "status": "Optimal",
- "objective": 339.02,
+ "objective": 339.68,
  "chip_note": "",
  "plan": [
   {
@@ -82,44 +82,46 @@
   {
    "gw": 18,
    "chip": "",
-   "in": [],
-   "out": [],
+   "in": [
+    "Tzolakis"
+   ],
+   "out": [
+    "Trafford"
+   ],
    "hits": 0,
-   "captain": "Haaland",
+   "captain": "B.Fernandes",
    "xi": [
-    "Trafford",
+    "Tzolakis",
     "Gabriel",
     "Muharemović",
     "Silva",
-    "Hall",
     "B.Fernandes",
     "Gibbs-White",
     "Groß",
     "Barnes",
     "Haaland",
-    "Evanilson"
+    "Evanilson",
+    "Calvert-Lewin"
    ]
   },
   {
    "gw": 19,
    "chip": "",
    "in": [
-    "Rogers",
-    "Wirtz"
+    "De Cuyper"
    ],
    "out": [
-    "Crooks",
-    "B.Fernandes"
+    "Hall"
    ],
    "hits": 0,
    "captain": "Haaland",
    "xi": [
-    "Trafford",
+    "Tzolakis",
     "Gabriel",
+    "De Cuyper",
     "Muharemović",
     "Silva",
-    "Rogers",
-    "Wirtz",
+    "B.Fernandes",
     "Gibbs-White",
     "Groß",
     "Haaland",
