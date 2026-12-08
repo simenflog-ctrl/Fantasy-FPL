@@ -53,6 +53,8 @@ def kontroller_oppsett(o, uke_mappe=None):
     Funnet av Codex i kontrollene 19. og 21. november: ukjente chips, felles BB/FH utenfor vinduet eller i samme runde,
     horisont over chipvinduet, en oppgitt overstyringsfil som ikke finnes, `fh_start` uten tilgjengelig Free Hit (F1),
     og gratisbytter, FT-følsomhet eller vekt som ikke er lovlige tall (F2; 1,9 gratisbytter ble før regnet som 1).
+    Free Hit i inneværende runde er lovlig fra 1. desember (egen plan, se README), men ikke som felles FH-runde
+    for alle alternativene, og ikke med 0 gratisbytter.
     """
     feil = ['mangler «%s»' % k for k in ('runde', 'gratisbytter') if k not in o]
     if feil:
@@ -74,6 +76,9 @@ def kontroller_oppsett(o, uke_mappe=None):
         vekt_ok = False
     if not vekt_ok:
         feil.append('vekt_codex må være et tall i [0, 1], ikke %r' % (vekt,))
+    for p in o.get('behold') or []:
+        if heltall(p) is None or heltall(p) <= 0:
+            feil.append('behold: %r er ikke en spiller-ID' % (p,))
     if heltall(o.get('maks_bytter', 4)) is None or heltall(o.get('maks_bytter', 4)) < 0:
         feil.append('maks_bytter må være et heltall >= 0')
     h = o.get('horisont_til')
@@ -91,7 +96,11 @@ def kontroller_oppsett(o, uke_mappe=None):
             if heltall(g) is None or not runde <= heltall(g) <= min(slutt, vindu):
                 feil.append('chips %s: %r er ikke en runde i horisonten %d-%d' % (c, g, runde, min(slutt, vindu)))
     if runde in (chips.get('FH') or []):
-        feil.append('Free Hit i inneværende runde (%d) støttes ikke' % runde)
+        # Free Hit nå: gratisbyttene står uendret til neste runde, og 0 betyr at byttene alt er gjort i runden.
+        if ft == 0:
+            feil.append('gratisbytter 0 kan ikke regnes med Free Hit i inneværende runde (%d)' % runde)
+        if any(heltall(v) == 0 for v in o.get('ft_folsomhet') or []):
+            feil.append('ft_folsomhet: 0 gratisbytter kan ikke regnes med Free Hit i inneværende runde (%d)' % runde)
     fs = o.get('fh_start')
     if fs is not None:
         if heltall(fs) is None or not runde < heltall(fs) <= slutt:
@@ -116,12 +125,43 @@ def kontroller_oppsett(o, uke_mappe=None):
         feil.append('felles_chip BB %s er ikke blant chips BB %s' % (bb, chips['BB']))
     if fh is not None and 'FH' in chips and fh not in chips['FH']:
         feil.append('felles_chip FH %s er ikke blant chips FH %s' % (fh, chips['FH']))
+    if fh is not None and heltall(fh) == runde:
+        feil.append('felles_chip FH kan ikke være inneværende runde (%d): planer med bytter nå kan ikke ha Free Hit nå. '
+                    'Free Hit nå regnes som eget alternativ (A_FH%d) når runden står i chips FH' % (runde, runde))
     if bb is not None and bb == fh:
         feil.append('Bench Boost og Free Hit kan ikke stå i samme runde (%s)' % bb)
     if uke_mappe is not None and o.get('overstyringer') and not (Path(uke_mappe) / o['overstyringer']).exists():
         feil.append('overstyringsfilen %s finnes ikke' % o['overstyringer'])
     if feil:
         raise ValueError('Feil i oppsett.json: ' + '; '.join(feil))
+
+
+def kontroller_starttropp(u, uke_mappe):
+    """Free Hit nå forutsetter troppen, salgsverdiene og banken ved starten av runden, for Free Hit-laget går tilbake til
+    dem. Er det alt gjort bytter i runden, beskriver `salgspriser.json` og `bank` en annen tropp, og motoren ville regnet
+    med feil tropp etter runden; positive gratisbytter beviser ikke at ingen bytter er gjort (Codex' kontroll 1. des, F1).
+
+    Kontrolleres mot `data/picks_gw<runde-1>.json` (troppen og banken ved forrige frist) når filen finnes, og ikke når
+    forrige runde var en Free Hit (da viser filen det midlertidige laget). Returnerer en kort tekst til kontroll.json.
+    """
+    fil = Path(uke_mappe) / 'data' / ('picks_gw%d.json' % (u.g0 - 1))
+    if not fil.exists():
+        return 'ikke kontrollert: %s mangler' % fil.name
+    pk = les_json(fil)
+    if pk.get('active_chip') == 'freehit':
+        return 'ikke kontrollert: Free Hit i runde %d' % (u.g0 - 1)
+    feil = []
+    if {int(x['element']) for x in pk['picks']} != set(u.orig):
+        feil.append('troppen i salgspriser.json er ikke troppen ved forrige frist')
+    bank = (pk.get('entry_history') or {}).get('bank')
+    if bank is not None and int(bank) != u.bank:
+        feil.append('banken %.1f er ikke banken ved forrige frist (%.1f)' % (u.bank / 10, int(bank) / 10))
+    if feil:
+        raise ValueError('Free Hit i inneværende runde (%d) forutsetter troppen og banken ved starten av runden, men %s '
+                         '(%s). Byttene i en Free Hit-runde går tilbake til troppen ved forrige frist, så motoren ville '
+                         'regnet med feil tropp etter runden. Ta runden ut av chips FH, eller regn med troppen og banken '
+                         'ved forrige frist.' % (u.g0, ' og '.join(feil), fil.name))
+    return 'kontrollert mot ' + fil.name
 
 
 def sha(p):
@@ -154,6 +194,8 @@ def kjor(uke_mappe, ut=None, bare_poeng=False, uten_skadesim=False, oppsett=None
     u = Uke.fra_mappe(uke_mappe, runde, slutt, bank=bank, sesong=o.get('sesong'), input_mappe=inn)
     u.kontroller_input()
     u.kontroller_tropp()
+    fh_naa = runde in ((o.get('chips') or {}).get('FH') or [])
+    starttropp = kontroller_starttropp(u, uke_mappe) if fh_naa else None
 
     # 1. Minutter og spillerpoeng
     tabell = o.get('minuttabell')
@@ -190,7 +232,7 @@ def kjor(uke_mappe, ut=None, bare_poeng=False, uten_skadesim=False, oppsett=None
     # 2. Standardanalyse: søk, rutenett, A-D, E, F, G
     chips = o.get('chips', {})
     m = Motor(u, pr, ft=o['gratisbytter'], vekt=vekt, bb_runder=chips.get('BB'), fh_runder=chips.get('FH'),
-              fh_start=o.get('fh_start'), tmp=ut)
+              fh_start=o.get('fh_start'), tmp=ut, behold=o.get('behold'))
     res = m.standardanalyse(maks_bytter=int(o.get('maks_bytter', 4)), logg=logg)
     skriv_csv(ut / 'alternativer.csv', res['alternativer'])
     skriv_csv(ut / 'byttesok.csv', res['byttesok'])
@@ -198,29 +240,44 @@ def kjor(uke_mappe, ut=None, bare_poeng=False, uten_skadesim=False, oppsett=None
     skriv_csv(ut / 'kapteiner.csv', res['kapteiner'])
     logg('Standardanalyse ferdig etter %.0f s: valg %s, BB %s, FH %s' % (time.time() - start, res['valg'], res['bb'], res['fh']))
 
-    # 3. Felles chipdatoer: rull, søkets beste og Claudes egne alternativer på nøyaktig samme vilkår
+    # 3. Felles chipdatoer: rull, søkets beste og Claudes egne alternativer på nøyaktig samme vilkår.
+    #    Free Hit nå (inneværende runde i chips FH) er et eget alternativ, A_FH<runde>: dagens tropp med eget lag i
+    #    runden og de samme gratisbyttene videre, på samme BB-runde som de andre (se Motor.chipdatoer).
     felles = o.get('felles_chip') or {}
     bb = felles.get('BB', res['bb'])
     fh = felles.get('FH', res['fh'])
     tropper = {m.etikett(n): s for n, s in res['valgt'].items()}
+    if m.FH_NAA:
+        tropper[m.FH_NAA] = m.ORIG.copy()
     for a in o.get('alternativer', []):
         assert a['navn'] not in tropper, 'Alternativnavn i bruk: ' + a['navn']
         tropper[a['navn']] = m.tropp_etter(a.get('ut', []), a.get('inn', []))
-    planer, rader = m.faste_planer(tropper, bb, fh)
+    bbs, fhs = m.chipdatoer(tropper, bb, fh, res['fh_naa'])
+    planer, rader = m.faste_planer(tropper, bbs, fhs)
     skriv_csv(ut / 'alternativer_felles.csv', rader)
     egne = [a['navn'] for a in o.get('alternativer', [])]
     if egne:      # hvert eget alternativ med alle lovlige chipdatoer, ikke bare de felles (Codex' kontroll, F11)
         skriv_csv(ut / 'chiprutenett_egne.csv', m.rutenett_for({k: tropper[k] for k in egne}))
     if o.get('ft_folsomhet'):
-        skriv_csv(ut / 'ft_folsomhet.csv', m.ft_folsomhet(tropper, bb, fh, o['ft_folsomhet']))
+        skriv_csv(ut / 'ft_folsomhet.csv', m.ft_folsomhet(tropper, bbs, fhs, o['ft_folsomhet']))
+    if m.FH_NAA:  # kaptein og vise for Free Hit-laget nå, som kapteiner.csv for den valgte planen
+        kap = m.kapteintabell(planer[m.FH_NAA], bbs[m.FH_NAA])
+        for k in kap:
+            del k['_delta']
+        skriv_csv(ut / 'kapteiner_fh_naa.csv', kap)
     (ut / 'planer.json').write_text(__import__('json').dumps(
-        dict(valg=res['valg'], BB=res['bb'], FH=res['fh'], hoved=res['planer'], FH_planer=res['fh_planer'],
-             kollisjon=res['kollisjon'], felles=dict(BB=bb, FH=fh, planer=planer)),
+        dict(valg=res['valg'], BB=res['bb'], FH=res['fh'], FH_beste=res['fh_beste'], FH_naa=m.FH_NAA,
+             hoved=res['planer'], FH_planer=res['fh_planer'], kollisjon=res['kollisjon'],
+             felles=dict(BB=bb, FH=fh, chipdatoer={k: dict(BB=bbs[k], FH=fhs[k]) for k in tropper}, planer=planer)),
         ensure_ascii=False, indent=1, default=tall))
-    avvik = max(m.kontroller_bane(p) for p in list(res['planer'].values()) + list(planer.values()))
+    sjekk = list(res['planer'].values()) + list(res['fh_planer'].values()) + list(planer.values())
+    avvik = max(m.kontroller_bane(p) for p in sjekk)
     assert avvik < 1e-6, 'Planene kan ikke regnes på nytt fra spillerpoeng og vekter'
-    kontroll.update(valg=res['valg'], BB=res['bb'], FH=res['fh'], felles_BB=bb, felles_FH=fh,
-                    alternativer=list(tropper), maks_avvik_gjenregning=avvik)
+    kontroll.update(valg=res['valg'], BB=res['bb'], FH=res['fh'], FH_rutenett_beste=res['fh_beste'],
+                    FH_naa=dict(navn=m.FH_NAA, runde=m.g0, BB=bbs[m.FH_NAA], starttropp=starttropp,
+                                kjopsunivers=len(m.UI_NAA)) if m.FH_NAA else None,
+                    felles_BB=bb, felles_FH=fh, alternativer=list(tropper), behold=list(o.get('behold') or []),
+                    maks_avvik_gjenregning=avvik)
 
     # 4. Paret skadesimulering på de samme troppene og chipdatoene. Uten tilgjengelig Bench Boost sammenlignes totalene
     #    uten BB; før 21. nov ble simuleringen da hoppet over uten melding (Codex' kontroll, F6).
@@ -230,12 +287,14 @@ def kjor(uke_mappe, ut=None, bare_poeng=False, uten_skadesim=False, oppsett=None
         kontroll['skadesim'] = 'ikke kjørt (%s)' % ('--uten-skadesim' if uten_skadesim else 'trekk: 0 i oppsettet')
         logg('Skadesimuleringen er ikke kjørt: ' + kontroll['skadesim'])
     else:
-        trekk, sim, par = skadesim.simuler(m, tropper, bb, fh, rater=tuple(ss.get('rater', [.01, .02])),
+        trekk, sim, par = skadesim.simuler(m, tropper, bbs, fhs, rater=tuple(ss.get('rater', [.01, .02])),
                                            trekk=n_trekk, fro=int(ss.get('fro', 7089878)), logg=logg)
         skriv_csv(ut / 'skadetrekk.csv', trekk)
         skriv_csv(ut / 'skadesim.csv', sim)
         skriv_csv(ut / 'parvise.csv', par)
         kontroll['skadesim'] = dict(trekk=n_trekk, rater=ss.get('rater', [.01, .02]), BB=bb, FH=fh)
+        if m.FH_NAA:
+            kontroll['skadesim']['FH_naa'] = dict(BB=bbs[m.FH_NAA], FH=m.g0)
     for f in ut.glob('*-pulp.*'):           # rester etter heltallsløseren
         f.unlink()
     kontroll.update(status='OK', sekunder=round(time.time() - start, 1))

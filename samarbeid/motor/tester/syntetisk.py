@@ -11,7 +11,7 @@ import copy
 import numpy as np
 
 from conftest import GW10
-from uke import Uke, les_json
+from uke import Uke, les_json, skriv_csv, skriv_json
 
 POSISJONER = [1] * 2 + [2] * 5 + [3] * 5 + [4] * 3
 STARTER = [1, 0] + [1, 1, 1, 1, 0] + [1, 1, 1, 1, 0] + [1, 1, 0]
@@ -80,3 +80,17 @@ def bygg(runde=6, slutt=9, kommende=None, bank=20):
     cost = {e['id']: e['now_cost'] for e in elements}
     salg = [dict(id=pid(lag, j), salgspris=cost[pid(lag, j)] / 10) for lag, j in TROPP]
     return Uke(bootstrap, fixtures, salg, history, pm, repo, runde, slutt, bank, '2030/31')
+
+
+def skriv_uke(u, w):
+    """Ukemappe på disk for den syntetiske ligaen, som kjor.kjor kan lese."""
+    (w / 'data' / 'element_summary').mkdir(parents=True)
+    (w / 'motor' / 'input').mkdir(parents=True)
+    for fn, obj in [('bootstrap', u.b), ('fixtures', u.fx), ('entry', {'last_deadline_bank': u.bank}),
+                    ('salgspriser', [dict(id=p, salgspris=int(u.SALES[u.ix[p]]) / 10) for p in u.orig])]:
+        skriv_json(w / 'data' / (fn + '.json'), obj)
+    for p, h in u.history.items():
+        skriv_json(w / 'data' / 'element_summary' / ('%d.json' % p), h)
+    skriv_csv(w / 'motor' / 'input' / 'player_matches.csv', u.pm)
+    skriv_csv(w / 'motor' / 'input' / 'expected_points.csv', u.repo)
+    return w

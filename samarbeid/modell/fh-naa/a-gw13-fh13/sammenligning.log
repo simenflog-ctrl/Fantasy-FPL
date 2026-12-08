@@ -1,0 +1,25 @@
+spillerpoeng.csv           LIK  (4725 rader som før, 0 nye)
+minutter.csv               LIK  (4725 rader som før, 0 nye)
+lagstyrke.csv              LIK  (20 rader som før, 0 nye)
+byttesok.csv               LIK  (43 rader som før, 0 nye)
+chiprutenett.csv           LIK  (30 rader som før, 1 nye)
+alternativer.csv           LIK  (15 rader som før, 1 nye)
+alternativer_felles.csv    LIK  (12 rader som før, 1 nye)
+chiprutenett_egne.csv      LIK  (42 rader som før, 0 nye)
+ft_folsomhet.csv           LIK  (24 rader som før, 2 nye)
+kapteiner.csv              LIK  (4 rader som før, 0 nye)
+skadesim.csv               LIK  (72 rader som før, 6 nye)
+parvise.csv                LIK  (72 rader som før, 6 nye)
+skadetrekk.csv             LIK  (4800 rader som før, 400 nye)
+planer.json (hoved, felles, FH_planer)  LIK
+kontroll status                   ny=OK gammel=OK
+kontroll valg                     ny=C gammel=C
+kontroll BB                       ny=None gammel=None
+kontroll FH                       ny=18 gammel=18
+kontroll felles_BB                ny=None gammel=None
+kontroll felles_FH                ny=18 gammel=18
+kontroll kjopsunivers             ny=201 gammel=201
+kontroll inndata_sha256           ny={'player_matches.csv': 'e0e6fb980b51db9a0a0dc5885d5062236db1a1867b6b320e5a64cc28284b09f9', 'expected_points.csv': 'f3a7bfb0339ae0018b2added1ea5d08393eb77f22aed8f7f9f8cbd6f439f1ca0'} gammel={'player_matches.csv': 'e0e6fb980b51db9a0a0dc5885d5062236db1a1867b6b320e5a64cc28284b09f9', 'expected_points.csv': 'f3a7bfb0339ae0018b2added1ea5d08393eb77f22aed8f7f9f8cbd6f439f1ca0'}
+kontroll maks_avvik_gjenregning   ny=0.0 gammel=0.0
+kontroll FH_rutenett_beste 18  FH_naa {'navn': 'A_FH13', 'runde': 13, 'BB': None}  sekunder 749.2 mot 700.3
+ALT ANNET LIKT

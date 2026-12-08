@@ -14,7 +14,8 @@ import skadesim
 import syntetisk
 from conftest import MOTOR
 from motor import Motor
-from uke import les_csv, les_json, skriv_csv, skriv_json
+from syntetisk import skriv_uke
+from uke import les_csv, les_json
 
 GYLDIG = les_json(MOTOR / 'tester' / 'gw10_oppsett.json')
 
@@ -37,7 +38,11 @@ def test_gyldig_oppsett_godtas():
     (med(felles_chip={'BB': 13, 'FH': 13}), 'samme runde'),
     (med(felles_chip={'BB': 9, 'FH': 13}), 'ikke blant chips BB'),
     (med(felles_chip={'BB': 12, 'FH': 10}), 'ikke blant chips FH'),
-    (med(chips={'BB': [12], 'FH': [10, 13]}), 'inneværende runde'),
+    # Free Hit nå er lovlig fra 1. desember (test_fh_naa.py), men ikke som felles FH-runde eller med 0 gratisbytter.
+    (med(chips={'BB': [12], 'FH': [10, 13]}, fh_start=13, felles_chip={'BB': 12, 'FH': 10}), 'felles_chip FH kan ikke'),
+    (med(chips={'BB': [12], 'FH': [10, 13]}, fh_start=13, gratisbytter=0), 'gratisbytter 0'),
+    (med(chips={'BB': [12], 'FH': [10, 13]}, fh_start=13, ft_folsomhet=[0, 3]), 'ft_folsomhet'),
+    (med(chips={'BB': [12], 'FH': [10, 13]}, fh_start=10), 'fh_start'),
     (med(gratisbytter=6), 'gratisbytter'),
 ])
 def test_ugyldig_oppsett_stoppes(o, tekst):
@@ -238,20 +243,6 @@ def test_rutenett_for_egne_er_samme_regning_som_standardrutenettet(liga):
     for a, b in zip(egne, std):
         assert (a['alternativ'], a['FH'], a['BB']) == ('A', b['FH'], b['BB'])
         assert a['codex'] == pytest.approx(b['codex']) and a['repo_hybrid'] == pytest.approx(b['repo_hybrid'])
-
-
-def skriv_uke(u, w):
-    """Ukemappe på disk for den syntetiske ligaen, som kjor.kjor kan lese."""
-    (w / 'data' / 'element_summary').mkdir(parents=True)
-    (w / 'motor' / 'input').mkdir(parents=True)
-    for fn, obj in [('bootstrap', u.b), ('fixtures', u.fx), ('entry', {'last_deadline_bank': u.bank}),
-                    ('salgspriser', [dict(id=p, salgspris=int(u.SALES[u.ix[p]]) / 10) for p in u.orig])]:
-        skriv_json(w / 'data' / (fn + '.json'), obj)
-    for p, h in u.history.items():
-        skriv_json(w / 'data' / 'element_summary' / ('%d.json' % p), h)
-    skriv_csv(w / 'motor' / 'input' / 'player_matches.csv', u.pm)
-    skriv_csv(w / 'motor' / 'input' / 'expected_points.csv', u.repo)
-    return w
 
 
 def test_kjoring_uten_bench_boost_med_eget_alternativ(tmp_path):

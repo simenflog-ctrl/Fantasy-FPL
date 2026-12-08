@@ -1,0 +1,366 @@
+{
+  "r13_csv": [
+    {
+      "file": "spillerpoeng.csv",
+      "source": "/Users/simenflogstad/Documents/GitHub/Fantasy-FPL/.claude/worktrees/xenodochial-swartz-6de304/samarbeid/modell/codex/motorkontroll-data/fh-naa/r13-tilleggsfiler/spillerpoeng.csv",
+      "old_rows": 4725,
+      "new_rows": 0,
+      "exact": true
+    },
+    {
+      "file": "minutter.csv",
+      "source": "/Users/simenflogstad/Documents/GitHub/Fantasy-FPL/.claude/worktrees/xenodochial-swartz-6de304/samarbeid/modell/codex/motorkontroll-data/fh-naa/r13-tilleggsfiler/minutter.csv",
+      "old_rows": 4725,
+      "new_rows": 0,
+      "exact": true
+    },
+    {
+      "file": "lagstyrke.csv",
+      "source": "/Users/simenflogstad/Documents/GitHub/Fantasy-FPL/.claude/worktrees/xenodochial-swartz-6de304/samarbeid/modell/codex/motorkontroll-data/fh-naa/r13-tilleggsfiler/lagstyrke.csv",
+      "old_rows": 20,
+      "new_rows": 0,
+      "exact": true
+    },
+    {
+      "file": "byttesok.csv",
+      "source": "/Users/simenflogstad/Documents/GitHub/Fantasy-FPL/.claude/worktrees/xenodochial-swartz-6de304/samarbeid/modell/fh-naa/a-gw13-fh13/byttesok.csv",
+      "old_rows": 43,
+      "new_rows": 0,
+      "exact": true
+    },
+    {
+      "file": "chiprutenett.csv",
+      "source": "/Users/simenflogstad/Documents/GitHub/Fantasy-FPL/.claude/worktrees/xenodochial-swartz-6de304/samarbeid/modell/fh-naa/a-gw13-fh13/chiprutenett.csv",
+      "old_rows": 30,
+      "new_rows": 1,
+      "exact": true
+    },
+    {
+      "file": "chiprutenett_egne.csv",
+      "source": "/Users/simenflogstad/Documents/GitHub/Fantasy-FPL/.claude/worktrees/xenodochial-swartz-6de304/samarbeid/modell/fh-naa/a-gw13-fh13/chiprutenett_egne.csv",
+      "old_rows": 42,
+      "new_rows": 0,
+      "exact": true
+    },
+    {
+      "file": "alternativer.csv",
+      "source": "/Users/simenflogstad/Documents/GitHub/Fantasy-FPL/.claude/worktrees/xenodochial-swartz-6de304/samarbeid/modell/fh-naa/a-gw13-fh13/alternativer.csv",
+      "old_rows": 15,
+      "new_rows": 1,
+      "exact": true
+    },
+    {
+      "file": "alternativer_felles.csv",
+      "source": "/Users/simenflogstad/Documents/GitHub/Fantasy-FPL/.claude/worktrees/xenodochial-swartz-6de304/samarbeid/modell/fh-naa/a-gw13-fh13/alternativer_felles.csv",
+      "old_rows": 12,
+      "new_rows": 1,
+      "exact": true
+    },
+    {
+      "file": "ft_folsomhet.csv",
+      "source": "/Users/simenflogstad/Documents/GitHub/Fantasy-FPL/.claude/worktrees/xenodochial-swartz-6de304/samarbeid/modell/fh-naa/a-gw13-fh13/ft_folsomhet.csv",
+      "old_rows": 24,
+      "new_rows": 2,
+      "exact": true
+    },
+    {
+      "file": "kapteiner.csv",
+      "source": "/Users/simenflogstad/Documents/GitHub/Fantasy-FPL/.claude/worktrees/xenodochial-swartz-6de304/samarbeid/modell/fh-naa/a-gw13-fh13/kapteiner.csv",
+      "old_rows": 4,
+      "new_rows": 0,
+      "exact": true
+    },
+    {
+      "file": "skadesim.csv",
+      "source": "/Users/simenflogstad/Documents/GitHub/Fantasy-FPL/.claude/worktrees/xenodochial-swartz-6de304/samarbeid/modell/fh-naa/a-gw13-fh13/skadesim.csv",
+      "old_rows": 72,
+      "new_rows": 6,
+      "exact": true
+    },
+    {
+      "file": "parvise.csv",
+      "source": "/Users/simenflogstad/Documents/GitHub/Fantasy-FPL/.claude/worktrees/xenodochial-swartz-6de304/samarbeid/modell/fh-naa/a-gw13-fh13/parvise.csv",
+      "old_rows": 72,
+      "new_rows": 6,
+      "exact": true
+    },
+    {
+      "file": "skadetrekk.csv",
+      "source": "/Users/simenflogstad/Documents/GitHub/Fantasy-FPL/.claude/worktrees/xenodochial-swartz-6de304/samarbeid/modell/codex/motorkontroll-data/fh-naa/r13-tilleggsfiler/skadetrekk.csv",
+      "old_rows": 4800,
+      "new_rows": 400,
+      "exact": true
+    }
+  ],
+  "r13_planer_exact": true,
+  "r13_kontroll_consistent": true,
+  "r14_recalculation": {
+    "A": {
+      "recalculated": [
+        366.1208374485316,
+        409.93712144678614
+      ],
+      "recorded": [
+        366.1208426227114,
+        409.937128016099
+      ],
+      "delta": [
+        -5.174179818823177e-06,
+        -6.569312859028287e-06
+      ]
+    },
+    "B": {
+      "recalculated": [
+        368.1029573713382,
+        413.7006157018389
+      ],
+      "recorded": [
+        368.10296071156773,
+        413.70062138049934
+      ],
+      "delta": [
+        -3.34022951165025e-06,
+        -5.678660443209083e-06
+      ]
+    },
+    "C": {
+      "recalculated": [
+        363.87235227060654,
+        409.3472003943745
+      ],
+      "recorded": [
+        363.8723559226316,
+        409.3472062775685
+      ],
+      "delta": [
+        -3.652025043265894e-06,
+        -5.883193978206691e-06
+      ]
+    },
+    "D3": {
+      "recalculated": [
+        356.49219602698463,
+        409.3025018330177
+      ],
+      "recorded": [
+        356.49220086395275,
+        409.30250758785525
+      ],
+      "delta": [
+        -4.836968116705975e-06,
+        -5.754837559379666e-06
+      ]
+    },
+    "D4": {
+      "recalculated": [
+        353.31623702910787,
+        403.74774227878663
+      ],
+      "recorded": [
+        353.3162410531238,
+        403.7477486590856
+      ],
+      "delta": [
+        -4.02401593646573e-06,
+        -6.3802989416217315e-06
+      ]
+    },
+    "A_FH14": {
+      "recalculated": [
+        368.1587423511822,
+        411.7793729334482
+      ],
+      "recorded": [
+        368.15874602551946,
+        411.7793794930706
+      ],
+      "delta": [
+        -3.6743372788805573e-06,
+        -6.559622420354572e-06
+      ]
+    }
+  },
+  "max_round_error": 2.996375513930616e-06,
+  "r14_legality": {
+    "cost": 98.4,
+    "budget": 99.9,
+    "positions": {
+      "1": 2,
+      "2": 5,
+      "3": 5,
+      "4": 3
+    },
+    "max_per_club": 3,
+    "players": [
+      {
+        "id": 385,
+        "name": "Trafford",
+        "owned": true,
+        "cost": 5.0,
+        "status": "a"
+      },
+      {
+        "id": 572,
+        "name": "Tzolakis",
+        "owned": true,
+        "cost": 4.7,
+        "status": "a"
+      },
+      {
+        "id": 60,
+        "name": "Hill",
+        "owned": false,
+        "cost": 5.7,
+        "status": "a"
+      },
+      {
+        "id": 173,
+        "name": "Thomas",
+        "owned": false,
+        "cost": 4.0,
+        "status": "a"
+      },
+      {
+        "id": 259,
+        "name": "Diop",
+        "owned": false,
+        "cost": 3.8,
+        "status": "a"
+      },
+      {
+        "id": 332,
+        "name": "Justin",
+        "owned": true,
+        "cost": 4.5,
+        "status": "a"
+      },
+      {
+        "id": 566,
+        "name": "Silva",
+        "owned": true,
+        "cost": 5.1,
+        "status": "a"
+      },
+      {
+        "id": 53,
+        "name": "Manzambi",
+        "owned": false,
+        "cost": 6.2,
+        "status": "a"
+      },
+      {
+        "id": 68,
+        "name": "Tavernier",
+        "owned": true,
+        "cost": 6.5,
+        "status": "a"
+      },
+      {
+        "id": 290,
+        "name": "Slater",
+        "owned": false,
+        "cost": 4.5,
+        "status": "a"
+      },
+      {
+        "id": 426,
+        "name": "B.Fernandes",
+        "owned": false,
+        "cost": 11.6,
+        "status": "a"
+      },
+      {
+        "id": 480,
+        "name": "Gibbs-White",
+        "owned": false,
+        "cost": 7.8,
+        "status": "a"
+      },
+      {
+        "id": 166,
+        "name": "N.Jackson",
+        "owned": false,
+        "cost": 7.3,
+        "status": "a"
+      },
+      {
+        "id": 346,
+        "name": "Calvert-Lewin",
+        "owned": false,
+        "cost": 6.1,
+        "status": "a"
+      },
+      {
+        "id": 411,
+        "name": "Haaland",
+        "owned": true,
+        "cost": 15.6,
+        "status": "a"
+      }
+    ]
+  },
+  "r14_ledger": [
+    {
+      "gw": 15,
+      "bank_before": 1.5,
+      "FT_before": 1,
+      "bank_after": 0.4,
+      "FT_after": 1,
+      "incoming": [
+        480
+      ],
+      "outgoing": [
+        15
+      ]
+    },
+    {
+      "gw": 16,
+      "bank_before": 0.4,
+      "FT_before": 1,
+      "bank_after": 0.4,
+      "FT_after": 1,
+      "incoming": [
+        334
+      ],
+      "outgoing": [
+        112
+      ]
+    },
+    {
+      "gw": 17,
+      "bank_before": 0.4,
+      "FT_before": 1,
+      "bank_after": 0.4,
+      "FT_after": 2,
+      "incoming": [],
+      "outgoing": []
+    },
+    {
+      "gw": 18,
+      "bank_before": 0.4,
+      "FT_before": 2,
+      "bank_after": 0.4,
+      "FT_after": 3,
+      "incoming": [],
+      "outgoing": []
+    },
+    {
+      "gw": 19,
+      "bank_before": 0.4,
+      "FT_before": 3,
+      "bank_after": 0.5,
+      "FT_after": 1,
+      "incoming": [
+        31,
+        79,
+        127
+      ],
+      "outgoing": [
+        249,
+        334,
+        453
+      ]
+    }
+  ],
+  "r14_filter_crossings": []
+}
