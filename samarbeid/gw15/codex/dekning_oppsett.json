@@ -1,0 +1,73 @@
+{
+  "runde": 15,
+  "horisont_til": 19,
+  "gratisbytter": 1,
+  "bank": 1.5,
+  "vekt_codex": 0.5,
+  "chips": {
+    "BB": [],
+    "FH": []
+  },
+  "maks_bytter": 4,
+  "alternativer": [
+    {
+      "navn": "Claude_P",
+      "ut": [
+        68
+      ],
+      "inn": [
+        480
+      ]
+    },
+    {
+      "navn": "Claude_P2",
+      "ut": [
+        68
+      ],
+      "inn": [
+        366
+      ]
+    },
+    {
+      "navn": "Claude_P3",
+      "ut": [
+        379
+      ],
+      "inn": [
+        79
+      ]
+    },
+    {
+      "navn": "Kontroll_keeper",
+      "ut": [
+        385
+      ],
+      "inn": [
+        109
+      ]
+    },
+    {
+      "navn": "Kontroll_Enciso",
+      "ut": [
+        68
+      ],
+      "inn": [
+        591
+      ]
+    }
+  ],
+  "ft_folsomhet": [
+    2
+  ],
+  "skadesim": {
+    "trekk": 0,
+    "rater": [
+      0.01,
+      0.02
+    ],
+    "fro": 7089878
+  },
+  "behold": [
+    15
+  ]
+}

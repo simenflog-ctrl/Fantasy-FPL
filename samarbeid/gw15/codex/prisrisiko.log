@@ -1,0 +1,19 @@
+Spillerpoeng ferdig: 679 spillere, runde 15-19. Doble: []. Blanke: [].
+Kandidater per antall bytter: {0: 1, 1: 15, 2: 26, 3: 9, 4: 7}
+Rutenett ferdig; beste FH: None
+Standardanalyse ferdig etter 21 s: valg B, BB None, FH None
+Skadesimuleringen er ikke kjørt: ikke kjørt (trekk: 0 i oppsettet)
+FERDIG etter 24 s. Filer i /Users/simenflogstad/Documents/GitHub/Fantasy-FPL/samarbeid/gw15/codex/bank14
+Spillerpoeng ferdig: 679 spillere, runde 15-19. Doble: []. Blanke: [].
+Kandidater per antall bytter: {0: 1, 1: 17, 2: 18, 3: 8, 4: 8}
+Rutenett ferdig; beste FH: None
+Standardanalyse ferdig etter 17 s: valg B, BB None, FH None
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+  File "samarbeid/motor/kjor.py", line 254, in kjor
+    tropper[a['navn']] = m.tropp_etter(a.get('ut', []), a.get('inn', []))
+  File "/Users/simenflogstad/Documents/GitHub/Fantasy-FPL/samarbeid/motor/motor.py", line 128, in tropp_etter
+    self.transact(self.ORIG, s, self.SALES, self.u.bank)      # feiler hvis ulovlig eller for dyrt
+  File "/Users/simenflogstad/Documents/GitHub/Fantasy-FPL/samarbeid/motor/motor.py", line 194, in transact
+    assert cash >= 0, 'Ikke råd til byttene'
+AssertionError: Ikke råd til byttene

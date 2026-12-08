@@ -1,0 +1,41 @@
+START gw_ute15
+Traceback (most recent call last):
+  File "<stdin>", line 17, in <module>
+  File "<stdin>", line 15, in kjør
+  File "samarbeid/motor/kjor.py", line 189, in kjor
+    kontroller_oppsett(o, uke_mappe)
+  File "samarbeid/motor/kjor.py", line 136, in kontroller_oppsett
+    raise ValueError('Feil i oppsett.json: ' + '; '.join(feil))
+ValueError: Feil i oppsett.json: overstyringsfilen samarbeid/gw15/codex/gw_ute15.csv finnes ikke
+START gw_ute15
+Spillerpoeng ferdig: 679 spillere, runde 15-19. Doble: []. Blanke: [].
+Kandidater per antall bytter: {0: 1, 1: 17, 2: 28, 3: 9, 4: 7}
+Rutenett ferdig; beste FH: None
+Standardanalyse ferdig etter 20 s: valg B, BB None, FH None
+Skadesimuleringen er ikke kjørt: ikke kjørt (trekk: 0 i oppsettet)
+FERDIG etter 23 s. Filer i /Users/simenflogstad/Documents/GitHub/Fantasy-FPL/samarbeid/gw15/codex/gw_ute15
+FERDIG gw_ute15
+START gw_ute15_17
+Spillerpoeng ferdig: 679 spillere, runde 15-19. Doble: []. Blanke: [].
+Kandidater per antall bytter: {0: 1, 1: 17, 2: 34, 3: 9, 4: 8}
+Rutenett ferdig; beste FH: None
+Standardanalyse ferdig etter 16 s: valg B, BB None, FH None
+Skadesimuleringen er ikke kjørt: ikke kjørt (trekk: 0 i oppsettet)
+FERDIG etter 19 s. Filer i /Users/simenflogstad/Documents/GitHub/Fantasy-FPL/samarbeid/gw15/codex/gw_ute15_17
+FERDIG gw_ute15_17
+START ft2
+Spillerpoeng ferdig: 679 spillere, runde 15-19. Doble: []. Blanke: [].
+Kandidater per antall bytter: {0: 1, 1: 15, 2: 27, 3: 8, 4: 8}
+Rutenett ferdig; beste FH: None
+Standardanalyse ferdig etter 17 s: valg C, BB None, FH None
+Skadesimuleringen er ikke kjørt: ikke kjørt (trekk: 0 i oppsettet)
+FERDIG etter 21 s. Filer i /Users/simenflogstad/Documents/GitHub/Fantasy-FPL/samarbeid/gw15/codex/ft2
+FERDIG ft2
+START ft2_beste: eksplisitt vurdering av beste tillatte treff fra ft2/byttesok.csv
+Spillerpoeng ferdig: 679 spillere, runde 15-19. Doble: []. Blanke: [].
+Kandidater per antall bytter: {0: 1, 1: 15, 2: 27, 3: 8, 4: 8}
+Rutenett ferdig; beste FH: None
+Standardanalyse ferdig etter 24 s: valg C, BB None, FH None
+Skadesimuleringen er ikke kjørt: ikke kjørt (trekk: 0 i oppsettet)
+FERDIG etter 35 s. Filer i /Users/simenflogstad/Documents/GitHub/Fantasy-FPL/samarbeid/gw15/codex/ft2_beste
+FERDIG ft2_beste

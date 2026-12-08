@@ -1,0 +1,19 @@
+# Kjørt 8. des 2026 ca. 13:20 UTC av Claude: python -I gratisbytter_etter_chip.py 1,2,3,4,5,6,2000,2001,2002,2003,2004,2005,20000,20001,20002,20003
+# (sider i den samlede ligaen 314: topp 300, rang ca. 100 000 og ca. 1 mill.). Manager-ID er anonymisert her.
+managere: 800
+wildcard manager=#01 X=3  FT(X)=2 | X+1: 3 bytter trekk 4 (H0 4, H1 0) -> H0 (ingen +1)
+freehit  manager=#02 X=3  FT(X)=1 | X+1: 2 bytter trekk 4 (H0 4, H1 0) -> H0 (ingen +1)
+freehit  manager=#03 X=3  FT(X)=2 | X+1: 4 bytter trekk 8 (H0 8, H1 4) -> H0 (ingen +1)
+freehit  manager=#04 X=4  FT(X)=1 | X+1: 2 bytter trekk 4 (H0 4, H1 0) -> H0 (ingen +1)
+freehit  manager=#05 X=4  FT(X)=2 | X+1: 3 bytter trekk 4 (H0 4, H1 0) -> H0 (ingen +1)
+freehit  manager=#06 X=9  FT(X)=1 | X+1: 2 bytter trekk 4 (H0 4, H1 0) -> H0 (ingen +1)
+wildcard manager=#07 X=8  FT(X)=1 | X+1: 2 bytter trekk 4 (H0 4, H1 0) -> H0 (ingen +1)
+freehit  manager=#08 X=3  FT(X)=1 | X+1: 2 bytter trekk 4 (H0 4, H1 0) -> H0 (ingen +1)
+wildcard manager=#09 X=9  FT(X)=2 | X+1: 3 bytter trekk 4 (H0 4, H1 0) -> H0 (ingen +1)
+freehit  manager=#10 X=3  FT(X)=1 | X+1: 2 bytter trekk 4 (H0 4, H1 0) -> H0 (ingen +1)
+freehit  manager=#11 X=8  FT(X)=1 | X+1: 2 bytter trekk 4 (H0 4, H1 0) -> H0 (ingen +1)
+freehit  manager=#12 X=4  FT(X)=1 | X+1: 2 bytter trekk 4 (H0 4, H1 0) -> H0 (ingen +1)
+freehit  manager=#13 X=9  FT(X)=2 | X+1: 3 bytter trekk 4 (H0 4, H1 0) -> H0 (ingen +1)
+avvist (modell stemte ikke før chipen): 0
+freehit {'uavklart': 131, 'H0 (ingen +1)': 10}
+wildcard {'uavklart': 457, 'H0 (ingen +1)': 3}

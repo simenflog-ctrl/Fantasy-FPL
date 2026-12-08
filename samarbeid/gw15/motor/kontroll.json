@@ -1,0 +1,61 @@
+{
+  "runde": 15,
+  "horisont_til": 19,
+  "spillere": 679,
+  "bank": 1.5,
+  "budsjett": 100.4,
+  "gratisbytter": 1,
+  "vekt_codex": 0.5,
+  "repo_runder": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "repo_rader_uten_bruk": 895,
+  "kjopsunivers": 216,
+  "ute": 179,
+  "overstyringsfil": "/Users/simenflogstad/Documents/GitHub/Fantasy-FPL/samarbeid/gw15/claude/minutter_overstyring.csv",
+  "minuttabell": null,
+  "retur_fra_fravaer": 0,
+  "dobbeltrunder": [],
+  "blanke_runder": [],
+  "inndata_sha256": {
+    "player_matches.csv": "f82c7682e2cde64e51f72a6fcce42283c9d74e27ad598ce51fc0d737af829bcb",
+    "expected_points.csv": "3e836270211542cba3fd32e3f93c7d06303e8bb00100431864311fb11ac95a3a"
+  },
+  "valg": "B",
+  "BB": null,
+  "FH": null,
+  "FH_rutenett_beste": null,
+  "FH_naa": null,
+  "felles_BB": null,
+  "felles_FH": null,
+  "alternativer": [
+    "A",
+    "B",
+    "C",
+    "D3",
+    "D4",
+    "Claude_P",
+    "Claude_P2",
+    "Claude_P3"
+  ],
+  "behold": [
+    15
+  ],
+  "maks_avvik_gjenregning": 0.0,
+  "skadesim": {
+    "trekk": 200,
+    "rater": [
+      0.01,
+      0.02
+    ],
+    "BB": null,
+    "FH": null
+  },
+  "status": "OK",
+  "sekunder": 340.3
+}

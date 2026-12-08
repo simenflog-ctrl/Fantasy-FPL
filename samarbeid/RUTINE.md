@@ -53,7 +53,8 @@ for alle med ≥ 300 minutter (≈ 220 filer, Codex trenger `history_past` til k
 
 Verifiser og skriv `grunnlag.md`:
 - Sesong, neste runde og frist (UTC og norsk tid), prisjusteringstider (`game_config.settings.price_change_deadlines`).
-- Bank, tropp, brukte chips, gratisbytter (beregn fra `entry_history`: +1 per runde, maks 5, minus brukte; WC/FH-regelen er ikke verifisert).
+- Bank, tropp, brukte chips, gratisbytter (beregn fra `entry_history`: +1 per runde, maks 5, minus brukte; en runde med Wildcard
+  eller Free Hit gir ikke +1, gratisbyttene står uendret til neste runde: sjekket empirisk 8. des, `gw15/claude/gratisbytter_etter_chip.py`).
 - **Salgspriser**: kjøpspris fra R1-pris i `element-summary` eller `transfers.json`; salg = kjøp + halvparten av økningen rundet ned.
 - Skader og flagg i egen tropp; blanke og doble runder i `fixtures.json`.
 - Poengregler fra `game_config.scoring` (keepermål = 10 i 2026/27; `config/scoring.yaml` sier feilaktig 6).
@@ -212,5 +213,5 @@ visekaptein, benk, åttesrundersplan, begrunnelse mot alternativene, forventet g
 | Triple Captain 1 | Brukt R3 | – |
 | Wildcard 1 | Brukt R9 | – |
 | Bench Boost 1 | Brukt R11 (bekreftet i `entry_history`) | – |
-| Free Hit 1 | Anbefalt brukt i R14 (gw14, regnet med grenens Free Hit nå); bekreftes i `entry_history` neste uke | R14. Ble den ikke brukt: R15 (beste senere runde i gw14) |
+| Free Hit 1 | Brukt R14 (bekreftet i `entry_history` og `picks_gw14.json`: `active_chip` = `freehit`) | – |
 | Andre halvdel | Nytt sett WC/FH/BB/TC fra R20 | – |

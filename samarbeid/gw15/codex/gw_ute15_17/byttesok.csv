@@ -1,0 +1,70 @@
+bytter,ut,inn,BB,score
+0,,,,321.2463859830834
+1,Justin,Hill,,322.42986351933143
+1,Van Hecke,Hill,,321.2693059504943
+1,Silva,Mukiele,,321.96508397949634
+1,Tavernier,Rogers,,321.274065547079
+1,Tavernier,Dewsbury-Hall,,321.317900728405
+1,Tavernier,Wirtz,,321.74799006759787
+1,Tavernier,Mbeumo,,321.5563424741435
+1,Tavernier,Enciso,,321.3394887935795
+1,Ødegaard,Dewsbury-Hall,,322.02815216351974
+1,Ødegaard,Wirtz,,322.20069641079306
+1,Ødegaard,Mbeumo,,321.32685825601607
+1,Justin,Muharemović,,321.9961348840684
+1,Justin,Murillo,,322.2979777089871
+1,Justin,Vuskovic,,322.4643534067242
+1,Justin,Mukiele,,322.72192506695734
+1,Van Hecke,Muharemović,,321.4638147117761
+1,Van Hecke,Mukiele,,321.5981760189491
+2,"Trafford, Justin","Hill, Verbruggen",,318.7052266696501
+2,"Trafford, Justin","Verbruggen, Muharemović",,318.2831486371188
+2,"Trafford, Justin","Verbruggen, Mukiele",,318.9151821062237
+2,"Justin, Ødegaard","Mbeumo, Konsa",,317.35036797037293
+2,"Justin, Van Hecke","Hill, Muharemović",,317.85706038647766
+2,"Justin, Van Hecke","Hill, Vuskovic",,318.0400947645577
+2,"Justin, Van Hecke","Hill, Mukiele",,318.10104250215784
+2,"Justin, Tavernier","Pinnock, Wirtz",,317.6161371426866
+2,"Justin, Ødegaard","Mbeumo, Pinnock",,317.2954835508998
+2,"Tavernier, Silva","Wirtz, Ajayi",,316.70796063971636
+2,"Justin, Tavernier","Wirtz, Ajayi",,317.6357795421967
+2,"Justin, Ødegaard","Mbeumo, Ajayi",,317.55827391534035
+2,"Justin, Tavernier","Wirtz, O'Shea",,317.60040326755893
+2,"Justin, Ødegaard","Mbeumo, O'Shea",,317.59191760833414
+2,"Tavernier, Silva","Jacquet, Wirtz",,316.85800199776486
+2,"Tavernier, Silva","Hall, Wirtz",,316.7882759327848
+2,"Silva, Ødegaard","Mbeumo, Vuskovic",,317.39793505827697
+2,"Isak, Barnes","Thomas-Asante, B.Fernandes",,321.1432503908413
+2,"Isak, Tavernier","Thomas-Asante, B.Fernandes",,321.3724796923682
+2,"Isak, Ødegaard","Thomas-Asante, B.Fernandes",,321.8479235770282
+2,"Tavernier, Ødegaard","Crooks, Mbeumo",,316.5759914065749
+2,"Tavernier, Ødegaard","Wirtz, Enciso",,316.93874576459393
+2,"Justin, Tavernier","Dewsbury-Hall, Muharemović",,318.1278152699838
+2,"Justin, Ødegaard","Dewsbury-Hall, Muharemović",,318.0895731039112
+2,"Justin, Barnes","Dewsbury-Hall, Mukiele",,317.843689893836
+2,"Isak, Justin","Mukiele, Evanilson",,317.73284299461955
+2,"Justin, Tavernier","Dewsbury-Hall, Mukiele",,317.9800954233151
+2,"Justin, Ødegaard","Dewsbury-Hall, Mukiele",,318.688500373617
+2,"Ødegaard, Van Hecke","Wirtz, Muharemović",,317.6360404651081
+2,"Ødegaard, Van Hecke","Mbeumo, Muharemović",,317.52591467344564
+2,"Tavernier, Van Hecke","Mukiele, Wirtz",,317.5021444697197
+2,"Justin, Van Hecke","Muharemović, Murillo",,317.9483008279315
+2,"Justin, Van Hecke","Muharemović, Vuskovic",,318.15099636085887
+2,"Justin, Van Hecke","Mukiele, Muharemović",,318.3942715852537
+3,"Trafford, Justin, Van Hecke","Hill, Verbruggen, Muharemović",,314.144074139528
+3,"Justin, Ødegaard, Van Hecke","Mbeumo, Diop, Hill",,313.3726928226377
+3,"Tavernier, Silva, Ødegaard","Crooks, B.Fernandes, van Ewijk",,315.18837809743104
+3,"Tavernier, Silva, Ødegaard","Crooks, B.Fernandes, Diop",,315.3583928909866
+3,"Isak, Justin, Ødegaard","Calvert-Lewin, B.Fernandes, Diop",,318.21273231315473
+3,"Isak, Tavernier, Silva","Thomas-Asante, B.Fernandes, Vuskovic",,317.5348055589573
+3,"Isak, Tavernier, Ødegaard","Thomas-Asante, B.Fernandes, Dewsbury-Hall",,317.39887050654335
+3,"Isak, Ødegaard, Van Hecke","B.Fernandes, Evanilson, O'Shea",,317.32101758814827
+3,"Isak, Ødegaard, Van Hecke","Davis, B.Fernandes, Evanilson",,317.2176020396274
+4,"Trafford, Isak, Justin, Ødegaard","Thomas-Asante, B.Fernandes, Verbruggen, Muharemović",,314.6710271827086
+4,"Trafford, Isak, Barnes, Van Hecke","B.Fernandes, Verbruggen, Evanilson, O'Shea",,312.85754030969247
+4,"Trafford, Tavernier, Silva, Ødegaard","Crooks, B.Fernandes, Diop, Walton",,310.59668900448423
+4,"Trafford, Justin, Ødegaard, Van Hecke","Mbeumo, Walton, Muharemović, Murillo",,309.24260757462434
+4,"Trafford, Justin, Ødegaard, Van Hecke","Mbeumo, Walton, Muharemović, Vuskovic",,309.4453031075517
+4,"Isak, Tavernier, Silva, Ødegaard","Mbeumo, Thomas-Asante, Diop, B.Fernandes",,311.33327993398456
+4,"Isak, Tavernier, Silva, Ødegaard","Thomas-Asante, B.Fernandes, Wirtz, Ajayi",,312.3030190235709
+4,"Isak, Justin, Ødegaard, Van Hecke","Calvert-Lewin, B.Fernandes, Diop, Muharemović",,313.64807636746986

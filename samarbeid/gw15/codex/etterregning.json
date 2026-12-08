@@ -1,0 +1,1193 @@
+{
+  "gjenregning": {
+    "A": {
+      "runder": [
+        {
+          "gw": 15,
+          "poeng": [
+            60.11316618302672,
+            67.45446609107843
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 115
+        },
+        {
+          "gw": 16,
+          "poeng": [
+            63.477000499415134,
+            72.13210341081195
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 115
+        },
+        {
+          "gw": 17,
+          "poeng": [
+            59.28668122441754,
+            67.37349135387758
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 480
+        },
+        {
+          "gw": 18,
+          "poeng": [
+            59.02202829559386,
+            66.98798327296046
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 480
+        },
+        {
+          "gw": 19,
+          "poeng": [
+            62.61578384880394,
+            72.13524171581139
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 4
+        }
+      ],
+      "horisont": [
+        304.51466005125724,
+        346.0832858445398
+      ],
+      "maks_avvik": 2.2195170146233067e-06
+    },
+    "B": {
+      "runder": [
+        {
+          "gw": 15,
+          "poeng": [
+            60.91456956023486,
+            69.0890951959451
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 480
+        },
+        {
+          "gw": 16,
+          "poeng": [
+            63.85390400938232,
+            72.18355284123838
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 115
+        },
+        {
+          "gw": 17,
+          "poeng": [
+            59.359887715227714,
+            66.72830396534499
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 480
+        },
+        {
+          "gw": 18,
+          "poeng": [
+            59.883732819205655,
+            67.49558644625857
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 480
+        },
+        {
+          "gw": 19,
+          "poeng": [
+            62.816035313582205,
+            71.9513289180674
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 4
+        }
+      ],
+      "horisont": [
+        306.8281294176328,
+        347.4478673668545
+      ],
+      "maks_avvik": 1.9117595400075515e-06
+    },
+    "C": {
+      "runder": [
+        {
+          "gw": 15,
+          "poeng": [
+            56.76408993747379,
+            65.36246929225874
+          ],
+          "trekk": 4,
+          "kaptein": 411,
+          "vise": 480
+        },
+        {
+          "gw": 16,
+          "poeng": [
+            63.82153897222226,
+            71.9809589440147
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 115
+        },
+        {
+          "gw": 17,
+          "poeng": [
+            59.34560645492674,
+            66.71970495574737
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 480
+        },
+        {
+          "gw": 18,
+          "poeng": [
+            59.867300464821135,
+            67.48607808684052
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 480
+        },
+        {
+          "gw": 19,
+          "poeng": [
+            62.96936360276372,
+            72.44391022522282
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 4
+        }
+      ],
+      "horisont": [
+        302.7678994322077,
+        343.9931215040841
+      ],
+      "maks_avvik": 1.8890766355639244e-06
+    },
+    "D3": {
+      "runder": [
+        {
+          "gw": 15,
+          "poeng": [
+            52.5724248541227,
+            62.359058706225355
+          ],
+          "trekk": 8,
+          "kaptein": 411,
+          "vise": 426
+        },
+        {
+          "gw": 16,
+          "poeng": [
+            62.49108231446814,
+            71.23449504035455
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 115
+        },
+        {
+          "gw": 17,
+          "poeng": [
+            58.748346100015546,
+            68.00286828827299
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 426
+        },
+        {
+          "gw": 18,
+          "poeng": [
+            59.29410554080374,
+            69.89685841779792
+          ],
+          "trekk": 0,
+          "kaptein": 426,
+          "vise": 411
+        },
+        {
+          "gw": 19,
+          "poeng": [
+            62.386768928297016,
+            73.00297397577137
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 4
+        }
+      ],
+      "horisont": [
+        295.4927277377071,
+        344.49625442842216
+      ],
+      "maks_avvik": 1.0220486785783578e-06
+    },
+    "D4": {
+      "runder": [
+        {
+          "gw": 15,
+          "poeng": [
+            49.12699834658741,
+            60.72627532248663
+          ],
+          "trekk": 12,
+          "kaptein": 411,
+          "vise": 426
+        },
+        {
+          "gw": 16,
+          "poeng": [
+            61.702571694909366,
+            71.2924760074218
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 115
+        },
+        {
+          "gw": 17,
+          "poeng": [
+            59.276361630049806,
+            69.66627515325649
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 426
+        },
+        {
+          "gw": 18,
+          "poeng": [
+            58.83424523598424,
+            70.53422116576246
+          ],
+          "trekk": 0,
+          "kaptein": 426,
+          "vise": 411
+        },
+        {
+          "gw": 19,
+          "poeng": [
+            60.86850085818902,
+            72.17280880556436
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 4
+        }
+      ],
+      "horisont": [
+        289.80867776571984,
+        344.3920564544917
+      ],
+      "maks_avvik": 2.7475541344301746e-06
+    },
+    "Claude_P": {
+      "runder": [
+        {
+          "gw": 15,
+          "poeng": [
+            60.69619313021308,
+            69.69230895636169
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 480
+        },
+        {
+          "gw": 16,
+          "poeng": [
+            63.477000499415134,
+            72.13210341081195
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 115
+        },
+        {
+          "gw": 17,
+          "poeng": [
+            59.28668122441754,
+            67.37349135387758
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 480
+        },
+        {
+          "gw": 18,
+          "poeng": [
+            59.02202829559386,
+            66.98798327296046
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 480
+        },
+        {
+          "gw": 19,
+          "poeng": [
+            62.61578384880394,
+            72.13524171581139
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 4
+        }
+      ],
+      "horisont": [
+        305.0976869984436,
+        348.32112870982303
+      ],
+      "maks_avvik": 2.2195170146233067e-06
+    },
+    "Claude_P2": {
+      "runder": [
+        {
+          "gw": 15,
+          "poeng": [
+            60.11448658525881,
+            68.47048486930545
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 115
+        },
+        {
+          "gw": 16,
+          "poeng": [
+            63.06146432750906,
+            71.57554828011651
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 115
+        },
+        {
+          "gw": 17,
+          "poeng": [
+            59.268403199611825,
+            67.39017624234477
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 480
+        },
+        {
+          "gw": 18,
+          "poeng": [
+            58.644157372849214,
+            66.72398497204728
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 480
+        },
+        {
+          "gw": 19,
+          "poeng": [
+            62.61578384880394,
+            72.13524171581139
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 4
+        }
+      ],
+      "horisont": [
+        303.70429533403285,
+        346.2954360796254
+      ],
+      "maks_avvik": 2.2195170146233067e-06
+    },
+    "Claude_P3": {
+      "runder": [
+        {
+          "gw": 15,
+          "poeng": [
+            59.10343055259698,
+            66.57372371123603
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 115
+        },
+        {
+          "gw": 16,
+          "poeng": [
+            63.55307631902356,
+            72.83805236247883
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 115
+        },
+        {
+          "gw": 17,
+          "poeng": [
+            58.40697790719844,
+            67.02943436315856
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 480
+        },
+        {
+          "gw": 18,
+          "poeng": [
+            58.64483855873634,
+            67.57380806366638
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 480
+        },
+        {
+          "gw": 19,
+          "poeng": [
+            62.0733640687985,
+            72.85159553109291
+          ],
+          "trekk": 0,
+          "kaptein": 411,
+          "vise": 4
+        }
+      ],
+      "horisont": [
+        301.78168740635385,
+        346.8666140316327
+      ],
+      "maks_avvik": 1.4592941823821093e-06
+    }
+  },
+  "kjop": [
+    {
+      "plan": "A",
+      "gw": 16,
+      "id": 334,
+      "navn": "Muharemović",
+      "status": "a",
+      "sjanse": null,
+      "p_start": "0.9456",
+      "benk": false
+    },
+    {
+      "plan": "A",
+      "gw": 16,
+      "id": 480,
+      "navn": "Gibbs-White",
+      "status": "a",
+      "sjanse": 100,
+      "p_start": "0.8993",
+      "benk": false
+    },
+    {
+      "plan": "A",
+      "gw": 19,
+      "id": 31,
+      "navn": "Konsa",
+      "status": "a",
+      "sjanse": 100,
+      "p_start": "0.779",
+      "benk": false
+    },
+    {
+      "plan": "A",
+      "gw": 19,
+      "id": 529,
+      "navn": "Roefs",
+      "status": "a",
+      "sjanse": null,
+      "p_start": "0.9456",
+      "benk": true
+    },
+    {
+      "plan": "B",
+      "gw": 15,
+      "id": 480,
+      "navn": "Gibbs-White",
+      "status": "a",
+      "sjanse": 100,
+      "p_start": "0.8993",
+      "benk": false
+    },
+    {
+      "plan": "B",
+      "gw": 16,
+      "id": 334,
+      "navn": "Muharemović",
+      "status": "a",
+      "sjanse": null,
+      "p_start": "0.9456",
+      "benk": false
+    },
+    {
+      "plan": "B",
+      "gw": 19,
+      "id": 31,
+      "navn": "Konsa",
+      "status": "a",
+      "sjanse": 100,
+      "p_start": "0.779",
+      "benk": false
+    },
+    {
+      "plan": "B",
+      "gw": 19,
+      "id": 529,
+      "navn": "Roefs",
+      "status": "a",
+      "sjanse": null,
+      "p_start": "0.9456",
+      "benk": true
+    },
+    {
+      "plan": "C",
+      "gw": 15,
+      "id": 279,
+      "navn": "Ajayi",
+      "status": "a",
+      "sjanse": 100,
+      "p_start": "0.9456",
+      "benk": true
+    },
+    {
+      "plan": "C",
+      "gw": 15,
+      "id": 480,
+      "navn": "Gibbs-White",
+      "status": "a",
+      "sjanse": 100,
+      "p_start": "0.8993",
+      "benk": false
+    },
+    {
+      "plan": "C",
+      "gw": 16,
+      "id": 334,
+      "navn": "Muharemović",
+      "status": "a",
+      "sjanse": null,
+      "p_start": "0.9456",
+      "benk": false
+    },
+    {
+      "plan": "C",
+      "gw": 19,
+      "id": 15,
+      "navn": "Ødegaard",
+      "status": "a",
+      "sjanse": null,
+      "p_start": "0.9456",
+      "benk": false
+    },
+    {
+      "plan": "C",
+      "gw": 19,
+      "id": 127,
+      "navn": "Gomez",
+      "status": "a",
+      "sjanse": null,
+      "p_start": "0.9456",
+      "benk": true
+    },
+    {
+      "plan": "C",
+      "gw": 19,
+      "id": 529,
+      "navn": "Roefs",
+      "status": "a",
+      "sjanse": null,
+      "p_start": "0.9456",
+      "benk": true
+    },
+    {
+      "plan": "D3",
+      "gw": 15,
+      "id": 259,
+      "navn": "Diop",
+      "status": "a",
+      "sjanse": null,
+      "p_start": "0.9456",
+      "benk": true
+    },
+    {
+      "plan": "D3",
+      "gw": 15,
+      "id": 346,
+      "navn": "Calvert-Lewin",
+      "status": "a",
+      "sjanse": 100,
+      "p_start": "0.9456",
+      "benk": false
+    },
+    {
+      "plan": "D3",
+      "gw": 15,
+      "id": 426,
+      "navn": "B.Fernandes",
+      "status": "a",
+      "sjanse": 100,
+      "p_start": "0.8906",
+      "benk": false
+    },
+    {
+      "plan": "D3",
+      "gw": 16,
+      "id": 334,
+      "navn": "Muharemović",
+      "status": "a",
+      "sjanse": null,
+      "p_start": "0.9456",
+      "benk": false
+    },
+    {
+      "plan": "D3",
+      "gw": 19,
+      "id": 15,
+      "navn": "Ødegaard",
+      "status": "a",
+      "sjanse": null,
+      "p_start": "0.9456",
+      "benk": false
+    },
+    {
+      "plan": "D3",
+      "gw": 19,
+      "id": 366,
+      "navn": "Wirtz",
+      "status": "a",
+      "sjanse": 100,
+      "p_start": "0.9456",
+      "benk": false
+    },
+    {
+      "plan": "D3",
+      "gw": 19,
+      "id": 480,
+      "navn": "Gibbs-White",
+      "status": "a",
+      "sjanse": 100,
+      "p_start": "0.8993",
+      "benk": false
+    },
+    {
+      "plan": "D4",
+      "gw": 15,
+      "id": 194,
+      "navn": "Thomas-Asante",
+      "status": "a",
+      "sjanse": null,
+      "p_start": "0.5299",
+      "benk": true
+    },
+    {
+      "plan": "D4",
+      "gw": 15,
+      "id": 279,
+      "navn": "Ajayi",
+      "status": "a",
+      "sjanse": 100,
+      "p_start": "0.9456",
+      "benk": true
+    },
+    {
+      "plan": "D4",
+      "gw": 15,
+      "id": 426,
+      "navn": "B.Fernandes",
+      "status": "a",
+      "sjanse": 100,
+      "p_start": "0.8906",
+      "benk": false
+    },
+    {
+      "plan": "D4",
+      "gw": 15,
+      "id": 480,
+      "navn": "Gibbs-White",
+      "status": "a",
+      "sjanse": 100,
+      "p_start": "0.8993",
+      "benk": false
+    },
+    {
+      "plan": "D4",
+      "gw": 16,
+      "id": 566,
+      "navn": "Silva",
+      "status": "a",
+      "sjanse": null,
+      "p_start": "0.9456",
+      "benk": false
+    },
+    {
+      "plan": "D4",
+      "gw": 19,
+      "id": 15,
+      "navn": "Ødegaard",
+      "status": "a",
+      "sjanse": null,
+      "p_start": "0.9456",
+      "benk": false
+    },
+    {
+      "plan": "D4",
+      "gw": 19,
+      "id": 127,
+      "navn": "Gomez",
+      "status": "a",
+      "sjanse": null,
+      "p_start": "0.9456",
+      "benk": false
+    },
+    {
+      "plan": "D4",
+      "gw": 19,
+      "id": 529,
+      "navn": "Roefs",
+      "status": "a",
+      "sjanse": null,
+      "p_start": "0.9456",
+      "benk": true
+    },
+    {
+      "plan": "Claude_P",
+      "gw": 15,
+      "id": 480,
+      "navn": "Gibbs-White",
+      "status": "a",
+      "sjanse": 100,
+      "p_start": "0.8993",
+      "benk": false
+    },
+    {
+      "plan": "Claude_P",
+      "gw": 16,
+      "id": 334,
+      "navn": "Muharemović",
+      "status": "a",
+      "sjanse": null,
+      "p_start": "0.9456",
+      "benk": false
+    },
+    {
+      "plan": "Claude_P",
+      "gw": 19,
+      "id": 31,
+      "navn": "Konsa",
+      "status": "a",
+      "sjanse": 100,
+      "p_start": "0.779",
+      "benk": false
+    },
+    {
+      "plan": "Claude_P",
+      "gw": 19,
+      "id": 529,
+      "navn": "Roefs",
+      "status": "a",
+      "sjanse": null,
+      "p_start": "0.9456",
+      "benk": true
+    },
+    {
+      "plan": "Claude_P2",
+      "gw": 15,
+      "id": 366,
+      "navn": "Wirtz",
+      "status": "a",
+      "sjanse": 100,
+      "p_start": "0.9456",
+      "benk": false
+    },
+    {
+      "plan": "Claude_P2",
+      "gw": 16,
+      "id": 480,
+      "navn": "Gibbs-White",
+      "status": "a",
+      "sjanse": 100,
+      "p_start": "0.8993",
+      "benk": false
+    },
+    {
+      "plan": "Claude_P2",
+      "gw": 19,
+      "id": 31,
+      "navn": "Konsa",
+      "status": "a",
+      "sjanse": 100,
+      "p_start": "0.779",
+      "benk": false
+    },
+    {
+      "plan": "Claude_P2",
+      "gw": 19,
+      "id": 334,
+      "navn": "Muharemović",
+      "status": "a",
+      "sjanse": null,
+      "p_start": "0.9456",
+      "benk": false
+    },
+    {
+      "plan": "Claude_P2",
+      "gw": 19,
+      "id": 529,
+      "navn": "Roefs",
+      "status": "a",
+      "sjanse": null,
+      "p_start": "0.9456",
+      "benk": true
+    },
+    {
+      "plan": "Claude_P3",
+      "gw": 15,
+      "id": 79,
+      "navn": "Evanilson",
+      "status": "a",
+      "sjanse": null,
+      "p_start": "0.9456",
+      "benk": true
+    },
+    {
+      "plan": "Claude_P3",
+      "gw": 16,
+      "id": 480,
+      "navn": "Gibbs-White",
+      "status": "a",
+      "sjanse": 100,
+      "p_start": "0.8993",
+      "benk": false
+    },
+    {
+      "plan": "Claude_P3",
+      "gw": 19,
+      "id": 334,
+      "navn": "Muharemović",
+      "status": "a",
+      "sjanse": null,
+      "p_start": "0.9456",
+      "benk": true
+    },
+    {
+      "plan": "Claude_P3",
+      "gw": 19,
+      "id": 533,
+      "navn": "Mukiele",
+      "status": "a",
+      "sjanse": 100,
+      "p_start": "0.8638",
+      "benk": false
+    }
+  ],
+  "benk_avvik": [],
+  "kaptein": {
+    "A": {
+      "topp": [
+        {
+          "kaptein": "Haaland",
+          "vise": "De Cuyper",
+          "ekstrakopi": [
+            6.5794012272,
+            8.3730573968
+          ]
+        },
+        {
+          "kaptein": "De Cuyper",
+          "vise": "Haaland",
+          "ekstrakopi": [
+            5.24921436,
+            5.8911325664
+          ]
+        },
+        {
+          "kaptein": "Groß",
+          "vise": "Haaland",
+          "ekstrakopi": [
+            4.99847836,
+            5.8566135664
+          ]
+        },
+        {
+          "kaptein": "Gabriel",
+          "vise": "Haaland",
+          "ekstrakopi": [
+            4.879885359999999,
+            5.8714605664
+          ]
+        }
+      ],
+      "folsomhet": [
+        {
+          "kaptein": "Haaland",
+          "vise": "Tzolakis",
+          "ekstrakopi": [
+            6.6014383408,
+            8.373202807999998
+          ]
+        },
+        {
+          "kaptein": "Tzolakis",
+          "vise": "Haaland",
+          "ekstrakopi": [
+            5.65430836,
+            5.893805566399999
+          ]
+        },
+        {
+          "kaptein": "Groß",
+          "vise": "Haaland",
+          "ekstrakopi": [
+            5.31847836,
+            5.8566135664
+          ]
+        },
+        {
+          "kaptein": "De Cuyper",
+          "vise": "Haaland",
+          "ekstrakopi": [
+            5.24921436,
+            5.8911325664
+          ]
+        }
+      ]
+    },
+    "B": {
+      "topp": [
+        {
+          "kaptein": "Haaland",
+          "vise": "Gibbs-White",
+          "ekstrakopi": [
+            6.5629746032,
+            8.398506968
+          ]
+        },
+        {
+          "kaptein": "Gibbs-White",
+          "vise": "Haaland",
+          "ekstrakopi": [
+            5.2395242675,
+            6.7328966367000005
+          ]
+        },
+        {
+          "kaptein": "De Cuyper",
+          "vise": "Haaland",
+          "ekstrakopi": [
+            5.24921436,
+            5.8911325664
+          ]
+        },
+        {
+          "kaptein": "Groß",
+          "vise": "Haaland",
+          "ekstrakopi": [
+            4.99847836,
+            5.8566135664
+          ]
+        }
+      ],
+      "folsomhet": [
+        {
+          "kaptein": "Haaland",
+          "vise": "Tzolakis",
+          "ekstrakopi": [
+            6.6014383408,
+            8.373202807999998
+          ]
+        },
+        {
+          "kaptein": "Tzolakis",
+          "vise": "Haaland",
+          "ekstrakopi": [
+            5.65430836,
+            5.893805566399999
+          ]
+        },
+        {
+          "kaptein": "Groß",
+          "vise": "Haaland",
+          "ekstrakopi": [
+            5.31847836,
+            5.8566135664
+          ]
+        },
+        {
+          "kaptein": "De Cuyper",
+          "vise": "Haaland",
+          "ekstrakopi": [
+            5.24921436,
+            5.8911325664
+          ]
+        }
+      ]
+    },
+    "Claude_P": {
+      "topp": [
+        {
+          "kaptein": "Haaland",
+          "vise": "Gibbs-White",
+          "ekstrakopi": [
+            6.5629746032,
+            8.398506968
+          ]
+        },
+        {
+          "kaptein": "Gibbs-White",
+          "vise": "Haaland",
+          "ekstrakopi": [
+            5.2395242675,
+            6.7328966367000005
+          ]
+        },
+        {
+          "kaptein": "De Cuyper",
+          "vise": "Haaland",
+          "ekstrakopi": [
+            5.24921436,
+            5.8911325664
+          ]
+        },
+        {
+          "kaptein": "Groß",
+          "vise": "Haaland",
+          "ekstrakopi": [
+            4.99847836,
+            5.8566135664
+          ]
+        }
+      ],
+      "folsomhet": [
+        {
+          "kaptein": "Haaland",
+          "vise": "Tzolakis",
+          "ekstrakopi": [
+            6.6014383408,
+            8.373202807999998
+          ]
+        },
+        {
+          "kaptein": "Tzolakis",
+          "vise": "Haaland",
+          "ekstrakopi": [
+            5.65430836,
+            5.893805566399999
+          ]
+        },
+        {
+          "kaptein": "Groß",
+          "vise": "Haaland",
+          "ekstrakopi": [
+            5.31847836,
+            5.8566135664
+          ]
+        },
+        {
+          "kaptein": "De Cuyper",
+          "vise": "Haaland",
+          "ekstrakopi": [
+            5.24921436,
+            5.8911325664
+          ]
+        }
+      ]
+    }
+  },
+  "skjevhet": {
+    "A": {
+      "tillegg": [
+        8.50229089609539,
+        -1.684608
+      ],
+      "justert_horisont": [
+        313.01695094735265,
+        344.39867784453975
+      ]
+    },
+    "B": {
+      "tillegg": [
+        8.162044385673887,
+        -2.8128160000000006
+      ],
+      "justert_horisont": [
+        314.9901738033067,
+        344.6350513668545
+      ]
+    },
+    "C": {
+      "tillegg": [
+        8.453654289502047,
+        -2.8128160000000006
+      ],
+      "justert_horisont": [
+        311.2215537217097,
+        341.1803055040841
+      ]
+    },
+    "D3": {
+      "tillegg": [
+        8.505540260584086,
+        0.5359040000000004
+      ],
+      "justert_horisont": [
+        303.9982679982912,
+        345.0321584284222
+      ]
+    },
+    "D4": {
+      "tillegg": [
+        7.96429666475336,
+        -2.638192
+      ],
+      "justert_horisont": [
+        297.7729744304732,
+        341.7538644544917
+      ]
+    },
+    "Claude_P": {
+      "tillegg": [
+        8.470142138428324,
+        -2.8128160000000006
+      ],
+      "justert_horisont": [
+        313.5678291368719,
+        345.50831270982303
+      ]
+    },
+    "Claude_P2": {
+      "tillegg": [
+        8.577534123105844,
+        -2.754608
+      ],
+      "justert_horisont": [
+        312.2818294571387,
+        343.5408280796254
+      ]
+    },
+    "Claude_P3": {
+      "tillegg": [
+        9.143714201169072,
+        -1.7205120000000003
+      ],
+      "justert_horisont": [
+        310.92540160752293,
+        345.1461020316327
+      ]
+    }
+  }
+}

@@ -1,0 +1,256 @@
+{
+ "frosset_utc": "2026-12-08T15:47:21+00:00",
+ "frist_utc": "2026-12-12T13:30:00Z",
+ "data_hentet_utc": "2026-12-08T13:21:27Z",
+ "lag_id": 7089878,
+ "merknad": "Faste ellever og kaptein. Ingen autobytter. R16-R17 forutsetter samme ellever (i planene kjøper rull Gibbs-White og Muharemović i R16, og anbefalt Muharemović i R16; det er ikke med her). Ingen chips i R15-R19. Poengsett fra ukemotoren (motor/spillerpoeng.csv): 'codex' og 'repo_hybrid'.",
+ "planer": {
+  "anbefalt": {
+   "beskrivelse": "Claude_P: Tavernier → Gibbs-White (1 gratisbytte, bank 0,1); kaptein Haaland, vise Gibbs-White",
+   "bytter_inn": [
+    "Gibbs-White"
+   ],
+   "bytter_ut": [
+    "Tavernier"
+   ],
+   "trekk": 0,
+   "bank": 0.1,
+   "chip": null,
+   "elleve": [
+    "Tzolakis",
+    "Gabriel",
+    "Van Hecke",
+    "De Cuyper",
+    "Ødegaard",
+    "Groß",
+    "Rudoni",
+    "Barnes",
+    "Gibbs-White",
+    "Isak",
+    "Haaland"
+   ],
+   "benk": [
+    "Trafford",
+    "Barry",
+    "Silva",
+    "Justin"
+   ],
+   "kaptein": "Haaland",
+   "visekaptein": "Gibbs-White",
+   "elleve_blanding_R15_maks": 55.15,
+   "elleve_blanding_R15": 55.15,
+   "forventet_codex": {
+    "R15": 57.79,
+    "R15_R17": 170.68
+   },
+   "spiller_xp_R15_codex": {
+    "Tzolakis": 4.5,
+    "Gabriel": 4.54,
+    "Van Hecke": 4.08,
+    "De Cuyper": 4.91,
+    "Ødegaard": 3.97,
+    "Groß": 4.66,
+    "Rudoni": 4.52,
+    "Barnes": 4.69,
+    "Gibbs-White": 4.6,
+    "Isak": 4.7,
+    "Haaland": 6.31,
+    "Trafford": 3.44,
+    "Barry": 4.35,
+    "Silva": 3.87,
+    "Justin": 3.28
+   },
+   "forventet_repo_hybrid": {
+    "R15": 66.9,
+    "R15_R17": 195.88
+   },
+   "spiller_xp_R15_repo_hybrid": {
+    "Tzolakis": 4.79,
+    "Gabriel": 5.43,
+    "Van Hecke": 4.57,
+    "De Cuyper": 5.45,
+    "Ødegaard": 4.48,
+    "Groß": 5.42,
+    "Rudoni": 5.2,
+    "Barnes": 5.24,
+    "Gibbs-White": 5.92,
+    "Isak": 4.24,
+    "Haaland": 8.08,
+    "Trafford": 3.21,
+    "Barry": 4.07,
+    "Silva": 3.49,
+    "Justin": 3.43
+   }
+  },
+  "rull": {
+   "beskrivelse": "A: ingen bytter (rull); kaptein Haaland, vise De Cuyper",
+   "bytter_inn": [],
+   "bytter_ut": [],
+   "trekk": 0,
+   "bank": 1.5,
+   "chip": null,
+   "elleve": [
+    "Tzolakis",
+    "Gabriel",
+    "Van Hecke",
+    "Barnes",
+    "Groß",
+    "Rudoni",
+    "Haaland",
+    "Barry",
+    "Isak",
+    "De Cuyper",
+    "Ødegaard"
+   ],
+   "benk": [
+    "Trafford",
+    "Tavernier",
+    "Silva",
+    "Justin"
+   ],
+   "kaptein": "Haaland",
+   "visekaptein": "De Cuyper",
+   "elleve_blanding_R15_maks": 54.1,
+   "elleve_blanding_R15": 54.1,
+   "forventet_codex": {
+    "R15": 57.53,
+    "R15_R17": 169.85
+   },
+   "spiller_xp_R15_codex": {
+    "Tzolakis": 4.5,
+    "Gabriel": 4.54,
+    "Van Hecke": 4.08,
+    "Barnes": 4.69,
+    "Groß": 4.66,
+    "Rudoni": 4.52,
+    "Haaland": 6.31,
+    "Barry": 4.35,
+    "Isak": 4.7,
+    "De Cuyper": 4.91,
+    "Ødegaard": 3.97,
+    "Trafford": 3.44,
+    "Tavernier": 4.05,
+    "Silva": 3.87,
+    "Justin": 3.28
+   },
+   "forventet_repo_hybrid": {
+    "R15": 65.05,
+    "R15_R17": 191.15
+   },
+   "spiller_xp_R15_repo_hybrid": {
+    "Tzolakis": 4.79,
+    "Gabriel": 5.43,
+    "Van Hecke": 4.57,
+    "Barnes": 5.24,
+    "Groß": 5.42,
+    "Rudoni": 5.2,
+    "Haaland": 8.08,
+    "Barry": 4.07,
+    "Isak": 4.24,
+    "De Cuyper": 5.45,
+    "Ødegaard": 4.48,
+    "Trafford": 3.21,
+    "Tavernier": 3.72,
+    "Silva": 3.49,
+    "Justin": 3.43
+   }
+  },
+  "odegaard_salg": {
+   "beskrivelse": "B: Ødegaard → Gibbs-White (stoppet av Ødegaard-regelen); kaptein Haaland, vise Gibbs-White",
+   "bytter_inn": [
+    "Gibbs-White"
+   ],
+   "bytter_ut": [
+    "Ødegaard"
+   ],
+   "trekk": 0,
+   "bank": 0.1,
+   "chip": null,
+   "elleve": [
+    "Tzolakis",
+    "Gabriel",
+    "Van Hecke",
+    "Barnes",
+    "Groß",
+    "Rudoni",
+    "Haaland",
+    "Barry",
+    "Isak",
+    "De Cuyper",
+    "Gibbs-White"
+   ],
+   "benk": [
+    "Trafford",
+    "Tavernier",
+    "Silva",
+    "Justin"
+   ],
+   "kaptein": "Haaland",
+   "visekaptein": "Gibbs-White",
+   "elleve_blanding_R15_maks": 55.13,
+   "elleve_blanding_R15": 55.13,
+   "forventet_codex": {
+    "R15": 58.17,
+    "R15_R17": 171.58
+   },
+   "spiller_xp_R15_codex": {
+    "Tzolakis": 4.5,
+    "Gabriel": 4.54,
+    "Van Hecke": 4.08,
+    "Barnes": 4.69,
+    "Groß": 4.66,
+    "Rudoni": 4.52,
+    "Haaland": 6.31,
+    "Barry": 4.35,
+    "Isak": 4.7,
+    "De Cuyper": 4.91,
+    "Gibbs-White": 4.6,
+    "Trafford": 3.44,
+    "Tavernier": 4.05,
+    "Silva": 3.87,
+    "Justin": 3.28
+   },
+   "forventet_repo_hybrid": {
+    "R15": 66.49,
+    "R15_R17": 194.72
+   },
+   "spiller_xp_R15_repo_hybrid": {
+    "Tzolakis": 4.79,
+    "Gabriel": 5.43,
+    "Van Hecke": 4.57,
+    "Barnes": 5.24,
+    "Groß": 5.42,
+    "Rudoni": 5.2,
+    "Haaland": 8.08,
+    "Barry": 4.07,
+    "Isak": 4.24,
+    "De Cuyper": 5.45,
+    "Gibbs-White": 5.92,
+    "Trafford": 3.21,
+    "Tavernier": 3.72,
+    "Silva": 3.49,
+    "Justin": 3.43
+   }
+  }
+ },
+ "forventet_gevinst_anbefalt_minus_rull": {
+  "codex": {
+   "R15": 0.26,
+   "R15_R17": 0.83
+  },
+  "repo_hybrid": {
+   "R15": 1.85,
+   "R15_R17": 4.73
+  }
+ },
+ "forventet_gevinst_odegaard_salg_minus_anbefalt": {
+  "codex": {
+   "R15": 0.38,
+   "R15_R17": 0.9
+  },
+  "repo_hybrid": {
+   "R15": -0.41,
+   "R15_R17": -1.16
+  }
+ }
+}
