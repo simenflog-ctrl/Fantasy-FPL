@@ -255,3 +255,43 @@ def test_uke_feiler_aldri_hardt(isolert, monkeypatch, capsys):
     monkeypatch.setattr(kamp, "_modellrader", ingen_projeksjoner)
     assert kamp.uke() == 0
     assert "ADVARSEL: prognosen feilet" in capsys.readouterr().out
+
+
+# ------------------------------------------------------------------ stilling som passer med tipset
+
+def test_stilling_ligger_innenfor_tipset_utfall():
+    m = modell.resultatmatrise(1.3, 1.25, rho=-0.07)
+    assert modell.mest_sannsynlige(m)[:2] == (1, 1)          # ubetinget blir det 1-1
+    for u in range(3):
+        a, b, p = modell.mest_sannsynlige_innen(m, u)
+        assert int(maal.utfall(a, b)) == u and p == pytest.approx(m[a, b])
+    assert modell.mest_sannsynlige_innen(m, 0)[:2] in [(1, 0), (2, 1)]
+
+
+def test_nt_stilling_fra_korrekt_resultat_og_reserve_fra_hub():
+    r = pd.Series({"nt_tips_hub": "H", "nt_korrekt": "1-0:5;2-1:6;1-1:4.5;0-1:7;annet:3",
+                   "nt_lam_h": 1.4, "nt_lam_b": 1.0, "rho": 0.0})
+    assert kamp._nt_stilling(r)[0] == "1-0"                   # 1-1 er lavest, men ikke H
+    r2 = r.copy()
+    r2["nt_korrekt"] = np.nan                                 # uten resultatmarked: fra HUB-λ
+    assert int(maal.utfall(*map(int, kamp._nt_stilling(r2)[0].split("-")))) == 0
+    r3 = r.copy()
+    r3["nt_tips_hub"] = np.nan                                # ingen NT-odds i det hele tatt
+    assert kamp._nt_stilling(r3)[0] == ""
+
+
+def test_evaluering_maaler_stilling_ogsaa_for_eldre_prognoser():
+    pr = pd.DataFrame({
+        "gw": 15, "fixture": [1], "avspark": ["2026-12-12T15:00:00Z"],
+        "hjemme": ["LIV"], "borte": ["LEE"], "lam_h": [2.0], "lam_b": [0.8], "skala": 1.0, "rho": 0.0,
+        "p_h": [0.6], "p_u": [0.25], "p_b": [0.15], "tips_hub": ["H"], "tips_resultat": ["1-1"],
+        "p_tips_resultat": [0.1], "odds_h": [1.6], "odds_u": [4.0], "odds_b": [5.5],
+        "nt_p_h": [0.6], "nt_p_u": [0.24], "nt_p_b": [0.16], "nt_lam_h": [1.9], "nt_lam_b": [0.9],
+        "nt_tips_hub": ["H"], "nt_tips_resultat": ["1-1"], "nt_p_tips_resultat": [0.11],
+    })                                                        # laget før stillingen ble lagret
+    fasit = pd.DataFrame({"id": [1], "maal_h": [2], "maal_b": [0]})
+    e = kamp._evaluer_rader(pr, fasit).iloc[0]
+    forventet = "%d-%d" % modell.mest_sannsynlige_innen(modell.resultatmatrise(2.0, 0.8), 0)[:2]
+    assert e.tips_stilling == forventet
+    assert e.treff_stilling == float(forventet == "2-0")
+    assert e.treff_resultat == 0 and e.nt_tips_stilling != ""

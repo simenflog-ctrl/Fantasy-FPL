@@ -86,6 +86,17 @@ def mest_sannsynlige(m: np.ndarray) -> tuple:
     return int(x), int(y), float(m[x, y])
 
 
+def mest_sannsynlige_innen(m: np.ndarray, utfall: int) -> tuple:
+    """
+    Den mest sannsynlige cellen innenfor et utfall (0 = H, 1 = U, 2 = B): «stillingen
+    som passer med tipset». Gir færre treff enn `mest_sannsynlige` over tid, men den
+    henger sammen med H/U/B-tipset.
+    """
+    maske = (_UNDER, _DIAG, _OVER)[int(utfall)]
+    x, y = np.unravel_index(int(np.argmax(np.where(maske, m, -1.0))), m.shape)
+    return int(x), int(y), float(m[x, y])
+
+
 def fra_odds(odds_h: float, odds_u: float, odds_b: float) -> tuple:
     """Desimalodds → (sannsynligheter uten margin, margin). Marginen fjernes proporsjonalt."""
     inv = np.array([1 / odds_h, 1 / odds_u, 1 / odds_b], dtype=float)

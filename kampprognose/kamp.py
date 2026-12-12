@@ -132,6 +132,45 @@ def _legg_til_nt(rader: pd.DataFrame, rho: float) -> pd.DataFrame:
     return ut
 
 
+_UTFALL = {"H": 0, "U": 1, "B": 2}
+STILLING = ["tips_stilling", "p_tips_stilling", "nt_tips_stilling", "nt_p_tips_stilling"]
+
+
+def _nt_stilling(r: pd.Series):
+    """NTs mest sannsynlige resultat innenfor NT-favoritten: fra «Korrekt resultat», ellers fra HUB."""
+    tegn = r.get("nt_tips_hub")
+    if not isinstance(tegn, str) or tegn not in _UTFALL:
+        return "", np.nan
+    p = nt.korrekt_sannsynligheter(nt.fra_tekst(r.get("nt_korrekt"))) if nt.fra_tekst(r.get("nt_korrekt")) else {}
+    kandidater = [(v, k) for k, v in p.items()
+                  if k != "annet" and maal.utfall(*map(int, k.split("-"))) == _UTFALL[tegn]]
+    if kandidater:
+        v, k = max(kandidater)
+        return k, v
+    if pd.isna(r.get("nt_lam_h")):
+        return "", np.nan
+    x, y, q = modell.mest_sannsynlige_innen(
+        modell.resultatmatrise(r.nt_lam_h, r.nt_lam_b, rho=r.rho), _UTFALL[tegn])
+    return _resultat_tegn(x, y), q
+
+
+def _legg_til_stilling(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    «Stillingen som passer med tipset»: det mest sannsynlige resultatet innenfor det
+    tipsede utfallet, for modellen og for NT. Regnes bare ut fra det som allerede står
+    i prognosen (λ, ρ, k, tipsene og NTs odds), så den kan gjenskapes for eldre filer.
+    """
+    df = df.copy()
+    rader = []
+    for _, r in df.iterrows():
+        x, y, q = modell.mest_sannsynlige_innen(
+            modell.resultatmatrise(r.lam_h, r.lam_b, rho=r.rho, skala=r.skala), _UTFALL[r.tips_hub])
+        rader.append((_resultat_tegn(x, y), q) + _nt_stilling(r))
+    for i, kol in enumerate(STILLING):
+        df[kol] = [rad[i] for rad in rader]
+    return df
+
+
 ADVARSLER: list = []   # samles opp av `uke`, så en feil blir synlig i ukesvaret
 
 
@@ -161,7 +200,7 @@ def prognose(gw: int | None, hent: bool, vis: bool = True) -> pd.DataFrame:
         except Exception as feil:  # noqa: BLE001 — oddsen skal aldri stoppe modellprognosen
             _advar(f"henting fra Norsk Tipping feilet ({type(feil).__name__}: {feil}); "
                    "prognosen bruker odds som allerede er lagret")
-    rader = _legg_til_nt(modellrader, kal["rho"])
+    rader = _legg_til_stilling(_legg_til_nt(modellrader, kal["rho"]))
     rader["data_hentet"] = meta["fetched_at"]
     naa = _naa()
     rader["laget"] = naa.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -200,21 +239,31 @@ def _prognose_md(gw: int, r: pd.DataFrame, meta: dict, kal: dict) -> str:
         f"kalibrering k = {kal['skala']}, ρ = {kal['rho']}",
         "",
         "Modell = FPL-motorens forventede mål → resultatmatrise. NT = oddsen til Norsk Tipping "
-        "med marginen fjernet. Tall i prosent, H/U/B. «NT resultat» er laveste odds i NTs marked "
-        "«Korrekt resultat» (merket * der markedet manglet og resultatet er avledet fra HUB-oddsen).",
+        "med marginen fjernet. H/U/B i prosent.",
         "",
-        "| Kamp | Avspark | Modell H/U/B | NT H/U/B | Modell tips | NT favoritt | Modell resultat | NT resultat | NT-odds |",
-        "|---|---|---|---|---|---|---|---|---|",
+        "- **Resultat** er det mest sannsynlige enkeltresultatet. Det gir flest treff over tid, men "
+        "blir ofte 1-1.",
+        "- **Stilling** er det mest sannsynlige resultatet innenfor tipset utfall, så den passer med "
+        "tipset (2-1 når tipset er H).",
+        "- NTs resultat og stilling kommer fra markedet «Korrekt resultat». Merket * der markedet "
+        "manglet og tallene er avledet fra HUB-oddsen.",
+        "",
+        "| Kamp | Avspark | Modell H/U/B | NT H/U/B | Tips modell / NT | Resultat modell / NT "
+        "| Stilling modell / NT | NT-odds |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for _, x in r.iterrows():
         har_nt = not pd.isna(x.nt_p_h)
         nt_hub = f"{_pst(x.nt_p_h)}/{_pst(x.nt_p_u)}/{_pst(x.nt_p_b)}" if har_nt else "–"
         odds = f"{x.odds_h:.2f} / {x.odds_u:.2f} / {x.odds_b:.2f}" if har_nt else "–"
+        stjerne = "" if x.get("nt_resultat_kilde") == "korrekt resultat" else "*"
+        nt_res = f"{x.nt_tips_resultat}{stjerne}" if har_nt else "–"
+        nt_still = f"{x.nt_tips_stilling}{stjerne}" if har_nt else "–"
         linjer.append(
             f"| {x.hjemme}–{x.borte} | {_norsk_tid(x.avspark)} | "
-            f"{_pst(x.p_h)}/{_pst(x.p_u)}/{_pst(x.p_b)} | {nt_hub} | {x.tips_hub} | "
-            f"{x.nt_tips_hub if har_nt else '–'} | {x.tips_resultat} ({_pst(x.p_tips_resultat)} %) | "
-            f"{(x.nt_tips_resultat + ' (' + _pst(x.nt_p_tips_resultat) + ' %)' + ('' if x.get('nt_resultat_kilde') == 'korrekt resultat' else '*')) if har_nt else '–'} | {odds} |")
+            f"{_pst(x.p_h)}/{_pst(x.p_u)}/{_pst(x.p_b)} | {nt_hub} | "
+            f"{x.tips_hub} / {x.nt_tips_hub if har_nt else '–'} | {x.tips_resultat} / {nt_res} | "
+            f"{x.tips_stilling} / {nt_still} | {odds} |")
     med = r[~r.nt_p_h.isna()]
     if len(med):
         avvik = (med[["p_h", "p_u", "p_b"]].to_numpy() - med[["nt_p_h", "nt_p_u", "nt_p_b"]].to_numpy())
@@ -248,11 +297,18 @@ def _evaluer_rader(pr: pd.DataFrame, fasit: pd.DataFrame) -> pd.DataFrame:
     e["utfall"] = maal.TEGN[o]
     e["treff_hub"] = maal.treff(pm, o)
     e["treff_resultat"] = (e.tips_resultat == e.resultat).astype(float)
+    # Prognoser laget før stillingen ble lagret, får den regnet ut av det som står i dem.
+    if any(k not in e.columns for k in STILLING) or e["tips_stilling"].isna().any():
+        ny = _legg_til_stilling(e)
+        for k in STILLING:
+            e[k] = ny[k] if k not in e.columns else e[k].where(e[k].notna(), ny[k])
+    e["treff_stilling"] = (e.tips_stilling == e.resultat).astype(float)
     e["logloss"] = maal.logloss(pm, o)
     e["rps"] = maal.rps(pm, o)
     e["logloss_resultat"] = -np.log(mm[idx, x, y])
     har = ~e.nt_p_h.isna()
-    for c in ["nt_treff_hub", "nt_treff_resultat", "nt_logloss", "nt_rps", "nt_logloss_resultat"]:
+    for c in ["nt_treff_hub", "nt_treff_resultat", "nt_treff_stilling", "nt_logloss", "nt_rps",
+              "nt_logloss_resultat"]:
         e[c] = np.nan
     if har.any():
         en = e[har]
@@ -262,6 +318,7 @@ def _evaluer_rader(pr: pd.DataFrame, fasit: pd.DataFrame) -> pd.DataFrame:
         i2 = np.arange(len(en))
         e.loc[har, "nt_treff_hub"] = maal.treff(pn, on)
         e.loc[har, "nt_treff_resultat"] = (en.nt_tips_resultat == en.resultat).astype(float).to_numpy()
+        e.loc[har, "nt_treff_stilling"] = (en.nt_tips_stilling == en.resultat).astype(float).to_numpy()
         e.loc[har, "nt_logloss"] = maal.logloss(pn, on)
         e.loc[har, "nt_rps"] = maal.rps(pn, on)
         e.loc[har, "nt_logloss_resultat"] = -np.log(mn[i2, x[har.to_numpy()], y[har.to_numpy()]])
@@ -308,6 +365,7 @@ def _sammenligning(e: pd.DataFrame) -> list:
         "|---|---|---|---|",
         rad("Riktig H/U/B", f.treff_hub.mean(), f.nt_treff_hub.mean(), prosent, False),
         rad("Riktig resultat", f.treff_resultat.mean(), f.nt_treff_resultat.mean(), prosent, False),
+        rad("Riktig stilling", f.treff_stilling.mean(), f.nt_treff_stilling.mean(), prosent, False),
         rad("Logloss H/U/B", f.logloss.mean(), f.nt_logloss.mean(), tall, True),
         rad("RPS H/U/B", f.rps.mean(), f.nt_rps.mean(), tall, True),
         rad("Logloss resultat", f.logloss_resultat.mean(), f.nt_logloss_resultat.mean(), tall, True),
@@ -352,11 +410,12 @@ def _evaluer_runde(gw: int, fasit: pd.DataFrame, vis: bool):
         return None
 
     kol = ["gw", "fixture", "avspark", "hjemme", "borte", "resultat", "utfall",
-           "p_h", "p_u", "p_b", "tips_hub", "tips_resultat", "treff_hub", "treff_resultat",
-           "logloss", "rps", "logloss_resultat",
-           "odds_h", "odds_u", "odds_b", "nt_p_h", "nt_p_u", "nt_p_b", "nt_tips_hub", "nt_tips_resultat",
-           "nt_treff_hub", "nt_treff_resultat", "nt_logloss", "nt_rps", "nt_logloss_resultat",
-           "nt_resultat_kilde"]
+           "p_h", "p_u", "p_b", "tips_hub", "tips_resultat", "tips_stilling",
+           "treff_hub", "treff_resultat", "treff_stilling", "logloss", "rps", "logloss_resultat",
+           "odds_h", "odds_u", "odds_b", "nt_p_h", "nt_p_u", "nt_p_b",
+           "nt_tips_hub", "nt_tips_resultat", "nt_tips_stilling",
+           "nt_treff_hub", "nt_treff_resultat", "nt_treff_stilling", "nt_logloss", "nt_rps",
+           "nt_logloss_resultat", "nt_resultat_kilde"]
     logg = pd.read_csv(LOGG) if LOGG.exists() else pd.DataFrame(columns=kol)
     logg = pd.concat([logg[logg.gw != gw], e.reindex(columns=kol)],
                      ignore_index=True).sort_values(["gw", "avspark"])
@@ -370,16 +429,19 @@ def _evaluer_runde(gw: int, fasit: pd.DataFrame, vis: bool):
 
     linjer = [f"# Evaluering runde {gw}", "",
               f"{len(e)} av {len(pr)} kamper ferdigspilt (FPL-data fra {_norsk_tid(_meta()['fetched_at'])}).", "",
-              "| Kamp | Resultat | Modell tips | NT favoritt | Modell resultat | NT resultat |",
-              "|---|---|---|---|---|---|"]
+              "| Kamp | Fasit | Tips modell / NT | Resultat modell / NT | Stilling modell / NT |",
+              "|---|---|---|---|---|"]
     for _, x in e.sort_values("avspark").iterrows():
-        linjer.append(f"| {x.hjemme}–{x.borte} | {x.resultat} ({x.utfall}) | {x.tips_hub} {merk(x.treff_hub)} | "
-                      f"{tekst(x.nt_tips_hub)} {merk(x.nt_treff_hub)} | {x.tips_resultat} {merk(x.treff_resultat)} | "
-                      f"{tekst(x.nt_tips_resultat)} {merk(x.nt_treff_resultat)} |")
+        linjer.append(
+            f"| {x.hjemme}–{x.borte} | {x.resultat} ({x.utfall}) | "
+            f"{x.tips_hub} {merk(x.treff_hub)} / {tekst(x.nt_tips_hub)} {merk(x.nt_treff_hub)} | "
+            f"{x.tips_resultat} {merk(x.treff_resultat)} / {tekst(x.nt_tips_resultat)} {merk(x.nt_treff_resultat)} | "
+            f"{x.tips_stilling} {merk(x.treff_stilling)} / {tekst(x.nt_tips_stilling)} {merk(x.nt_treff_stilling)} |")
     linjer += ["", "## Denne runden", ""] + _sammenligning(e)
     linjer += ["", f"## Hittil ({logg.gw.nunique()} runder)", ""] + _sammenligning(logg)
-    linjer += ["", "Logloss og RPS: lavere er bedre. «Logloss resultat» måles på NTs inndeling "
-               "(resultatene NT lister, pluss «annet resultat») der NTs resultatmarked finnes. "
+    linjer += ["", "Resultat = mest sannsynlige enkeltresultat; stilling = mest sannsynlige resultat "
+               "innenfor tipset utfall. Logloss og RPS: lavere er bedre. «Logloss resultat» måles på NTs "
+               "inndeling (resultatene NT lister, pluss «annet resultat») der NTs resultatmarked finnes. "
                "Én runde er for lite til å konkludere; se samlet tall etter 5–10 runder."]
     (mappe / "evaluering.md").write_text("\n".join(linjer) + "\n")
     if vis:
@@ -403,6 +465,7 @@ def _hittil_tekst() -> str:
 
     return (f"hittil {n} kamper: riktig H/U/B modell {antall('treff_hub')}, NT {antall('nt_treff_hub')}; "
             f"riktig resultat modell {antall('treff_resultat')}, NT {antall('nt_treff_resultat')}; "
+            f"riktig stilling modell {antall('treff_stilling')}, NT {antall('nt_treff_stilling')}; "
             f"RPS modell {f.rps.mean():.3f}, NT {f.nt_rps.mean():.3f} (lavere er bedre)")
 
 
@@ -498,6 +561,15 @@ def backtest(oppdater_marked: bool) -> None:
     bt["treff_res_modell"] = tips_treff(m1)
     bt["treff_res_marked"] = tips_treff(mm)
     bt["tips_res_modell"] = [f"{a}-{b}" for a, b in zip(*np.unravel_index(m1.reshape(len(bt), -1).argmax(1), (11, 11)))]
+
+    def stilling_treff(m, p):
+        """Treff for mest sannsynlige resultat innenfor tipset utfall (argmax av p)."""
+        tips = np.argmax(p, 1)
+        celler = [modell.mest_sannsynlige_innen(m[i], tips[i])[:2] for i in range(len(m))]
+        return np.array([(a == x[i]) and (b == y[i]) for i, (a, b) in enumerate(celler)], float)
+
+    bt["treff_stilling_modell"] = stilling_treff(m1, p1)
+    bt["treff_stilling_marked"] = stilling_treff(mm, pa)
     bt.round(5).to_csv(BACKTEST / "backtest.csv.gz", index=False)
 
     rader = []
@@ -508,8 +580,10 @@ def backtest(oppdater_marked: bool) -> None:
             r = maal.oppsummer(p[v], o[v])
             if navn == "Modell":
                 r["treff_res"], r["ll_res"] = bt.treff_res_modell[v].mean(), bt.ll_res_modell[v].mean()
+                r["treff_still"] = bt.treff_stilling_modell[v].mean()
             elif navn == "Marked før runden":
                 r["treff_res"], r["ll_res"] = bt.treff_res_marked[v].mean(), bt.ll_res_marked[v].mean()
+                r["treff_still"] = bt.treff_stilling_marked[v].mean()
             rader.append({"sesong": s, "kilde": navn, **r})
     tab = pd.DataFrame(rader)
     tab.round(4).to_csv(BACKTEST / "oppsummering.csv", index=False)
@@ -528,11 +602,18 @@ def _backtest_md(tab: pd.DataFrame, kal: dict, bt: pd.DataFrame, o: np.ndarray) 
               "Norsk Tipping finnes ikke; NT måles fra runde 15 i 2026-27.", "",
               f"Kalibrering på 2023-24 til 2025-26: k = {kal['skala']}, ρ = {kal['rho']}. "
               f"{bt.sesong.max()} er utenfor kalibreringsutvalget.", "",
-              "| Sesong | Kilde | Kamper | Riktig H/U/B | Logloss | RPS | Riktig resultat | Logloss resultat | Snitt P(U) |",
-              "|---|---|---|---|---|---|---|---|---|"]
+              "Riktig resultat = mest sannsynlige enkeltresultat. Riktig stilling = mest sannsynlige "
+              "resultat innenfor tipset utfall. For markedet er begge avledet fra H/U/B-oddsen.", "",
+              "| Sesong | Kilde | Kamper | Riktig H/U/B | Logloss | RPS | Riktig resultat | Riktig stilling "
+              "| Logloss resultat | Snitt P(U) |",
+              "|---|---|---|---|---|---|---|---|---|---|"]
+
+    def pst(v):
+        return "–" if pd.isna(v) else f"{100 * v:.1f} %"
+
     for _, r in tab.iterrows():
         linjer.append(f"| {r.sesong} | {r.kilde} | {r.n} | {100 * r.treff_hub:.1f} % | {f(r.logloss)} | "
-                      f"{f(r.rps, 4)} | {'–' if pd.isna(r.get('treff_res')) else f'{100 * r.treff_res:.1f} %'} | "
+                      f"{f(r.rps, 4)} | {pst(r.get('treff_res'))} | {pst(r.get('treff_still'))} | "
                       f"{f(r.get('ll_res'))} | {100 * r.snitt_p_u:.1f} % |")
     linjer += ["", f"Faktisk andel uavgjort: " + ", ".join(
         f"{s} {100 * np.mean(o[(bt.sesong == s).to_numpy()] == 1):.1f} %" for s in sorted(bt.sesong.unique())) + "."]

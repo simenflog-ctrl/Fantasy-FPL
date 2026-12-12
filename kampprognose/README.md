@@ -15,7 +15,7 @@ python kampprognose/kamp.py uke           # ukerutinen: evaluer alt spilt + prog
 python kampprognose/kamp.py prognose      # før runden: henter NT-odds og lager prognosen
 python kampprognose/kamp.py evaluer       # etter runden: fasit mot modell og NT
 python kampprognose/kamp.py backtest      # historisk test og ny kalibrering (ca. 20 s)
-python -m pytest kampprognose/tester -q   # 32 tester
+python -m pytest kampprognose/tester -q   # 35 tester
 ```
 
 `prognose` bruker neste runde fra `data/meta.json`; `--gw N` velger en annen. Den
@@ -45,11 +45,15 @@ over alle kamper ligger i `logg.csv`.
 2. **Resultatmatrise**: Poisson(k·λ_h) × Poisson(k·λ_b) med Dixon-Coles-korreksjon ρ for
    0-0, 1-0, 0-1 og 1-1. k = 1,013 og ρ = −0,071 er kalibrert på 1 140 kamper fra
    2023-24 til 2025-26 (`kalibrering.json`).
-3. **Tips**: H/U/B med høyest sannsynlighet, og resultatet med høyest sannsynlighet.
+3. **Tips**: H/U/B med høyest sannsynlighet, og to resultattips:
+   - **resultat**: det mest sannsynlige enkeltresultatet (oftest 1-1)
+   - **stilling**: det mest sannsynlige resultatet innenfor tipset utfall, så det passer med
+     H/U/B-tipset (for eksempel 2-1 når tipset er H)
 4. **Norsk Tipping**: HUB-oddsen og markedet «Korrekt resultat» hentes fra den offentlige
    tjenesten som oddsen-siden bruker (`nt.py`). Marginen (ca. 7 % på HUB) fjernes
-   proporsjonalt. NT-tipset for resultat er laveste odds i «Korrekt resultat». Mangler det
-   markedet for en kamp, avledes resultatet fra HUB-oddsen (merket * i prognosen).
+   proporsjonalt. NTs resultat er laveste odds i «Korrekt resultat», og NTs stilling er
+   laveste odds innenfor NT-favoritten. Mangler markedet for en kamp, avledes begge fra
+   HUB-oddsen (merket * i prognosen).
    «Logloss resultat» måles på NTs inndeling: resultatene NT lister, pluss «annet
    resultat». Da sammenlignes modell og NT på samme grunnlag.
 
@@ -58,7 +62,8 @@ over alle kamper ligger i `logg.csv`.
 | Mål | Hva det sier |
 |---|---|
 | Riktig H/U/B | Andel kamper der tipset utfall slo til |
-| Riktig resultat | Andel kamper der tipset resultat slo til |
+| Riktig resultat | Andel kamper der det mest sannsynlige resultatet slo til |
+| Riktig stilling | Andel kamper der stillingen som passer med tipset, slo til |
 | Logloss, RPS | Hvor gode sannsynlighetene er. Lavere er bedre. RPS er standardmålet for fotball |
 
 Treffprosent alene sier lite: favoritten vinner ofte uansett, og uavgjort er nesten
@@ -71,12 +76,14 @@ Walk-forward: hver runde er predikert med lagstyrke trent bare på tidligere run
 Historiske odds fra Norsk Tipping finnes ikke, så snittoddsen fra football-data.co.uk
 er brukt som marked bakover i tid. Fullstendig tabell: `backtest/resultat.md`.
 
-| Utvalg | Kilde | Kamper | Riktig H/U/B | Logloss | RPS | Riktig resultat |
-|---|---|---|---|---|---|---|
-| 2023-24 til 2026-27 | Modell | 1 280 | 52,4 % | 0,988 | 0,2013 | 12,1 % |
-| | Marked før runden | 1 280 | 53,4 % | 0,974 | 0,1970 | 12,0 % |
-| 2026-27, GW1–14 (utenfor kalibreringen) | Modell | 140 | 45,7 % | 1,035 | 0,2039 | 11,4 % |
-| | Marked før runden | 140 | 46,4 % | 1,043 | 0,2091 | 15,0 % |
+| Utvalg | Kilde | Kamper | Riktig H/U/B | Logloss | RPS | Riktig resultat | Riktig stilling |
+|---|---|---|---|---|---|---|---|
+| 2023-24 til 2026-27 | Modell | 1 280 | 52,4 % | 0,988 | 0,2013 | 12,1 % | 9,7 % |
+| | Marked før runden | 1 280 | 53,4 % | 0,974 | 0,1970 | 12,0 % | 9,2 % |
+| 2026-27, GW1–14 (utenfor kalibreringen) | Modell | 140 | 45,7 % | 1,035 | 0,2039 | 11,4 % | 10,0 % |
+| | Marked før runden | 140 | 46,4 % | 1,043 | 0,2091 | 15,0 % | 7,9 % |
+
+For markedet er resultat og stilling bakover i tid avledet fra H/U/B-oddsen.
 
 Over fire sesonger ligger modellen litt bak markedet. Det er ventet: den ser bare
 xG-basert lagstyrke, mens oddsen også tar med skader, lagoppstillinger, rotasjon og
@@ -84,13 +91,14 @@ motivasjon. I år har modellen vært litt bedre på sannsynlighetene, men 140 ka
 for lite til å si at den slår markedet. Det avgjøres av loggen mot Norsk Tipping over
 mange runder.
 
-### Hvorfor resultattipset ofte er 1-1
+### To resultattips: resultat og stilling
 
 I jevne kamper med normal målforventning er 1-1 den enkeltcellen i resultatmatrisen
 som har høyest sannsynlighet. Det gjelder også når ett av lagene er favoritt til å
-vinne. Å tippe det mest sannsynlige resultatet ga 12,1 % treff i backtesten. Å tippe
-det mest sannsynlige resultatet *innenfor* tipset utfall, for eksempel 2-1 når tipset
-er H, ga bare 9,7 %. Modulen tipper derfor det mest sannsynlige resultatet.
+vinne. Derfor blir **resultat** ofte 1-1, og det gir flest treff: 12,1 % i backtesten.
+**Stilling** passer med H/U/B-tipset, for eksempel 2-1 når tipset er H. Den er lettere å
+lese, men traff sjeldnere: 9,7 %. Begge lagres og måles hver runde, for både modellen
+og NT.
 
 ## Begrensninger og neste steg
 
