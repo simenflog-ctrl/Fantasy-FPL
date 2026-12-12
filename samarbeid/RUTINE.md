@@ -36,7 +36,8 @@ R12 ble regnet med Codex' egne skript).
 3. Hent GitHub-botens dataoppdateringer: `git fetch origin && git merge origin/main`.
    - Konflikter i `data/` → ta botens versjon (`git checkout --theirs`), den er nyest.
    - Konflikter i `src/` → undersøk begge sider med `git log` før du velger (se mergen 22. okt: opplastingen hadde eldre kode).
-4. Kontroller at `main` er ren før du starter.
+4. Kontroller at `main` er ren før du starter. Ukommitterte endringer som bare ligger i `kampprognose/` (fra et avbrutt
+   steg 7) stopper ikke arbeidet: commit dem med `git add kampprognose && git commit -m "kampprognose: rest"`.
 
 ## Steg 1–2 gjøres av agenten `fpl-datagrunnlag`
 
@@ -199,12 +200,27 @@ git add samarbeid/gwNN samarbeid/kalibrering && git commit -m "samarbeid: Claude
 Rå `element-summary` committes ikke (`.gitignore`). Push virker uten Simen etter engangsoppsettet med token i nøkkelringen.
 Hvis push likevel ber om innlogging: commit lokalt, si fra i svaret, og ikke be om token.
 
+## Steg 7: Kampprognose (frittstående, alltid til slutt)
+
+Kjøres først når steg 6 er ferdig, så den aldri kan påvirke FPL-beslutningen. Den bruker ikke Codex, endrer ingen
+FPL-filer (skriver bare i `kampprognose/`, leser `data/`) og brukes ikke i FPL-beslutningen. Bruksanvisning: `kampprognose/README.md`.
+
+```bash
+python kampprognose/kamp.py uke
+git add kampprognose && git commit -m "kampprognose: runde NN" && git push origin main
+```
+
+`uke` evaluerer alle spilte runder og lager prognose for runde N med odds fra Norsk Tipping. Den feiler aldri hardt:
+problemer står som `ADVARSEL` i linjen `KAMPPROGNOSE: …`. Ved advarsel eller feil: ta linjen med i svaret og gå videre.
+Ikke feilsøk i ukeanalysen; det rettes i en egen økt.
+
 ## Svaret til Simen
 
 Ett samlet svar på norsk: anbefalt handling (inkludert wildcard), nøyaktige bytter, poengkostnad og bank, ellever, kaptein,
 visekaptein, benk, åttesrundersplan, begrunnelse mot alternativene, forventet gevinst og usikkerheter, når byttet bør gjøres
 (før prisjustering eller etter bestemte lagnyheter), evaluering av forrige uke, én linje om prognoseevalueringen
-(tydelige skjevheter, eller «ingen ennå» og antall runder), og kort hvem som gjorde hva.
+(tydelige skjevheter, eller «ingen ennå» og antall runder), og kort hvem som gjorde hva. Helt til slutt linjen
+`KAMPPROGNOSE: …` fra steg 7.
 
 ## Gjeldende sesongplan (oppdateres hver uke)
 

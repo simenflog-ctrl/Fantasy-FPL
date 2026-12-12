@@ -1,0 +1,9 @@
+{
+  "skala": 1.0127,
+  "rho": -0.0706,
+  "nll_per_kamp": 2.9781,
+  "nll_per_kamp_ukalibrert": 2.9798,
+  "n_kamper": 1140,
+  "kalibrert_paa": "2023-24 til 2025-26, walk-forward",
+  "dato": "2026-12-12"
+}
