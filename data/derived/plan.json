@@ -1,17 +1,17 @@
 {
  "generated_for_gw": 16,
  "status": "Optimal",
- "objective": 345.86,
+ "objective": 343.5,
  "chip_note": "",
  "plan": [
   {
    "gw": 16,
    "chip": "",
    "in": [
-    "Evanilson"
+    "Hume"
    ],
    "out": [
-    "Isak"
+    "Van Hecke"
    ],
    "hits": 0,
    "captain": "Haaland",
@@ -25,12 +25,60 @@
     "Ødegaard",
     "Barnes",
     "Groß",
-    "Haaland",
-    "Evanilson"
+    "Rudoni",
+    "Haaland"
    ]
   },
   {
    "gw": 17,
+   "chip": "",
+   "in": [],
+   "out": [],
+   "hits": 0,
+   "captain": "Haaland",
+   "xi": [
+    "Tzolakis",
+    "Gabriel",
+    "De Cuyper",
+    "Silva",
+    "Gibbs-White",
+    "Ødegaard",
+    "Barnes",
+    "Groß",
+    "Rudoni",
+    "Haaland",
+    "Barry"
+   ]
+  },
+  {
+   "gw": 18,
+   "chip": "",
+   "in": [
+    "Emersonn",
+    "B.Fernandes"
+   ],
+   "out": [
+    "Ødegaard",
+    "Isak"
+   ],
+   "hits": 0,
+   "captain": "B.Fernandes",
+   "xi": [
+    "Tzolakis",
+    "Gabriel",
+    "De Cuyper",
+    "Silva",
+    "Justin",
+    "B.Fernandes",
+    "Gibbs-White",
+    "Barnes",
+    "Groß",
+    "Rudoni",
+    "Haaland"
+   ]
+  },
+  {
+   "gw": 19,
    "chip": "",
    "in": [
     "Dewsbury-Hall"
@@ -44,80 +92,32 @@
     "Tzolakis",
     "Gabriel",
     "De Cuyper",
-    "Van Hecke",
-    "Gibbs-White",
-    "Dewsbury-Hall",
-    "Ødegaard",
-    "Groß",
-    "Rudoni",
-    "Haaland",
-    "Barry"
-   ]
-  },
-  {
-   "gw": 18,
-   "chip": "",
-   "in": [
-    "Rogers"
-   ],
-   "out": [
-    "Ødegaard"
-   ],
-   "hits": 0,
-   "captain": "Haaland",
-   "xi": [
-    "Tzolakis",
-    "Gabriel",
-    "Van Hecke",
-    "Silva",
-    "Rogers",
-    "Gibbs-White",
-    "Dewsbury-Hall",
-    "Groß",
-    "Rudoni",
-    "Haaland",
-    "Evanilson"
-   ]
-  },
-  {
-   "gw": 19,
-   "chip": "",
-   "in": [],
-   "out": [],
-   "hits": 0,
-   "captain": "Haaland",
-   "xi": [
-    "Tzolakis",
-    "Gabriel",
-    "De Cuyper",
     "Silva",
     "Justin",
-    "Rogers",
+    "B.Fernandes",
     "Gibbs-White",
     "Dewsbury-Hall",
     "Groß",
-    "Haaland",
-    "Evanilson"
+    "Rudoni",
+    "Haaland"
    ]
   },
   {
    "gw": 20,
    "chip": "",
    "in": [
-    "B.Fernandes",
-    "Murillo"
+    "N.Williams"
    ],
    "out": [
-    "Gabriel",
-    "Rogers"
+    "Silva"
    ],
    "hits": 0,
    "captain": "B.Fernandes",
    "xi": [
     "Tzolakis",
+    "Gabriel",
     "De Cuyper",
-    "Murillo",
-    "Van Hecke",
+    "N.Williams",
     "B.Fernandes",
     "Gibbs-White",
     "Dewsbury-Hall",
