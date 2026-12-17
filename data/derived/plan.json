@@ -1,117 +1,90 @@
 {
- "generated_for_gw": 15,
+ "generated_for_gw": 16,
  "status": "Optimal",
- "objective": 339.68,
+ "objective": 343.5,
  "chip_note": "",
  "plan": [
-  {
-   "gw": 15,
-   "chip": "",
-   "in": [
-    "Groß"
-   ],
-   "out": [
-    "Tavernier"
-   ],
-   "hits": 0,
-   "captain": "Haaland",
-   "xi": [
-    "Leno",
-    "Muharemović",
-    "Hall",
-    "O'Shea",
-    "B.Fernandes",
-    "Gibbs-White",
-    "Groß",
-    "Barnes",
-    "Haaland",
-    "N.Jackson",
-    "Calvert-Lewin"
-   ]
-  },
   {
    "gw": 16,
    "chip": "",
    "in": [
-    "Evanilson"
+    "Hume"
    ],
    "out": [
-    "N.Jackson"
-   ],
-   "hits": 0,
-   "captain": "Haaland",
-   "xi": [
-    "Trafford",
-    "Hill",
-    "Muharemović",
-    "Silva",
-    "B.Fernandes",
-    "Gibbs-White",
-    "Groß",
-    "Barnes",
-    "Haaland",
-    "Evanilson",
-    "Calvert-Lewin"
-   ]
-  },
-  {
-   "gw": 17,
-   "chip": "",
-   "in": [
-    "Gabriel"
-   ],
-   "out": [
-    "Hill"
+    "Van Hecke"
    ],
    "hits": 0,
    "captain": "Haaland",
    "xi": [
     "Trafford",
     "Gabriel",
-    "Muharemović",
+    "De Cuyper",
     "Silva",
-    "B.Fernandes",
+    "Justin",
     "Gibbs-White",
-    "Groß",
+    "Ødegaard",
     "Barnes",
+    "Groß",
+    "Rudoni",
+    "Haaland"
+   ]
+  },
+  {
+   "gw": 17,
+   "chip": "",
+   "in": [],
+   "out": [],
+   "hits": 0,
+   "captain": "Haaland",
+   "xi": [
+    "Tzolakis",
+    "Gabriel",
+    "De Cuyper",
+    "Silva",
+    "Gibbs-White",
+    "Ødegaard",
+    "Barnes",
+    "Groß",
+    "Rudoni",
     "Haaland",
-    "Evanilson",
-    "Calvert-Lewin"
+    "Barry"
    ]
   },
   {
    "gw": 18,
    "chip": "",
    "in": [
-    "Tzolakis"
+    "Emersonn",
+    "B.Fernandes"
    ],
    "out": [
-    "Trafford"
+    "Ødegaard",
+    "Isak"
    ],
    "hits": 0,
    "captain": "B.Fernandes",
    "xi": [
     "Tzolakis",
     "Gabriel",
-    "Muharemović",
+    "De Cuyper",
     "Silva",
+    "Justin",
     "B.Fernandes",
     "Gibbs-White",
-    "Groß",
     "Barnes",
-    "Haaland",
-    "Evanilson",
-    "Calvert-Lewin"
+    "Groß",
+    "Rudoni",
+    "Haaland"
    ]
   },
   {
    "gw": 19,
    "chip": "",
    "in": [
-    "De Cuyper"
+    "Dewsbury-Hall"
    ],
    "out": [
-    "Hall"
+    "Barnes"
    ],
    "hits": 0,
    "captain": "Haaland",
@@ -119,14 +92,39 @@
     "Tzolakis",
     "Gabriel",
     "De Cuyper",
-    "Muharemović",
     "Silva",
+    "Justin",
     "B.Fernandes",
     "Gibbs-White",
+    "Dewsbury-Hall",
     "Groß",
+    "Rudoni",
+    "Haaland"
+   ]
+  },
+  {
+   "gw": 20,
+   "chip": "",
+   "in": [
+    "N.Williams"
+   ],
+   "out": [
+    "Silva"
+   ],
+   "hits": 0,
+   "captain": "B.Fernandes",
+   "xi": [
+    "Tzolakis",
+    "Gabriel",
+    "De Cuyper",
+    "N.Williams",
+    "B.Fernandes",
+    "Gibbs-White",
+    "Dewsbury-Hall",
+    "Groß",
+    "Rudoni",
     "Haaland",
-    "Evanilson",
-    "Calvert-Lewin"
+    "Barry"
    ]
   }
  ]
