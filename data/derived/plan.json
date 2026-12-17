@@ -1,17 +1,17 @@
 {
  "generated_for_gw": 16,
  "status": "Optimal",
- "objective": 343.5,
+ "objective": 346.05,
  "chip_note": "",
  "plan": [
   {
    "gw": 16,
    "chip": "",
    "in": [
-    "Hume"
+    "N.Jackson"
    ],
    "out": [
-    "Van Hecke"
+    "Isak"
    ],
    "hits": 0,
    "captain": "Haaland",
@@ -23,65 +23,17 @@
     "Justin",
     "Gibbs-White",
     "Ødegaard",
-    "Barnes",
     "Groß",
     "Rudoni",
-    "Haaland"
+    "Haaland",
+    "N.Jackson"
    ]
   },
   {
    "gw": 17,
    "chip": "",
-   "in": [],
-   "out": [],
-   "hits": 0,
-   "captain": "Haaland",
-   "xi": [
-    "Tzolakis",
-    "Gabriel",
-    "De Cuyper",
-    "Silva",
-    "Gibbs-White",
-    "Ødegaard",
-    "Barnes",
-    "Groß",
-    "Rudoni",
-    "Haaland",
-    "Barry"
-   ]
-  },
-  {
-   "gw": 18,
-   "chip": "",
    "in": [
-    "Emersonn",
-    "B.Fernandes"
-   ],
-   "out": [
-    "Ødegaard",
-    "Isak"
-   ],
-   "hits": 0,
-   "captain": "B.Fernandes",
-   "xi": [
-    "Tzolakis",
-    "Gabriel",
-    "De Cuyper",
-    "Silva",
-    "Justin",
-    "B.Fernandes",
-    "Gibbs-White",
-    "Barnes",
-    "Groß",
-    "Rudoni",
-    "Haaland"
-   ]
-  },
-  {
-   "gw": 19,
-   "chip": "",
-   "in": [
-    "Dewsbury-Hall"
+    "Rogers"
    ],
    "out": [
     "Barnes"
@@ -93,38 +45,86 @@
     "Gabriel",
     "De Cuyper",
     "Silva",
-    "Justin",
-    "B.Fernandes",
+    "Rogers",
     "Gibbs-White",
-    "Dewsbury-Hall",
+    "Ødegaard",
     "Groß",
     "Rudoni",
-    "Haaland"
+    "Haaland",
+    "N.Jackson"
+   ]
+  },
+  {
+   "gw": 18,
+   "chip": "",
+   "in": [
+    "Muharemović"
+   ],
+   "out": [
+    "Van Hecke"
+   ],
+   "hits": 0,
+   "captain": "Haaland",
+   "xi": [
+    "Tzolakis",
+    "Gabriel",
+    "Muharemović",
+    "Silva",
+    "Rogers",
+    "Gibbs-White",
+    "Ødegaard",
+    "Groß",
+    "Rudoni",
+    "Haaland",
+    "N.Jackson"
+   ]
+  },
+  {
+   "gw": 19,
+   "chip": "",
+   "in": [],
+   "out": [],
+   "hits": 0,
+   "captain": "Haaland",
+   "xi": [
+    "Tzolakis",
+    "Gabriel",
+    "De Cuyper",
+    "Muharemović",
+    "Silva",
+    "Rogers",
+    "Gibbs-White",
+    "Ødegaard",
+    "Groß",
+    "Haaland",
+    "N.Jackson"
    ]
   },
   {
    "gw": 20,
    "chip": "",
    "in": [
-    "N.Williams"
+    "O'Shea",
+    "B.Fernandes"
    ],
    "out": [
-    "Silva"
+    "Gabriel",
+    "Ødegaard"
    ],
    "hits": 0,
    "captain": "B.Fernandes",
    "xi": [
     "Tzolakis",
-    "Gabriel",
     "De Cuyper",
-    "N.Williams",
+    "Muharemović",
+    "O'Shea",
     "B.Fernandes",
+    "Rogers",
     "Gibbs-White",
-    "Dewsbury-Hall",
     "Groß",
     "Rudoni",
     "Haaland",
-    "Barry"
+    "N.Jackson"
    ]
   }
  ]
