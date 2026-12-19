@@ -1,9 +1,9 @@
 {
  "current_event": 15,
- "current_event_finished": false,
- "duration_seconds": 3.6,
+ "current_event_finished": true,
+ "duration_seconds": 4.8,
  "entry_id": "7089878",
- "fetched_at": "2026-12-15T01:19:44.810527+00:00",
+ "fetched_at": "2026-12-17T12:15:12.476818+00:00",
  "n_players": 683,
  "n_teams": 20,
  "next_deadline": "2026-12-19T11:00:00Z",
