@@ -1,0 +1,9 @@
+START pris_bank00
+Traceback (most recent call last):
+  File "samarbeid/gw16/codex/kjor_varianter.py", line 44, in <module>
+    kjor.kjor(str(kilde), ut=str(rot / navn), oppsett=o)
+  File "samarbeid/motor/kjor.py", line 195, in kjor
+    u.kontroller_input()
+  File "/Users/simenflogstad/Documents/GitHub/Fantasy-FPL/samarbeid/motor/uke.py", line 154, in kontroller_input
+    raise ValueError('player_matches.csv stemmer ikke med bootstrap for %d spillere, f.eks. id %s' % (len(feil), feil[:5]))
+ValueError: player_matches.csv stemmer ikke med bootstrap for 2 spillere, f.eks. id [295, 499]

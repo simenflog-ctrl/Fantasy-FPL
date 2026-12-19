@@ -1,0 +1,109 @@
+{
+  "runde": 16,
+  "horisont_til": 19,
+  "gratisbytter": 1,
+  "bank": 0.1,
+  "vekt_codex": 0.5,
+  "chips": {
+    "BB": [],
+    "FH": []
+  },
+  "maks_bytter": 4,
+  "alternativer": [
+    {
+      "navn": "Claude_P",
+      "ut": [
+        112
+      ],
+      "inn": [
+        362
+      ]
+    },
+    {
+      "navn": "Claude_P2",
+      "ut": [
+        379
+      ],
+      "inn": [
+        166
+      ]
+    },
+    {
+      "navn": "Claude_P3",
+      "ut": [
+        379
+      ],
+      "inn": [
+        79
+      ]
+    },
+    {
+      "navn": "Codex_ONien",
+      "ut": [
+        112
+      ],
+      "inn": [
+        539
+      ]
+    },
+    {
+      "navn": "Codex_Keeper",
+      "ut": [
+        385
+      ],
+      "inn": [
+        109
+      ]
+    },
+    {
+      "navn": "Codex_Justin",
+      "ut": [
+        332
+      ],
+      "inn": [
+        598
+      ]
+    },
+    {
+      "navn": "Codex_Odegaard_236",
+      "ut": [
+        15
+      ],
+      "inn": [
+        236
+      ]
+    },
+    {
+      "navn": "Codex_Odegaard_127",
+      "ut": [
+        15
+      ],
+      "inn": [
+        127
+      ]
+    },
+    {
+      "navn": "Codex_Odegaard_67",
+      "ut": [
+        15
+      ],
+      "inn": [
+        67
+      ]
+    }
+  ],
+  "ft_folsomhet": [
+    2
+  ],
+  "skadesim": {
+    "trekk": 0,
+    "rater": [
+      0.01,
+      0.02
+    ],
+    "fro": 7089878
+  },
+  "behold": [
+    15
+  ]
+}

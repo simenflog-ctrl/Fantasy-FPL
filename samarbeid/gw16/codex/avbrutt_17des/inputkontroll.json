@@ -1,0 +1,145 @@
+{
+  "status": "blokkert_inputkontroll",
+  "original_logg": "codex/motor.log",
+  "salgsverdi": 100.5,
+  "bank": 0.1,
+  "hash_sha256": {
+    "motor/oppsett.json": "60833dab1dc4fd3284da16aa9daa394b9a5a9b85c96770953b568a76a18f969d",
+    "motor/input/player_matches.csv": "8cf1df7be1d12440ef7efa5fc701c91cb5e15244134ff4882da54cb6a5c377a8",
+    "motor/input/expected_points.csv": "e2015a7c134535449ab59610c411e9bc7317f4de4df37156507ff2054e3a7406",
+    "data/bootstrap.json": "fcf62aedb2e1e178ad409c77572f62f8a56d58fa99c1baa8b52d1a2001aee93f",
+    "data/salgspriser.json": "2e2f9e5809e45d52d7736d9928b5f3274232d6237b04914cedd3e81b28bb9790"
+  },
+  "spillerkontroll": [
+    {
+      "id": 411,
+      "navn": "Haaland",
+      "status": "a",
+      "sjanse": 100,
+      "pris": 15.8,
+      "observert_snitt": 6.7,
+      "repo_ra_xp_R16": 8.007412027547405,
+      "repo_ra_xp_R16_R19": 31.051362180413243
+    },
+    {
+      "id": 426,
+      "navn": "B.Fernandes",
+      "status": "a",
+      "sjanse": 100,
+      "pris": 11.7,
+      "observert_snitt": 5.1,
+      "repo_ra_xp_R16": 5.31645275013909,
+      "repo_ra_xp_R16_R19": 26.443514078045943
+    },
+    {
+      "id": 480,
+      "navn": "Gibbs-White",
+      "status": "a",
+      "sjanse": 100,
+      "pris": 8.0,
+      "observert_snitt": 4.8,
+      "repo_ra_xp_R16": 6.35972294314934,
+      "repo_ra_xp_R16_R19": 25.32680391940942
+    },
+    {
+      "id": 124,
+      "navn": "Groß",
+      "status": "a",
+      "sjanse": null,
+      "pris": 6.3,
+      "observert_snitt": 6.1,
+      "repo_ra_xp_R16": 6.183359050816664,
+      "repo_ra_xp_R16_R19": 22.22053076440241
+    },
+    {
+      "id": 379,
+      "navn": "Isak",
+      "status": "a",
+      "sjanse": 100,
+      "pris": 9.3,
+      "observert_snitt": 5.3,
+      "repo_ra_xp_R16": 3.8183099412575405,
+      "repo_ra_xp_R16_R19": 15.29455388111082
+    },
+    {
+      "id": 112,
+      "navn": "Van Hecke",
+      "status": "d",
+      "sjanse": 75,
+      "pris": 5.3,
+      "observert_snitt": 5.1,
+      "repo_ra_xp_R16": 2.732145289271602,
+      "repo_ra_xp_R16_R19": 11.596818385243242
+    },
+    {
+      "id": 533,
+      "navn": "Mukiele",
+      "status": "a",
+      "sjanse": 100,
+      "pris": 5.3,
+      "observert_snitt": 4.1,
+      "repo_ra_xp_R16": 5.045212222107465,
+      "repo_ra_xp_R16_R19": 17.623128806993485
+    },
+    {
+      "id": 385,
+      "navn": "Trafford",
+      "status": "a",
+      "sjanse": null,
+      "pris": 5.2,
+      "observert_snitt": 5.1,
+      "repo_ra_xp_R16": 4.10053223780241,
+      "repo_ra_xp_R16_R19": 15.46515772383506
+    },
+    {
+      "id": 109,
+      "navn": "Verbruggen",
+      "status": "a",
+      "sjanse": null,
+      "pris": 4.9,
+      "observert_snitt": 5.5,
+      "repo_ra_xp_R16": 5.0037942461767635,
+      "repo_ra_xp_R16_R19": 17.541199923061694
+    },
+    {
+      "id": 79,
+      "navn": "Evanilson",
+      "status": "a",
+      "sjanse": null,
+      "pris": 6.7,
+      "observert_snitt": 5.3,
+      "repo_ra_xp_R16": 5.040696018672904,
+      "repo_ra_xp_R16_R19": 19.409430866208524
+    }
+  ],
+  "xg_avvik": [
+    {
+      "id": 295,
+      "navn": "McBurnie",
+      "frosset_sum_xg": 5.16,
+      "bootstrap_sum_xg": 5.22,
+      "avvik_kamper": [
+        {
+          "fixture": 146,
+          "gw": 15,
+          "frosset_xg": 0.9,
+          "api_xg": 0.96
+        }
+      ]
+    },
+    {
+      "id": 499,
+      "navn": "Pedro Porro",
+      "frosset_sum_xg": 1.3,
+      "bootstrap_sum_xg": 1.23,
+      "avvik_kamper": [
+        {
+          "fixture": 146,
+          "gw": 15,
+          "frosset_xg": 0.41,
+          "api_xg": 0.34
+        }
+      ]
+    }
+  ]
+}
