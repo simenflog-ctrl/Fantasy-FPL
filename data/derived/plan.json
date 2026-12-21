@@ -1,11 +1,11 @@
 {
- "generated_for_gw": 16,
+ "generated_for_gw": 17,
  "status": "Optimal",
- "objective": 346.05,
+ "objective": 344.73,
  "chip_note": "",
  "plan": [
   {
-   "gw": 16,
+   "gw": 17,
    "chip": "",
    "in": [
     "N.Jackson"
@@ -16,13 +16,38 @@
    "hits": 0,
    "captain": "Haaland",
    "xi": [
-    "Trafford",
+    "Tzolakis",
     "Gabriel",
     "De Cuyper",
     "Silva",
-    "Justin",
     "Gibbs-White",
     "Ødegaard",
+    "Groß",
+    "Rudoni",
+    "Haaland",
+    "N.Jackson",
+    "Barry"
+   ]
+  },
+  {
+   "gw": 18,
+   "chip": "",
+   "in": [
+    "Rogers"
+   ],
+   "out": [
+    "Ødegaard"
+   ],
+   "hits": 0,
+   "captain": "Haaland",
+   "xi": [
+    "Tzolakis",
+    "Gabriel",
+    "De Cuyper",
+    "Silva",
+    "Rogers",
+    "Gibbs-White",
+    "Barnes",
     "Groß",
     "Rudoni",
     "Haaland",
@@ -30,10 +55,10 @@
    ]
   },
   {
-   "gw": 17,
+   "gw": 19,
    "chip": "",
    "in": [
-    "Rogers"
+    "Wirtz"
    ],
    "out": [
     "Barnes"
@@ -45,42 +70,17 @@
     "Gabriel",
     "De Cuyper",
     "Silva",
+    "Justin",
+    "Wirtz",
     "Rogers",
     "Gibbs-White",
-    "Ødegaard",
     "Groß",
-    "Rudoni",
     "Haaland",
     "N.Jackson"
    ]
   },
   {
-   "gw": 18,
-   "chip": "",
-   "in": [
-    "Muharemović"
-   ],
-   "out": [
-    "Van Hecke"
-   ],
-   "hits": 0,
-   "captain": "Haaland",
-   "xi": [
-    "Tzolakis",
-    "Gabriel",
-    "Muharemović",
-    "Silva",
-    "Rogers",
-    "Gibbs-White",
-    "Ødegaard",
-    "Groß",
-    "Rudoni",
-    "Haaland",
-    "N.Jackson"
-   ]
-  },
-  {
-   "gw": 19,
+   "gw": 20,
    "chip": "",
    "in": [],
    "out": [],
@@ -90,37 +90,37 @@
     "Tzolakis",
     "Gabriel",
     "De Cuyper",
-    "Muharemović",
     "Silva",
+    "Wirtz",
     "Rogers",
     "Gibbs-White",
-    "Ødegaard",
     "Groß",
+    "Rudoni",
     "Haaland",
     "N.Jackson"
    ]
   },
   {
-   "gw": 20,
+   "gw": 21,
    "chip": "",
    "in": [
-    "O'Shea",
-    "B.Fernandes"
+    "Hill",
+    "Tavernier"
    ],
    "out": [
-    "Gabriel",
-    "Ødegaard"
+    "Justin",
+    "Gibbs-White"
    ],
    "hits": 0,
-   "captain": "B.Fernandes",
+   "captain": "Haaland",
    "xi": [
-    "Tzolakis",
-    "De Cuyper",
-    "Muharemović",
-    "O'Shea",
-    "B.Fernandes",
+    "Trafford",
+    "Gabriel",
+    "Hill",
+    "Silva",
+    "Wirtz",
     "Rogers",
-    "Gibbs-White",
+    "Tavernier",
     "Groß",
     "Rudoni",
     "Haaland",
