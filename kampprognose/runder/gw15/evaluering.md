@@ -1,6 +1,6 @@
 # Evaluering runde 15
 
-10 av 10 kamper ferdigspilt (FPL-data fra tor 17.12 13:15).
+10 av 10 kamper ferdigspilt (FPL-data fra man 21.12 15:52).
 
 | Kamp | Fasit | Tips modell / NT | Resultat modell / NT | Stilling modell / NT |
 |---|---|---|---|---|
