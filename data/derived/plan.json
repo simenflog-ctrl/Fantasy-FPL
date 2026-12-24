@@ -1,7 +1,7 @@
 {
  "generated_for_gw": 17,
  "status": "Optimal",
- "objective": 344.73,
+ "objective": 344.7,
  "chip_note": "",
  "plan": [
   {
@@ -22,8 +22,8 @@
     "Silva",
     "Gibbs-White",
     "Ødegaard",
+    "Barnes",
     "Groß",
-    "Rudoni",
     "Haaland",
     "N.Jackson",
     "Barry"
@@ -36,7 +36,7 @@
     "Rogers"
    ],
    "out": [
-    "Ødegaard"
+    "Rudoni"
    ],
    "hits": 0,
    "captain": "Haaland",
@@ -47,40 +47,15 @@
     "Silva",
     "Rogers",
     "Gibbs-White",
+    "Ødegaard",
     "Barnes",
     "Groß",
-    "Rudoni",
     "Haaland",
     "N.Jackson"
    ]
   },
   {
    "gw": 19,
-   "chip": "",
-   "in": [
-    "Wirtz"
-   ],
-   "out": [
-    "Barnes"
-   ],
-   "hits": 0,
-   "captain": "Haaland",
-   "xi": [
-    "Tzolakis",
-    "Gabriel",
-    "De Cuyper",
-    "Silva",
-    "Justin",
-    "Wirtz",
-    "Rogers",
-    "Gibbs-White",
-    "Groß",
-    "Haaland",
-    "N.Jackson"
-   ]
-  },
-  {
-   "gw": 20,
    "chip": "",
    "in": [],
    "out": [],
@@ -91,11 +66,38 @@
     "Gabriel",
     "De Cuyper",
     "Silva",
-    "Wirtz",
     "Rogers",
     "Gibbs-White",
+    "Ødegaard",
+    "Barnes",
     "Groß",
-    "Rudoni",
+    "Haaland",
+    "N.Jackson"
+   ]
+  },
+  {
+   "gw": 20,
+   "chip": "",
+   "in": [
+    "Thomas",
+    "B.Fernandes"
+   ],
+   "out": [
+    "Gabriel",
+    "Ødegaard"
+   ],
+   "hits": 0,
+   "captain": "B.Fernandes",
+   "xi": [
+    "Tzolakis",
+    "De Cuyper",
+    "Silva",
+    "Thomas",
+    "B.Fernandes",
+    "Rogers",
+    "Gibbs-White",
+    "Barnes",
+    "Groß",
     "Haaland",
     "N.Jackson"
    ]
@@ -104,25 +106,23 @@
    "gw": 21,
    "chip": "",
    "in": [
-    "Hill",
-    "Tavernier"
+    "Wirtz"
    ],
    "out": [
-    "Justin",
     "Gibbs-White"
    ],
    "hits": 0,
    "captain": "Haaland",
    "xi": [
     "Trafford",
-    "Gabriel",
-    "Hill",
+    "De Cuyper",
     "Silva",
+    "Thomas",
+    "B.Fernandes",
     "Wirtz",
     "Rogers",
-    "Tavernier",
+    "Barnes",
     "Groß",
-    "Rudoni",
     "Haaland",
     "N.Jackson"
    ]
