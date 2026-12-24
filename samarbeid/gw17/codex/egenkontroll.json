@@ -1,0 +1,74 @@
+[
+  {
+    "run": "codex/sok_0",
+    "status": "OK",
+    "max_deviation": 0.0,
+    "plans": 81,
+    "violations": [],
+    "hashes_match": true,
+    "finished": true
+  },
+  {
+    "run": "codex/sok_1",
+    "status": "OK",
+    "max_deviation": 0.0,
+    "plans": 81,
+    "violations": [],
+    "hashes_match": true,
+    "finished": true
+  },
+  {
+    "run": "codex/sok_2",
+    "status": "OK",
+    "max_deviation": 0.0,
+    "plans": 80,
+    "violations": [],
+    "hashes_match": true,
+    "finished": true
+  },
+  {
+    "run": "codex/sok_resten",
+    "status": "OK",
+    "max_deviation": 0.0,
+    "plans": 467,
+    "violations": [],
+    "hashes_match": true,
+    "finished": true
+  },
+  {
+    "run": "codex/uten_hvile_0",
+    "status": "OK",
+    "max_deviation": 0.0,
+    "plans": 350,
+    "violations": [],
+    "hashes_match": true,
+    "finished": true
+  },
+  {
+    "run": "codex/uten_hvile_1",
+    "status": "OK",
+    "max_deviation": 0.0,
+    "plans": 349,
+    "violations": [],
+    "hashes_match": true,
+    "finished": true
+  },
+  {
+    "run": "claude/skadesim_utvidet",
+    "status": "OK",
+    "max_deviation": 0.0,
+    "plans": 9,
+    "violations": [],
+    "hashes_match": true,
+    "finished": true
+  },
+  {
+    "run": "claude/skadesim_uten_hvile",
+    "status": "OK",
+    "max_deviation": 0.0,
+    "plans": 9,
+    "violations": [],
+    "hashes_match": true,
+    "finished": true
+  }
+]

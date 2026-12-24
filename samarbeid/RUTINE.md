@@ -230,4 +230,4 @@ visekaptein, benk, åttesrundersplan, begrunnelse mot alternativene, forventet g
 | Wildcard 1 | Brukt R9 | – |
 | Bench Boost 1 | Brukt R11 (bekreftet i `entry_history`) | – |
 | Free Hit 1 | Brukt R14 (bekreftet i `entry_history` og `picks_gw14.json`: `active_chip` = `freehit`) | – |
-| Andre halvdel | Nytt sett WC/FH/BB/TC fra R20 | – |
+| Andre halvdel | Nytt sett WC/FH/BB/TC fra R20 (frist 5. jan 18:00 UTC) | Ikke regnet; WC og TC må bygges i motoren først |

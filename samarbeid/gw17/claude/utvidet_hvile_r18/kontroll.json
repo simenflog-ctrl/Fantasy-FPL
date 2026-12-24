@@ -1,0 +1,57 @@
+{
+  "runde": 17,
+  "horisont_til": 19,
+  "spillere": 686,
+  "bank": 1.3,
+  "budsjett": 100.7,
+  "gratisbytter": 1,
+  "vekt_codex": 0.5,
+  "repo_runder": [
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "repo_rader_uten_bruk": 558,
+  "kjopsunivers": 199,
+  "ute": 186,
+  "overstyringsfil": "/Users/simenflogstad/Documents/GitHub/Fantasy-FPL/samarbeid/gw17/claude/minutter_hvile_r18.csv",
+  "minuttabell": null,
+  "retur_fra_fravaer": 0,
+  "dobbeltrunder": [],
+  "blanke_runder": [],
+  "inndata_sha256": {
+    "player_matches.csv": "56b8653319c3047b74ffd36352c16999c3e5298cd5e307b75a327937adf7b8f3",
+    "expected_points.csv": "1cbff8e1ff4af626523cf084b804ed946d9d826840981a22e595da126c3af574"
+  },
+  "valg": "B",
+  "BB": null,
+  "FH": null,
+  "FH_rutenett_beste": null,
+  "FH_naa": null,
+  "felles_BB": null,
+  "felles_FH": null,
+  "alternativer": [
+    "A",
+    "B",
+    "C",
+    "D3",
+    "D4",
+    "Claude_P",
+    "Claude_P2",
+    "Claude_P3",
+    "Claude_P4",
+    "Barry_CL",
+    "Justin_Branthwaite",
+    "ONien_Thomas"
+  ],
+  "behold": [
+    15
+  ],
+  "maks_avvik_gjenregning": 0.0,
+  "skadesim": "ikke kjørt (trekk: 0 i oppsettet)",
+  "status": "OK",
+  "sekunder": 19.0
+}
