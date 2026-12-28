@@ -1,31 +1,31 @@
 {
  "generated_for_gw": 18,
  "status": "Optimal",
- "objective": 345.96,
+ "objective": 347.41,
  "chip_note": "",
  "plan": [
   {
    "gw": 18,
    "chip": "",
    "in": [
-    "B.Fernandes"
+    "N.Jackson"
    ],
    "out": [
-    "Gibbs-White"
+    "Barry"
    ],
    "hits": 0,
-   "captain": "B.Fernandes",
+   "captain": "Haaland",
    "xi": [
     "Tzolakis",
     "Gabriel",
     "De Cuyper",
     "Silva",
-    "Justin",
-    "B.Fernandes",
+    "Gibbs-White",
     "Ødegaard",
     "Barnes",
     "Groß",
     "Haaland",
+    "N.Jackson",
     "Calvert-Lewin"
    ]
   },
@@ -41,17 +41,44 @@
     "Gabriel",
     "De Cuyper",
     "Silva",
-    "Justin",
-    "B.Fernandes",
+    "Gibbs-White",
     "Ødegaard",
     "Barnes",
     "Groß",
     "Haaland",
+    "N.Jackson",
     "Calvert-Lewin"
    ]
   },
   {
    "gw": 20,
+   "chip": "",
+   "in": [
+    "Davis",
+    "B.Fernandes"
+   ],
+   "out": [
+    "Gabriel",
+    "Rudoni"
+   ],
+   "hits": 0,
+   "captain": "B.Fernandes",
+   "xi": [
+    "Tzolakis",
+    "De Cuyper",
+    "Silva",
+    "Davis",
+    "B.Fernandes",
+    "Gibbs-White",
+    "Ødegaard",
+    "Barnes",
+    "Groß",
+    "Haaland",
+    "N.Jackson"
+   ]
+  },
+  {
+   "gw": 21,
    "chip": "",
    "in": [
     "Dewsbury-Hall"
@@ -60,69 +87,44 @@
     "Ødegaard"
    ],
    "hits": 0,
-   "captain": "B.Fernandes",
-   "xi": [
-    "Tzolakis",
-    "Gabriel",
-    "De Cuyper",
-    "Silva",
-    "B.Fernandes",
-    "Dewsbury-Hall",
-    "Barnes",
-    "Groß",
-    "Haaland",
-    "Calvert-Lewin",
-    "Barry"
-   ]
-  },
-  {
-   "gw": 21,
-   "chip": "",
-   "in": [],
-   "out": [],
-   "hits": 0,
    "captain": "Haaland",
    "xi": [
     "Trafford",
-    "Gabriel",
     "De Cuyper",
     "Silva",
+    "Justin",
     "B.Fernandes",
-    "Dewsbury-Hall",
+    "Gibbs-White",
     "Barnes",
+    "Dewsbury-Hall",
     "Groß",
     "Haaland",
-    "Calvert-Lewin",
-    "Barry"
+    "N.Jackson"
    ]
   },
   {
    "gw": 22,
    "chip": "",
    "in": [
-    "Gibbs-White",
-    "Mukiele",
-    "Hume"
+    "Mukiele"
    ],
    "out": [
-    "De Cuyper",
-    "Barnes",
     "Silva"
    ],
    "hits": 0,
    "captain": "B.Fernandes",
    "xi": [
     "Tzolakis",
-    "Gabriel",
+    "De Cuyper",
     "Mukiele",
-    "Hume",
+    "Justin",
     "B.Fernandes",
     "Gibbs-White",
     "Dewsbury-Hall",
     "Groß",
     "Haaland",
-    "Calvert-Lewin",
-    "Barry"
+    "N.Jackson",
+    "Calvert-Lewin"
    ]
   }
  ]
