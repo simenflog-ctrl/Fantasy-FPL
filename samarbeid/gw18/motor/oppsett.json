@@ -1,0 +1,14 @@
+{
+  "runde": 18, "horisont_til": 19, "gratisbytter": 1, "bank": 3.9, "vekt_codex": 0.5,
+  "chips": {"BB": [], "FH": []},
+  "maks_bytter": 4,
+  "alternativer": [
+    {"navn": "Claude_P", "ut": [480], "inn": [426]},
+    {"navn": "Claude_P2", "ut": [249], "inn": [166]},
+    {"navn": "Claude_P3", "ut": [183], "inn": [368]},
+    {"navn": "Claude_P4", "ut": [183], "inn": [40]}
+  ],
+  "ft_folsomhet": [2],
+  "skadesim": {"trekk": 200, "rater": [0.01, 0.02], "fro": 7089878},
+  "behold": [15]
+}
