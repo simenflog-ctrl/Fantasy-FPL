@@ -1,34 +1,9 @@
 {
- "generated_for_gw": 18,
+ "generated_for_gw": 19,
  "status": "Optimal",
- "objective": 347.41,
+ "objective": 348.16,
  "chip_note": "",
  "plan": [
-  {
-   "gw": 18,
-   "chip": "",
-   "in": [
-    "N.Jackson"
-   ],
-   "out": [
-    "Barry"
-   ],
-   "hits": 0,
-   "captain": "Haaland",
-   "xi": [
-    "Tzolakis",
-    "Gabriel",
-    "De Cuyper",
-    "Silva",
-    "Gibbs-White",
-    "Ødegaard",
-    "Barnes",
-    "Groß",
-    "Haaland",
-    "N.Jackson",
-    "Calvert-Lewin"
-   ]
-  },
   {
    "gw": 19,
    "chip": "",
@@ -41,12 +16,12 @@
     "Gabriel",
     "De Cuyper",
     "Silva",
+    "Justin",
     "Gibbs-White",
     "Ødegaard",
     "Barnes",
     "Groß",
     "Haaland",
-    "N.Jackson",
     "Calvert-Lewin"
    ]
   },
@@ -54,7 +29,7 @@
    "gw": 20,
    "chip": "",
    "in": [
-    "Davis",
+    "Van Hecke",
     "B.Fernandes"
    ],
    "out": [
@@ -67,7 +42,32 @@
     "Tzolakis",
     "De Cuyper",
     "Silva",
-    "Davis",
+    "Van Hecke",
+    "B.Fernandes",
+    "Gibbs-White",
+    "Ødegaard",
+    "Barnes",
+    "Groß",
+    "Haaland",
+    "Calvert-Lewin"
+   ]
+  },
+  {
+   "gw": 21,
+   "chip": "",
+   "in": [
+    "N.Jackson"
+   ],
+   "out": [
+    "Calvert-Lewin"
+   ],
+   "hits": 0,
+   "captain": "Haaland",
+   "xi": [
+    "Trafford",
+    "De Cuyper",
+    "Silva",
+    "Van Hecke",
     "B.Fernandes",
     "Gibbs-White",
     "Ødegaard",
@@ -78,24 +78,24 @@
    ]
   },
   {
-   "gw": 21,
+   "gw": 22,
    "chip": "",
    "in": [
     "Dewsbury-Hall"
    ],
    "out": [
-    "Ødegaard"
+    "Barnes"
    ],
    "hits": 0,
-   "captain": "Haaland",
+   "captain": "B.Fernandes",
    "xi": [
-    "Trafford",
-    "De Cuyper",
+    "Tzolakis",
     "Silva",
+    "Van Hecke",
     "Justin",
     "B.Fernandes",
     "Gibbs-White",
-    "Barnes",
+    "Ødegaard",
     "Dewsbury-Hall",
     "Groß",
     "Haaland",
@@ -103,28 +103,28 @@
    ]
   },
   {
-   "gw": 22,
+   "gw": 23,
    "chip": "",
    "in": [
-    "Mukiele"
+    "Szoboszlai"
    ],
    "out": [
-    "Silva"
+    "Ødegaard"
    ],
    "hits": 0,
    "captain": "B.Fernandes",
    "xi": [
     "Tzolakis",
     "De Cuyper",
-    "Mukiele",
-    "Justin",
+    "Silva",
+    "Van Hecke",
     "B.Fernandes",
     "Gibbs-White",
+    "Szoboszlai",
     "Dewsbury-Hall",
     "Groß",
     "Haaland",
-    "N.Jackson",
-    "Calvert-Lewin"
+    "N.Jackson"
    ]
   }
  ]
