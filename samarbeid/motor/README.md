@@ -184,8 +184,8 @@ Kolonner: `_runde` = første runde, `_4r` = de fire første, `_horisont` = hele 
 
 ```bash
 cd samarbeid/motor
-python -m pytest tester -q -p no:cacheprovider              # ca. 1,5 min
-python -m pytest tester -q -p no:cacheprovider --langsom    # + ca. 4 min
+python -m pytest tester -q -p no:cacheprovider              # ca. 3 min
+python -m pytest tester -q -p no:cacheprovider --langsom    # ca. 5 min
 ```
 
 - `test_gw10.py`: motoren gjenskaper Codex' tall for runde 10 (spillerpoeng, minuttabell, `alternativer.csv`,

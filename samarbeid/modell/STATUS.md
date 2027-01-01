@@ -39,7 +39,8 @@ over; logg `claude/pytest-langsom-d428750.log`).
 standardkjøringen 82 bestått, 2 hoppet over; logg `fh-naa/pytest-langsom.log`). 18 nye tester (`test_fh_naa.py` og
 `test_oppsett.py`); tallene under er uendret. Med `behold` (motorpunkt 3 fra R13): **88 av 88** (282 s; standardkjøringen 86
 bestått, 2 hoppet over; logg `fh-naa/pytest-langsom-behold.log`).
-1. januar 2027, med Wildcard og Triple Captain: TESTTALL. Oppsett uten WC og TC gir byte-like filer mot motoren fra `main` (fa8168b) i
+1. januar 2027, med Wildcard og Triple Captain: **151 av 151 bestått** med `--langsom` (299 s; standardkjøringen
+147 bestått, 4 hoppet over; logg `wc-tc/pytest-langsom.log`). Oppsett uten WC og TC gir byte-like filer mot motoren fra `main` (fa8168b) i
 fire kjøringer (gw10, gw19 og R20 fra gw19-dataene med og uten BB/FH).
 
 | Krav i plan-v2 del B | Resultat |
@@ -217,7 +218,7 @@ export PATH=/Users/simenflogstad/opt/anaconda3/bin:$PATH PYTHONDONTWRITEBYTECODE
 # gw10-fasiten trenger rådata som ikke ligger i git:
 cp -R /Users/simenflogstad/Documents/GitHub/Fantasy-FPL/samarbeid/gw10/data/element_summary samarbeid/gw10/data/
 (cd samarbeid/motor && python -m pytest tester -q -p no:cacheprovider)     # 86 bestått, 2 hoppet over på main (siden 8. des);
-                                                                           # TESTTALL_STD på grenen wc-tc-r20 (1. jan)
+                                                                           # 147 og 4 på grenen wc-tc-r20 (1. jan)
 ```
 
 Motoren er godkjent (punkt 1) og flettet (punkt 3). Free Hit nå og `behold` (punkt 4 og 6) er flettet

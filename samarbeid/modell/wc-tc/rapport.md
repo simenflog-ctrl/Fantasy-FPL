@@ -30,12 +30,14 @@ som trengs før ukeanalysen for R20 starter mandag 4. januar ca. kl. 07:40. Alle
 ## Uendrede tall for planer uten WC og TC
 
 Fire kjøringer med motoren fra `main` (fa8168b) og med grenen: gw10, gw19 og R20 fra gw19-dataene med og uten BB/FH, med skadesimulering,
-FT-følsomhet og egne alternativer. **Alle filene er byte-like** (`kontroll.json` utenom kjøretid). Nabosøket er samtidig gjort raskere med
+FT-følsomhet og egne alternativer. **Alle filene er byte-like** (`byte-sammenligning.log`; `kontroll.json` utenom kjøretid). Nabosøket er samtidig gjort raskere med
 samme resultat: R20 uten WC og TC gikk fra 85 til 60 sekunder.
 
 ## Tester
 
-TESTSEKSJON
+- `python -m pytest tester -q -p no:cacheprovider --langsom`: **151 av 151 bestått** (299 s, `pytest-langsom.log`). Før: 88 av 88. gw10-fasiten
+  (`test_gw10.py`) er uendret og består. Standardkjøringen gir 147 bestått og 4 hoppet over (185 s). 63 nye: `test_tc.py` (9), `test_wc.py` (16), `test_chips.py` (31) og `test_gw09_wc.py` (8), minus
+  ett gammelt tilfelle i `test_oppsett.py` (to som krevde at WC og TC ble avvist, er byttet med ett for en ukjent chip).
 
 - **Uavhengig fasit:** `tester/fasit_bane.py` spiller en plan runde for runde etter FPL-reglene uten felles kode med motoren: lovlig tropp,
   priser, bank, gratisbytter, trekk, chips og poeng med alle utfall av hvem som spiller. Brukt på WC nå og senere sammen med FH, BB og TC.
@@ -111,6 +113,6 @@ I hovedmappen på `main`, før mandag kl. 07:30 og når ingen ukeanalyse pågår
 git status --short                # skal være tomt
 git merge --no-ff wc-tc-r20 -m "motor: Wildcard og Triple Captain"
 export PATH=/Users/simenflogstad/opt/anaconda3/bin:$PATH PYTHONDONTWRITEBYTECODE=1
-(cd samarbeid/motor && python -m pytest tester -q -p no:cacheprovider)      # TESTTALL_STD
+(cd samarbeid/motor && python -m pytest tester -q -p no:cacheprovider)      # skal gi 147 bestått, 4 hoppet over (ca. 3 min)
 git push origin main
 ```

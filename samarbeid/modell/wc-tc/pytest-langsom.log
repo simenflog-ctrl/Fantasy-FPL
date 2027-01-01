@@ -1,0 +1,27 @@
+Fri Jan  1 17:57:51 CET 2027
+........................................................................ [ 47%]
+........................................................................ [ 95%]
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+tester/test_chips.py::test_kjoring_uten_wc_og_tc_har_ingen_nye_kolonner_eller_filer
+  /Users/simenflogstad/opt/anaconda3/lib/python3.8/site-packages/numpy/core/_methods.py:261: RuntimeWarning: Degrees of freedom <= 0 for slice
+    ret = _var(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+
+tester/test_chips.py::test_kjoring_uten_wc_og_tc_har_ingen_nye_kolonner_eller_filer
+  /Users/simenflogstad/opt/anaconda3/lib/python3.8/site-packages/numpy/core/_methods.py:253: RuntimeWarning: invalid value encountered in double_scalars
+    ret = ret.dtype.type(ret / rcount)
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+============================= slowest 10 durations =============================
+66.29s call     tester/test_gw10.py::test_skadeintervall_r1
+39.38s call     tester/test_gw10.py::test_kommandolinjen_ende_til_ende
+30.75s call     tester/test_chips.py::test_kjoring_med_alle_chips
+28.37s setup    tester/test_gw10.py::test_alternativer_r1
+12.57s call     tester/test_chips.py::test_siste_rundene_i_vinduet
+12.10s call     tester/test_gw09_wc.py::test_wildcard_naa_mot_codex
+7.44s call     tester/test_tc.py::test_tc_endrer_ikke_banen_og_gevinsten_stemmer_med_fasiten
+7.30s setup    tester/test_chips.py::test_kalenderen_er_beste_av_alle_lovlige_planer
+4.68s setup    tester/test_behold.py::test_behold_selges_ikke_senere
+4.51s call     tester/test_chips.py::test_kjoring_uten_wc_og_tc_har_ingen_nye_kolonner_eller_filer
+151 passed, 2 warnings in 298.52s (0:04:58)
+Fri Jan  1 18:02:50 CET 2027
