@@ -84,7 +84,7 @@ ekstra frø, og kjøpes fra spillere som spiller **i inneværende runde** (eget 
 
 Bygget 1. januar 2027. Rapport med kontroller og prøvekjøring: `samarbeid/modell/wc-tc/rapport.md`. Står WC eller TC i `chips`,
 velger motoren datoer for alle fire chipsene samlet, høyst én per runde. Planene uten WC og TC har de samme tallene som uten
-(`alternativer.csv` og `chiprutenett.csv` er alltid uten WC og TC; kolonnene WC og TC er tomme der).
+(`alternativer.csv` og `chiprutenett.csv` er alltid uten WC og TC; kolonnene WC og TC i den første er tomme).
 
 **Les dette først: motoren gir ingen verdi til en chip som er spart når horisonten slutter** (ti runder som standard, mens chipsene
 varer til R38). En chip ser derfor nesten alltid ut til å lønne seg i horisonten. Hver chip har raden «ikke brukt» i `chipvalg.csv`, og
@@ -95,7 +95,7 @@ motoren ikke gjør (doble runder er for eksempel ikke annonsert).
   runder leses av samme bane. `trippel_kaptein.csv` har gevinsten, kapteinen og visen per runde for hvert alternativ, også nå.
   Kapteinsvalget for TC nå er det samme som i `kapteiner.csv` (`ekstrakopi` er gevinsten).
 - **Wildcard nå:** planen **`A_WC<runde>`** (f.eks. `A_WC20`) ved siden av rull, bytter og Free Hit nå. Varig ny tropp for salgsverdi +
-  bank, uten trekk, deretter motorens vanlige byttepolitikk. Kandidatene (10–20 tropper, `byttesok_wc.csv`) rangeres på hele banen, som
+  bank, uten trekk, deretter motorens vanlige byttepolitikk. Kandidatene (6–12 tropper, `byttesok_wc.csv`) rangeres på hele banen, som
   byttekandidatene. Inndata må beskrive starten av runden, som for Free Hit nå.
 - **Wildcard senere:** troppen bygges i banen av det som er kjent da (også fravær i skadesimuleringen). Byttene før runden ser bare fram
   til den, så `chipvalg.csv` bruker de beste byttene nå for hver dato. Er de for den felles datoen ikke alt blant A–D4, står de som
@@ -111,7 +111,7 @@ motoren ikke gjør (doble runder er for eksempel ikke annonsert).
 - **Free Hit-datoen:** regelen om ny kjøring med `fh_start` (`RUTINE.md` steg 4) gjelder `felles_FH` i `kontroll.json` når WC eller TC er med.
 - **Egen tropp:** en Wildcard-tropp fra Claude eller Codex prøves som eget alternativ med `"chips": {"WC": <runde>}`.
 - **Lengre horisont:** `horisont_til` kan settes til 38, men rutenettet vokser med antall WC- × FH-runder. Ta da med færre runder i
-  `chips`. Repoets poeng dekker bare seks runder; etter det er begge poengsett `codex`.
+  `chips` (ni WC- og fire FH-runder ut R38 tok 310 s uten skadesimulering). Repoets poeng dekker bare seks runder; etter det er begge poengsett `codex`.
 
 ## Minuttoverstyringer: `gwNN/claude/minutter_overstyring.csv`
 
