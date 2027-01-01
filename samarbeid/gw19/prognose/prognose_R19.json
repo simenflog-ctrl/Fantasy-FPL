@@ -1,0 +1,333 @@
+{
+ "frosset_utc": "2027-01-01T09:54:47+00:00",
+ "frist_utc": "2027-01-01T18:30:00Z",
+ "data_hentet_utc": "2026-12-31T10:59:52Z",
+ "lag_id": 7089878,
+ "merknad": "Bare R19. Fast ellever og kaptein, ingen autobytter, ingen chips. Haaland-faktor 0,95 er med. Codex har ikke kontrollert tallene.",
+ "planer": {
+  "anbefalt": {
+   "beskrivelse": "Rudoni → Szoboszlai (1 gratisbytte, bank 1,9)",
+   "bytter_inn": [
+    "Szoboszlai"
+   ],
+   "bytter_ut": [
+    "Rudoni"
+   ],
+   "trekk": 0,
+   "bank": 1.9,
+   "chip": null,
+   "elleve": [
+    "Trafford",
+    "Gabriel",
+    "De Cuyper",
+    "Silva",
+    "Ødegaard",
+    "Groß",
+    "Szoboszlai",
+    "Barnes",
+    "Gibbs-White",
+    "Calvert-Lewin",
+    "Haaland"
+   ],
+   "benk": [
+    "Tzolakis",
+    "Justin",
+    "O'Nien",
+    "Barry"
+   ],
+   "kaptein": "Haaland",
+   "visekaptein": "Gibbs-White",
+   "elleve_blanding_R19_maks": 58.08,
+   "elleve_blanding_R19": 58.08,
+   "forventet_codex": {
+    "R19": 59.73
+   },
+   "spiller_xp_R19_codex": {
+    "Trafford": 4.32,
+    "Gabriel": 5.03,
+    "De Cuyper": 4.93,
+    "Silva": 4.82,
+    "Ødegaard": 4.94,
+    "Groß": 5.12,
+    "Szoboszlai": 4.64,
+    "Barnes": 4.47,
+    "Gibbs-White": 5.49,
+    "Calvert-Lewin": 4.86,
+    "Haaland": 5.55,
+    "Tzolakis": 3.92,
+    "Justin": 4.2,
+    "O'Nien": 3.54,
+    "Barry": 2.99
+   },
+   "forventet_repo_hybrid": {
+    "R19": 69.46
+   },
+   "spiller_xp_R19_repo_hybrid": {
+    "Trafford": 4.44,
+    "Gabriel": 5.97,
+    "De Cuyper": 5.15,
+    "Silva": 4.69,
+    "Ødegaard": 5.74,
+    "Groß": 5.74,
+    "Szoboszlai": 5.61,
+    "Barnes": 4.73,
+    "Gibbs-White": 7.38,
+    "Calvert-Lewin": 5.05,
+    "Haaland": 7.48,
+    "Tzolakis": 4.46,
+    "Justin": 4.64,
+    "O'Nien": 4.22,
+    "Barry": 2.56
+   }
+  },
+  "rull": {
+   "beskrivelse": "A: ingen bytter",
+   "bytter_inn": [],
+   "bytter_ut": [],
+   "trekk": 0,
+   "bank": 3.9,
+   "chip": null,
+   "elleve": [
+    "Trafford",
+    "Gabriel",
+    "De Cuyper",
+    "Justin",
+    "Silva",
+    "Ødegaard",
+    "Groß",
+    "Barnes",
+    "Gibbs-White",
+    "Calvert-Lewin",
+    "Haaland"
+   ],
+   "benk": [
+    "Tzolakis",
+    "O'Nien",
+    "Rudoni",
+    "Barry"
+   ],
+   "kaptein": "Haaland",
+   "visekaptein": "Gibbs-White",
+   "elleve_blanding_R19_maks": 57.37,
+   "elleve_blanding_R19": 57.37,
+   "forventet_codex": {
+    "R19": 59.29
+   },
+   "spiller_xp_R19_codex": {
+    "Trafford": 4.32,
+    "Gabriel": 5.03,
+    "De Cuyper": 4.93,
+    "Justin": 4.2,
+    "Silva": 4.82,
+    "Ødegaard": 4.94,
+    "Groß": 5.12,
+    "Barnes": 4.47,
+    "Gibbs-White": 5.49,
+    "Calvert-Lewin": 4.86,
+    "Haaland": 5.55,
+    "Tzolakis": 3.92,
+    "O'Nien": 3.54,
+    "Rudoni": 3.42,
+    "Barry": 2.99
+   },
+   "forventet_repo_hybrid": {
+    "R19": 68.49
+   },
+   "spiller_xp_R19_repo_hybrid": {
+    "Trafford": 4.44,
+    "Gabriel": 5.97,
+    "De Cuyper": 5.15,
+    "Justin": 4.64,
+    "Silva": 4.69,
+    "Ødegaard": 5.74,
+    "Groß": 5.74,
+    "Barnes": 4.73,
+    "Gibbs-White": 7.38,
+    "Calvert-Lewin": 5.05,
+    "Haaland": 7.48,
+    "Tzolakis": 4.46,
+    "O'Nien": 4.22,
+    "Rudoni": 3.53,
+    "Barry": 2.56
+   }
+  },
+  "regelvalg": {
+   "beskrivelse": "X: Barry, Barnes → Thiago, Szoboszlai (2 gratisbytter)",
+   "bytter_inn": [
+    "Thiago",
+    "Szoboszlai"
+   ],
+   "bytter_ut": [
+    "Barry",
+    "Barnes"
+   ],
+   "trekk": 0,
+   "bank": 1.0,
+   "chip": null,
+   "elleve": [
+    "Trafford",
+    "Gabriel",
+    "De Cuyper",
+    "Silva",
+    "Groß",
+    "Gibbs-White",
+    "Ødegaard",
+    "Haaland",
+    "Calvert-Lewin",
+    "Justin",
+    "Szoboszlai"
+   ],
+   "benk": [
+    "Tzolakis",
+    "Thiago",
+    "O'Nien",
+    "Rudoni"
+   ],
+   "kaptein": "Haaland",
+   "visekaptein": "Gibbs-White",
+   "elleve_blanding_R19_maks": 57.9,
+   "elleve_blanding_R19": 57.9,
+   "forventet_codex": {
+    "R19": 59.45
+   },
+   "spiller_xp_R19_codex": {
+    "Trafford": 4.32,
+    "Gabriel": 5.03,
+    "De Cuyper": 4.93,
+    "Silva": 4.82,
+    "Groß": 5.12,
+    "Gibbs-White": 5.49,
+    "Ødegaard": 4.94,
+    "Haaland": 5.55,
+    "Calvert-Lewin": 4.86,
+    "Justin": 4.2,
+    "Szoboszlai": 4.64,
+    "Tzolakis": 3.92,
+    "Thiago": 4.19,
+    "O'Nien": 3.54,
+    "Rudoni": 3.42
+   },
+   "forventet_repo_hybrid": {
+    "R19": 69.37
+   },
+   "spiller_xp_R19_repo_hybrid": {
+    "Trafford": 4.44,
+    "Gabriel": 5.97,
+    "De Cuyper": 5.15,
+    "Silva": 4.69,
+    "Groß": 5.74,
+    "Gibbs-White": 7.38,
+    "Ødegaard": 5.74,
+    "Haaland": 7.48,
+    "Calvert-Lewin": 5.05,
+    "Justin": 4.64,
+    "Szoboszlai": 5.61,
+    "Tzolakis": 4.46,
+    "Thiago": 4.52,
+    "O'Nien": 4.22,
+    "Rudoni": 3.53
+   }
+  },
+  "jackson": {
+   "beskrivelse": "Barry, Rudoni → N.Jackson, Szoboszlai (2 gratisbytter)",
+   "bytter_inn": [
+    "N.Jackson",
+    "Szoboszlai"
+   ],
+   "bytter_ut": [
+    "Barry",
+    "Rudoni"
+   ],
+   "trekk": 0,
+   "bank": 0.5,
+   "chip": null,
+   "elleve": [
+    "Trafford",
+    "Gabriel",
+    "De Cuyper",
+    "Silva",
+    "Barnes",
+    "Groß",
+    "Gibbs-White",
+    "Ødegaard",
+    "Haaland",
+    "Calvert-Lewin",
+    "Szoboszlai"
+   ],
+   "benk": [
+    "Tzolakis",
+    "N.Jackson",
+    "Justin",
+    "O'Nien"
+   ],
+   "kaptein": "Haaland",
+   "visekaptein": "Gibbs-White",
+   "elleve_blanding_R19_maks": 58.08,
+   "elleve_blanding_R19": 58.08,
+   "forventet_codex": {
+    "R19": 59.73
+   },
+   "spiller_xp_R19_codex": {
+    "Trafford": 4.32,
+    "Gabriel": 5.03,
+    "De Cuyper": 4.93,
+    "Silva": 4.82,
+    "Barnes": 4.47,
+    "Groß": 5.12,
+    "Gibbs-White": 5.49,
+    "Ødegaard": 4.94,
+    "Haaland": 5.55,
+    "Calvert-Lewin": 4.86,
+    "Szoboszlai": 4.64,
+    "Tzolakis": 3.92,
+    "N.Jackson": 4.01,
+    "Justin": 4.2,
+    "O'Nien": 3.54
+   },
+   "forventet_repo_hybrid": {
+    "R19": 69.46
+   },
+   "spiller_xp_R19_repo_hybrid": {
+    "Trafford": 4.44,
+    "Gabriel": 5.97,
+    "De Cuyper": 5.15,
+    "Silva": 4.69,
+    "Barnes": 4.73,
+    "Groß": 5.74,
+    "Gibbs-White": 7.38,
+    "Ødegaard": 5.74,
+    "Haaland": 7.48,
+    "Calvert-Lewin": 5.05,
+    "Szoboszlai": 5.61,
+    "Tzolakis": 4.46,
+    "N.Jackson": 4.89,
+    "Justin": 4.64,
+    "O'Nien": 4.22
+   }
+  }
+ },
+ "forventet_gevinst_anbefalt_minus_rull": {
+  "codex": {
+   "R19": 0.44
+  },
+  "repo_hybrid": {
+   "R19": 0.97
+  }
+ },
+ "forventet_gevinst_anbefalt_minus_regelvalg": {
+  "codex": {
+   "R19": 0.28
+  },
+  "repo_hybrid": {
+   "R19": 0.09
+  }
+ },
+ "forventet_gevinst_anbefalt_minus_jackson": {
+  "codex": {
+   "R19": 0.0
+  },
+  "repo_hybrid": {
+   "R19": 0.0
+  }
+ }
+}

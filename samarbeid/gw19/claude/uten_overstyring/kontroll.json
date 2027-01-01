@@ -1,0 +1,60 @@
+{
+  "runde": 19,
+  "horisont_til": 19,
+  "spillere": 695,
+  "bank": 3.9,
+  "budsjett": 100.8,
+  "gratisbytter": 2,
+  "vekt_codex": 0.5,
+  "repo_runder": [
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "repo_rader_uten_bruk": 185,
+  "kjopsunivers": 208,
+  "ute": 186,
+  "overstyringsfil": "/Users/simenflogstad/Documents/GitHub/Fantasy-FPL/samarbeid/gw19/claude/minutter_uten_overstyring.csv",
+  "minuttabell": null,
+  "retur_fra_fravaer": 0,
+  "dobbeltrunder": [],
+  "blanke_runder": [],
+  "inndata_sha256": {
+    "player_matches.csv": "66e246093a57a8b92191a6cd2ffaa5abc0882f409d0821311d1d35859f7b09cd",
+    "expected_points.csv": "ef539542a9854d2854d286c4b809c7bc68a231a9be29cde350e03eadf467346d"
+  },
+  "valg": "C",
+  "BB": null,
+  "FH": null,
+  "FH_rutenett_beste": null,
+  "FH_naa": null,
+  "felles_BB": null,
+  "felles_FH": null,
+  "alternativer": [
+    "A",
+    "B",
+    "C",
+    "D3",
+    "D4",
+    "Claude_P",
+    "Claude_P2",
+    "Claude_P3",
+    "Claude_P4",
+    "Claude_P5",
+    "Claude_P6",
+    "Isak",
+    "Thiago_Szob",
+    "Rudoni_Szob",
+    "NJackson_Rudoni_Szob"
+  ],
+  "behold": [
+    15
+  ],
+  "maks_avvik_gjenregning": 0.0,
+  "skadesim": "ikke kjørt (trekk: 0 i oppsettet)",
+  "status": "OK",
+  "sekunder": 23.3
+}

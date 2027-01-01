@@ -1,0 +1,6 @@
+[codex] Starting Codex task thread.
+[codex] Thread ready (01a2cf07-0a30-7a40-8229-d4effff59139).
+[codex] Turn started (01a2cf07-10c0-7d60-9a44-ea3df5149e8b).
+[codex] Codex error: {"type":"error","status":400,"error":{"type":"invalid_request_error","message":"The 'gpt-6-astra' model is not supported when using Codex with a ChatGPT account.","code":"model_not_found","subreason":"model_not_in_accessible_catalog"}}
+[codex] Turn failed.
+{"type":"error","status":400,"error":{"type":"invalid_request_error","message":"The 'gpt-6-astra' model is not supported when using Codex with a ChatGPT account.","code":"model_not_found","subreason":"model_not_in_accessible_catalog"}}
