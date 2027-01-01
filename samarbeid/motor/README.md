@@ -106,7 +106,8 @@ motoren ikke gjør (doble runder er for eksempel ikke annonsert).
 - **Nå eller vente:** les WC-radene i `chipvalg.csv`. `felles` = de andre chipsene på samme datoer (flyttes en som kolliderer, står det i
   `flyttet`); `beste` = de andre på sine beste datoer for raden. Samme byttepolitikk i alle. **En sen Wildcard får bare kreditt for
   rundene som er igjen av horisonten** (`runder_teller`), så sene datoer er undervurdert. Forskjeller under ca. to poeng er
-  innenfor støyen i byggeren og byttepolitikken.
+  innenfor støyen i byggeren og byttepolitikken, og en Wildcard kan derfor komme ut litt under null. «Nå» får velge mellom 6–12 tropper på
+  hele banen, det er verdt 0,5–1 poeng; senere datoer bygges uten det valget.
 - **Free Hit-datoen:** regelen om ny kjøring med `fh_start` (`RUTINE.md` steg 4) gjelder `felles_FH` i `kontroll.json` når WC eller TC er med.
 - **Egen tropp:** en Wildcard-tropp fra Claude eller Codex prøves som eget alternativ med `"chips": {"WC": <runde>}`.
 - **Lengre horisont:** `horisont_til` kan settes til 38, men rutenettet vokser med antall WC- × FH-runder. Ta da med færre runder i
@@ -152,7 +153,7 @@ id,lag,gw_fra,gw_til,faktor,p_start,forventede_min,kilde
 | `kapteiner.csv` | De fire beste kapteinene med vise, spillerpoeng og verdien av ekstrakopien, begge poengsett. |
 | `kapteiner_fh_naa.csv` | Det samme for Free Hit-laget nå (bare med Free Hit nå). `kapteiner_A_WC<runde>.csv`: for Wildcard-troppen nå. |
 | `byttesok.csv` | Alle kandidater søket vurderte, med poengsum. |
-| `planer.json` | Hele eierbanen per alternativ: tropp, ellever, benk, kaptein og vekter per runde. |
+| `planer.json` | Hele eierbanen per alternativ: tropp, ellever, benk, kaptein og vekter per runde. `poeng` er uten BB og TC; i runden chipen brukes, legges `bb_gevinst` eller `tc_gevinst` til (med TC gjelder `tc_elleve`, `tc_benk` og `tc_kaptein`). |
 | `skadesim.csv`, `parvise.csv`, `skadetrekk.csv` | Paret skadesimulering: nivå, paret forskjell mot A, og rådata per verden. Uten tilgjengelig Bench Boost sammenlignes totalene uten BB. `kontroll.json` sier om simuleringen ble kjørt. |
 | `kontroll.json` | Status, doble/blanke runder i horisonten, inndata-hasher, største avvik ved gjenregning, valgt plan og chiprunder (`FH`, `FH_rutenett_beste`, `FH_naa`). Med WC/TC også `felles_WC`, `felles_TC`, `felles_beste`, `WC_naa`, `chipgevinst` (nå og beste senere runde mot «ikke brukt») og `merknad`. |
 

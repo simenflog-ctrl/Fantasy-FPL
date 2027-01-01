@@ -1,0 +1,21 @@
+Fri Jan  1 17:25:44 CET 2027
+WC-runden gir +1 gratisbytte                  fanget av test_wc.py::test_wildcard_mot_uavhengig_regnskap[6-None-8-9] (28 s)
+WC nå koster poengtrekk                       fanget av test_wc.py::test_wildcard_mot_uavhengig_regnskap[6-None-8-9] (28 s)
+byttene før WC ser forbi runden               fanget av test_wc.py::test_wildcard_senere_bygger_fra_tilstanden_i_runden (40 s)
+WC-troppen tar med Free Hit-runden            fanget av test_wc.py::test_wildcard_troppen_ser_bort_fra_free_hit_runden (47 s)
+behold gjelder ikke WC                        fanget av test_wc.py::test_behold_gjelder_wildcard_senere (51 s)
+BB-totalen er ikke sperret i WC-runden        fanget av test_wc.py::test_motor_avviser_ulovlig_wildcard (52 s)
+visen arver bare én kopi med TC               fanget av test_tc.py::test_tc_mot_uttommende_fasit[0] (7 s)
+TC teller fire ganger                         fanget av test_tc.py::test_tc_endrer_ikke_banen_og_gevinsten_stemmer_med_fasiten (15 s)
+TC-gevinsten tar ikke hensyn til trekket      fanget av test_wc.py::test_regnskapet_uten_wildcard (27 s)
+BB og TC tillates i samme runde               fanget av test_chips.py::test_kalenderen_er_beste_av_alle_lovlige_planer (54 s)
+BB og TC tillates i WC-runden                 fanget av test_chips.py::test_kalenderen_er_beste_av_alle_lovlige_planer (51 s)
+«ikke brukt» mangler for WC                   fanget av test_chips.py::test_kalenderen_er_beste_av_alle_lovlige_planer (52 s)
+kolliderende felles dato meldes ikke          fanget av test_chips.py::test_chipvalg_har_alle_runder_og_ikke_brukt (48 s)
+skadesimuleringen glemmer WC                  fanget av test_chips.py::test_kjoring_med_alle_chips (91 s)
+skadesimuleringen glemmer TC                  fanget av test_chips.py::test_kjoring_med_alle_chips (91 s)
+brukt chip stoppes ikke                       fanget av test_chips.py::test_hver_chip_bare_en_gang_i_vinduet (53 s)
+ALLE FANGET
+Fri Jan  1 17:38:01 CET 2027
+
+[exited with code 0]

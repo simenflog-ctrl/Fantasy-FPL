@@ -1,0 +1,85 @@
+# Wildcard og Triple Captain i ukemotoren (1. januar 2027)
+
+Bygget av Claude (Opus 5.6) i en egen økt, på grenen `wc-tc-r20` (eget arbeidstre). **Ikke flettet til `main`**: venter på Simens ja,
+som trengs før ukeanalysen for R20 starter mandag 4. januar ca. kl. 07:40. Alle tall under er modellresultater, ikke observasjoner.
+**Codex har ikke kontrollert dette** (se «Kontroll»).
+
+## Hva er bygget
+
+- **Triple Captain:** kapteinen teller tre ganger, og visen arver hvis han ikke spiller. Chipen endrer ikke byttene, så én bane gir
+  gevinsten for alle rundene, også nå (`trippel_kaptein.csv`).
+- **Wildcard nå:** planen `A_WC<runde>` ved siden av rull, bytter og Free Hit nå. Varig ny tropp for salgsverdi + bank, uten trekk,
+  deretter motorens vanlige byttepolitikk. 6–12 tropper rangeres på hele banen.
+- **Wildcard senere:** troppen bygges i banen av det som er kjent da. Byttene før runden ser bare fram til den.
+- **Kalender for alle fire chipsene** (`chips.py`): høyst én per runde. Alle alternativer står på de samme datoene; kolliderer en dato med
+  Wildcard nå eller Free Hit nå, flyttes den for det alternativet.
+- **«Ikke brukt i horisonten»** er eget alternativ for hver chip i `chipvalg.csv`, og beste plan uten Wildcard (`<A–D4>_uten_WC`) står i
+  hovedtabellen og skadesimuleringen.
+- **Ulovlige oppsett stoppes** med grunnen: to chips i samme runde, runde utenfor horisonten, 0 gratisbytter med Wildcard nå, en chip som
+  `entry_history.json` viser er brukt i R20–R38, og en egen tropp med feil posisjoner, klubb eller pris.
+- **Antakelser:** gratisbyttene står uendret gjennom en Wildcard- eller Free Hit-runde (sjekket empirisk 8. des). Prisene står stille.
+
+## Wildcard-byggeren
+
+| Spørsmål | Målt | Valg |
+|---|---|---|
+| Holder den gamle wildcard-grenen fra gw09/gw10 (`ny_tropp(fh=False)`)? | 3,1 poeng svakere tropp enn heltallsforslagene for WC i R20 (1,4 for R27, 0,4 for R23), regnet som fast tropp ut R29 | Erstattet av `wc_tropp`: heltallsmaler per WC-runde, tilpasset fravær og budsjett, så ett og to bytter |
+| Skal alle rundene fram telle likt? | 0,8 per runde ga 0,56 poeng (SE 0,24) bedre baner i snitt enn like vekter: to datasett, fire prognosevarianter, fem WC-runder, med og uten Free Hit. Bedre for alle fem WC-rundene | `WC_VEKT = 0,8` |
+| Er «nå» og «senere» like godt optimert? | «Nå» får velge mellom 6–12 tropper på hele banen. Verdt 0,5 poeng i R20-prognosen, 0,85 i snitt over seks varianter | Beholdt (bytteplanene får det samme), men står i README |
+
+## Uendrede tall for planer uten WC og TC
+
+Fire kjøringer med motoren fra `main` (fa8168b) og med grenen: gw10, gw19 og R20 fra gw19-dataene med og uten BB/FH, med skadesimulering,
+FT-følsomhet og egne alternativer. **Alle filene er byte-like** (`kontroll.json` utenom kjøretid). Nabosøket er samtidig gjort raskere med
+samme resultat: R20 uten WC og TC gikk fra 85 til 60 sekunder.
+
+## Tester
+
+TESTSEKSJON
+
+- **Uavhengig fasit:** `tester/fasit_bane.py` spiller en plan runde for runde etter FPL-reglene uten felles kode med motoren: lovlig tropp,
+  priser, bank, gratisbytter, trekk, chips og poeng med alle utfall av hvem som spiller. Brukt på WC nå og senere sammen med FH, BB og TC.
+- **Kalenderen** er kontrollert mot alle 350 lovlige kombinasjoner i den syntetiske ligaen, for alle krav på én og to chips.
+- **Mutasjonstester** (`skript/mutasjoner.py`): 16 bevisste feil, MUTASJONSTALL.
+- **Kanttilfeller** (`skript/kant.py`): siste runde i vinduet, to runder igjen, bare WC nå, to chips med samme eneste runde,
+  `felles_chip` med null, egne chipdatoer. Alle stemmer med regnskapet.
+
+## Kontroll
+
+- **Codex:** oppdraget ligger i `samarbeid/modell/codex/oppdrag-wc-tc.md`. Sendt 1. januar kl. 17:26; `gpt-6-astra` ble avvist («not supported
+  when using Codex with a ChatGPT account», logg `oppdrag-wc-tc.utdata.txt`). Modellen er ikke byttet. Oppdraget kan sendes uendret når
+  modellen virker.
+- **Codex' egne wildcardtall fra R9** (oktober, andre skript): tre av banene deres (WC i R9, R10 og R11) spilt på nytt gir samme total i begge
+  poengsett (685,39 / 733,81, 680,15 / 732,58 og 672,89 / 726,30), samme bank og samme gratisbytter. Motorens egen bane fra Codex' tropp
+  ligger innen to poeng. Med like rundevekter valgte motoren de samme 15 spillerne som Codex. Fast test: `test_gw09_wc.py`.
+- **R20-prøvekjøringen** er spilt på nytt bare fra filene, uten å importere motoren (`skript/kontroll_filer.py`): KONTROLLTALL.
+
+PROVESEKSJON
+
+## Kjente begrensninger
+
+1. **En spart chip har ingen verdi i tallene.** `gevinst_*` i `chipvalg.csv` er det chipen må være verdt etter horisonten. Motoren gjør ikke
+   det skjønnet, og doble runder er ikke annonsert.
+2. **Sene Wildcards får kreditt for færre runder.** Kjøringen til R38 under viser hvordan det kan sjekkes.
+3. **Støy på ca. to poeng** i Wildcard-sammenligninger, fra byggeren og byttepolitikken. En Wildcard kan derfor komme ut litt under null.
+4. Wildcard-troppen bygges uten hensyn til Bench Boost og Triple Captain. En tropp for Bench Boost uken etter må prøves som eget alternativ.
+5. Chipdatoene er låst i skadesimuleringen.
+6. Repoets poeng dekker seks runder (R19–R24 her). Etter det er begge poengsett `codex`, så de er ikke uavhengige der.
+
+## Bruk i R20-analysen
+
+`motor/oppsett.json` som i `RUTINE.md` steg 3: alle fire chipsene i R20–R29. Inndataene må være troppen og banken ved R19-fristen
+(`data/picks_gw19.json`), ellers stopper motoren. Etter første kjøring: er `felles_FH` en annen enn `fh_start`, kjøres den på nytt med
+`fh_start` lik den. Les så `alternativer_felles.csv`, `chipvalg.csv` og `trippel_kaptein.csv`.
+
+## Fletting (bare etter Simens ja)
+
+I hovedmappen på `main`, før mandag kl. 07:30 og når ingen ukeanalyse pågår:
+
+```bash
+git status --short                # skal være tomt
+git merge --no-ff wc-tc-r20 -m "motor: Wildcard og Triple Captain"
+export PATH=/Users/simenflogstad/opt/anaconda3/bin:$PATH PYTHONDONTWRITEBYTECODE=1
+(cd samarbeid/motor && python -m pytest tester -q -p no:cacheprovider)      # TESTTALL_STD
+git push origin main
+```

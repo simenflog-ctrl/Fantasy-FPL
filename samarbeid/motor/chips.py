@@ -176,7 +176,7 @@ def analyser(m, res, fast=None, logg=print):
                 K.celler.append(K.celle(s, w, f, navn))
     logg('Chipkalender ferdig: %d baner' % len(K.lager))
     # Felles kalender: beste plan som ikke har Wildcard eller Free Hit nå (de er egne alternativer). Faste valg går foran.
-    krav = {k: v for k, v in (fast or {}).items()}
+    krav = dict(fast or {})
     senere = [c for c in K.celler if c['WC'] != g0 and c['FH'] != g0]
     plan = K.beste(krav, senere)
     if plan is None:
@@ -213,7 +213,7 @@ def kalenderrader(K):
     """chipkalender.csv: én rad per bane (handling, WC, FH) med beste BB og TC, best først."""
     m, rader = K.m, []
     for c in K.celler:
-        r = K.beste([], [c])
+        r = K.beste({}, [c])
         rader.append(dict(handling=c['handling'], **{k: tom(r[k]) for k in CHIPS}, codex=r['sum'][0], repo_hybrid=r['sum'][1],
                           blend=r['blend'], blend_uten_BB_TC=float(m.bland(c['uten'])),
                           gevinst_BB=0. if r['BB'] is None else float(c['B'][r['BB'] - m.g0]),
@@ -241,7 +241,7 @@ def chipvalg(K, felles):
         for chip, runder in (('WC', m.wc_runder), ('FH', sorted(m.fh_runder)), ('BB', sorted(m.bb_runder)), ('TC', m.tc_runder)):
             if not runder:
                 continue
-            blokk = []
+            planer = []
             for g in runder + [None]:
                 krav, flyttet = {chip: g}, []
                 if gruppe == 'felles':
@@ -253,17 +253,16 @@ def chipvalg(K, felles):
                                 krav[annen] = felles[annen]
                 plan = K.beste(krav)
                 assert plan is not None, 'Ingen lovlig plan for %s i runde %s' % (chip, g)
-                c = plan['celle']
-                blokk.append(dict(
+                planer.append((g, plan, flyttet))
+            uten = planer[-1][1]
+            for g, plan, flyttet in planer:
+                c, gevinst = plan['celle'], plan['sum'] - uten['sum']
+                rader.append(dict(
                     sammenligning=gruppe, chip=chip, runde=IKKE_BRUKT if g is None else g, handling=c['handling'],
                     **{k: tom(plan[k]) for k in CHIPS}, codex=plan['sum'][0], repo_hybrid=plan['sum'][1], blend=plan['blend'],
-                    flyttet=' '.join(flyttet),
-                    runder_teller=0 if g is None else m.slutt - g + 1 if chip == 'WC' else 1,
+                    gevinst_codex=gevinst[0], gevinst_repo_hybrid=gevinst[1], gevinst_blend=plan['blend'] - uten['blend'],
+                    flyttet=' '.join(flyttet), runder_teller=0 if g is None else m.slutt - g + 1 if chip == 'WC' else 1,
                     ut=m.u.navn(m.u.ix[i] for i in c['ut']), inn=m.u.navn(m.u.ix[i] for i in c['inn'])))
-            uten = next(r for r in blokk if r['runde'] == IKKE_BRUKT)
-            for r in blokk:
-                gev = {'gevinst_' + k: r[k] - uten[k] for k in ('codex', 'repo_hybrid', 'blend')}
-                rader.append({**{k: r[k] for k in list(r)[:11]}, **gev, **{k: r[k] for k in list(r)[11:]}})
     return rader
 
 
