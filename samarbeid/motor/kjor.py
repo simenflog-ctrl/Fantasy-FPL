@@ -315,6 +315,10 @@ def kjor(uke_mappe, ut=None, bare_poeng=False, uten_skadesim=False, oppsett=None
         plan = ka['felles_plan']['celle']
         if not any(np.array_equal(plan['tropp'], s) for s in tropper.values()):
             tropper['%s_foer_WC%s' % (plan['handling'], plan['WC'])] = plan['tropp']
+        if ka['felles']['WC'] is not None:    # Wildcarden spart til etter horisonten: beste handling nå på de samme datoene ellers
+            plan = ka['kalender'].beste(dict(ka['felles'], WC=None))['celle']
+            navn = plan['handling'] + '_uten_WC'
+            tropper[navn], egne_chips[navn] = plan['tropp'], dict(WC=None)
     for a in o.get('alternativer', []):
         assert a['navn'] not in tropper, 'Alternativnavn i bruk: ' + a['navn']
         tropper[a['navn']] = m.tropp_etter(a.get('ut', []), a.get('inn', []))

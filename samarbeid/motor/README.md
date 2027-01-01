@@ -100,6 +100,8 @@ motoren ikke gjør (doble runder er for eksempel ikke annonsert).
 - **Wildcard senere:** troppen bygges i banen av det som er kjent da (også fravær i skadesimuleringen). Byttene før runden ser bare fram
   til den, så `chipvalg.csv` bruker de beste byttene nå for hver dato. Er de for den felles datoen ikke alt blant A–D4, står de som
   `<A–D4>_foer_WC<runde>` i `alternativer_felles.csv`.
+- **Wildcard spart:** `<A–D4>_uten_WC` er beste plan uten Wildcard i horisonten, på de samme datoene for de andre chipsene. Den står i
+  `alternativer_felles.csv` og i skadesimuleringen, så WC nå, senere og spart kan sammenlignes paret over de samme skadeverdenene.
 - **Gratisbytter:** uendret gjennom Wildcard- og Free Hit-runder, uten +1 (sjekket 8. des, `samarbeid/gw15/claude/`).
 - **Nå eller vente:** les WC-radene i `chipvalg.csv`. `felles` = de andre chipsene på samme datoer (flyttes en som kolliderer, står det i
   `flyttet`); `beste` = de andre på sine beste datoer for raden. Samme byttepolitikk i alle. **En sen Wildcard får bare kreditt for

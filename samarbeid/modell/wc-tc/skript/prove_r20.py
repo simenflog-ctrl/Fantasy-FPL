@@ -13,7 +13,9 @@ import kjor  # noqa: E402
 uke, ut, fh_start, trekk = Path(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
 o = json.loads((uke / 'motor/oppsett.json').read_text())
 o.update(chips={c: list(range(20, 30)) for c in ('BB', 'FH', 'WC', 'TC')}, fh_start=fh_start,
-         alternativer=[dict(navn='Claude_Jackson', ut=[249], inn=[138])],        # Barry -> N.Jackson, første kandidat i gw19/beslutning.md
+         # Barry (249) -> N.Jackson (166), første kandidat i gw19/beslutning.md, og det samme med Triple Captain nå
+         alternativer=[dict(navn='Claude_Jackson', ut=[249], inn=[166]),
+                       dict(navn='Claude_Jackson_TC20', ut=[249], inn=[166], chips={'TC': 20})],
          ft_folsomhet=[1, 3], skadesim=dict(trekk=trekk, rater=[.01, .02], fro=7089878))
 ut.mkdir(parents=True, exist_ok=True)
 (ut / 'oppsett.json').write_text(json.dumps(o, ensure_ascii=False, indent=1))

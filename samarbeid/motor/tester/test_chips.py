@@ -228,6 +228,10 @@ def test_kjoring_med_alle_chips(tmp_path):
     assert felles['Claude_WC']['WC'] == '6' and felles['Claude_WC']['FH'] == '' and felles['Claude_WC']['poengtrekk_runde'] == '0'
     assert felles['A']['WC'] == str(chips.tom(k['felles_WC'])) != '6' and k['felles_beste'] in felles
     datoer = les_json(ut / 'planer.json')['felles']['chipdatoer']
+    # Wildcarden spart til etter horisonten er eget alternativ i hovedtabellen, på de samme datoene for de andre chipsene.
+    uten = [n for n in felles if n.endswith('_uten_WC')]
+    assert len(uten) == (k['felles_WC'] is not None) == 1
+    assert [felles[uten[0]][c] for c in chips.CHIPS] == [''] + [str(chips.tom(k['felles_' + c])) for c in ('FH', 'BB', 'TC')]
     # Hver plan spilt på nytt etter reglene: samme total som tabellen, i begge poengsett.
     for navn, p in res['planer'].items():
         d = datoer[navn]

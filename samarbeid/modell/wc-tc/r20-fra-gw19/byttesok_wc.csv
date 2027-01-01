@@ -1,0 +1,138 @@
+handling,WC,FH,BB,TC,bytter,ut,inn,score
+A_WC20,20,21,22,24,6,"Gabriel, Barry, Justin, Szoboszlai, Trafford, O'Nien","Rushworth, Van Hecke, N.Jackson, Thomas, O'Shea, B.Fernandes",655.9998320062391
+A_WC20,20,21,22,24,5,"Gabriel, Barry, Justin, Szoboszlai, Trafford","Van Hecke, N.Jackson, Walton, O'Shea, B.Fernandes",656.5433836397567
+A_WC20,20,21,22,24,5,"Gabriel, Barry, Justin, Szoboszlai, O'Nien","Tavernier, Thomas, Muharemović, Isak, Hall",650.8152700214316
+A_WC20,20,21,22,24,5,"Gabriel, Barry, Justin, Szoboszlai, O'Nien","N.Jackson, Diop, O'Shea, B.Fernandes, Elvedi",657.0067172156987
+A_WC20,20,21,22,24,5,"Gabriel, Barry, Justin, Szoboszlai, O'Nien","Tavernier, Muharemović, Jacquet, Isak, Hume",651.2541145760033
+A_WC20,20,21,22,24,6,"Gabriel, Barry, Justin, Szoboszlai, Trafford, O'Nien","Van Hecke, N.Jackson, Diop, O'Shea, B.Fernandes, Kinsky",656.4581410249516
+A_WC20_fri,20,21,22,24,6,"Gabriel, Barry, Justin, Szoboszlai, Trafford, O'Nien","Rushworth, Van Hecke, N.Jackson, Thomas, O'Shea, B.Fernandes",655.9998320062391
+A_WC20_fri,20,21,22,24,7,"Gabriel, Ødegaard, Barry, Justin, Szoboszlai, Trafford, O'Nien","Rushworth, Diop, O'Shea, Muharemović, Isak, B.Fernandes, Ahoka",654.5982070748396
+A_WC20_fri,20,21,22,24,5,"Gabriel, Barry, Justin, Szoboszlai, O'Nien","Tavernier, Thomas, Muharemović, Isak, Hall",650.8152700214316
+A_WC20_fri,20,21,22,24,6,"Gabriel, Ødegaard, Barry, Justin, Szoboszlai, O'Nien","Thomas, Isak, B.Fernandes, Elvedi, Ahoka, Mfuni",655.198727666582
+A_WC20_fri,20,21,22,24,5,"Gabriel, Barry, Justin, Szoboszlai, O'Nien","N.Jackson, Diop, O'Shea, B.Fernandes, Elvedi",657.0067172156987
+A_WC20_fri,20,21,22,24,6,"Gabriel, Barry, Justin, Szoboszlai, Trafford, O'Nien","Van Hecke, N.Jackson, Diop, O'Shea, B.Fernandes, Kinsky",656.4581410249516
+A_WC20_fri,20,21,22,24,6,"Gabriel, Ødegaard, Barry, Justin, Szoboszlai, Trafford","Van Hecke, N.Jackson, Dewsbury-Hall, Davis, B.Fernandes, Kinsky",655.4638667974152
+A,21,22,20,24,0,,,650.8799408057437
+B,21,22,20,24,1,O'Nien,Murillo,652.0828877606325
+B,21,22,20,24,1,Justin,Murillo,651.4217290627312
+B,21,22,23,24,1,Silva,Murillo,652.6579776843876
+C,21,22,20,24,2,"Gabriel, Szoboszlai","Van Hecke, B.Fernandes",653.5918661352011
+C,21,22,23,24,2,"Szoboszlai, Haaland","Isak, B.Fernandes",652.6255634084575
+C,21,22,23,24,2,"O'Nien, Silva","Van Hecke, Murillo",652.6715936215023
+D3,21,22,23,24,3,"Gabriel, Szoboszlai, Silva","O'Shea, B.Fernandes, Murillo",650.7736437537706
+D3,21,22,23,24,3,"Gabriel, Justin, Szoboszlai","van Ewijk, B.Fernandes, Murillo",649.3508757301549
+D3,21,22,20,24,3,"Gabriel, Justin, Szoboszlai","O'Shea, Muharemović, B.Fernandes",649.7238279261269
+D3,21,22,23,24,3,"Gabriel, Calvert-Lewin, Szoboszlai","N.Jackson, Davis, B.Fernandes",650.2104691908689
+D4,21,22,23,24,4,"Gabriel, Calvert-Lewin, Szoboszlai, Silva","N.Jackson, Branthwaite, Davis, B.Fernandes",646.689579188633
+D4,21,22,23,24,4,"Gabriel, Ødegaard, Justin, Calvert-Lewin","Van Hecke, N.Jackson, Davis, B.Fernandes",645.1464103755754
+D4,21,22,20,24,4,"Gabriel, Barry, Szoboszlai, O'Nien","N.Jackson, Diop, O'Shea, B.Fernandes",646.5283889972402
+A,22,21,20,24,0,,,653.2443196837214
+B,22,21,20,24,1,O'Nien,Murillo,654.0279817945152
+B,22,21,23,24,1,Justin,Murillo,653.4089318088654
+B,22,21,23,24,1,Silva,Murillo,651.5532345639945
+C,22,21,23,24,2,"Gabriel, Szoboszlai","Van Hecke, B.Fernandes",654.9097259120372
+C,22,21,23,24,2,"Szoboszlai, Haaland","Isak, B.Fernandes",651.9048094665372
+C,22,21,23,24,2,"O'Nien, Silva","Van Hecke, Murillo",651.6623052849377
+D3,22,21,23,24,3,"Gabriel, Szoboszlai, Silva","O'Shea, B.Fernandes, Murillo",649.7643554172059
+D3,22,21,23,24,3,"Gabriel, Justin, Szoboszlai","van Ewijk, B.Fernandes, Murillo",650.9639964537015
+D3,22,21,20,24,3,"Gabriel, Justin, Szoboszlai","O'Shea, Muharemović, B.Fernandes",650.9684158166131
+D3,22,21,20,24,3,"Gabriel, Calvert-Lewin, Szoboszlai","N.Jackson, Davis, B.Fernandes",650.8501302140057
+D4,22,21,23,24,4,"Gabriel, Calvert-Lewin, Szoboszlai, Silva","N.Jackson, Branthwaite, Davis, B.Fernandes",645.6802908520683
+D4,22,21,20,24,4,"Gabriel, Ødegaard, Justin, Calvert-Lewin","Van Hecke, N.Jackson, Davis, B.Fernandes",647.7972730410393
+D4,22,21,20,24,4,"Gabriel, Barry, Szoboszlai, O'Nien","N.Jackson, Diop, O'Shea, B.Fernandes",647.7729768877264
+A,23,21,22,24,0,,,651.8387028664433
+B,23,21,28,24,1,Silva,Murillo,650.9087609380118
+B,23,21,22,24,1,O'Nien,Murillo,652.2115961135028
+B,23,21,22,24,1,Justin,Murillo,651.9861029317
+C,23,21,22,24,2,"Gabriel, Szoboszlai","Van Hecke, B.Fernandes",656.3821153905801
+C,23,21,22,24,2,"Szoboszlai, Haaland","Isak, B.Fernandes",652.4935434764321
+C,23,21,28,24,2,"Barry, Silva","N.Jackson, Murillo",651.8170900167156
+D3,23,21,22,24,3,"Gabriel, Justin, Szoboszlai","van Ewijk, B.Fernandes, Murillo",650.4004764038356
+D3,23,21,28,24,3,"Gabriel, Szoboszlai, Silva","O'Shea, B.Fernandes, Murillo",650.408715398255
+D3,23,21,22,24,3,"Gabriel, Calvert-Lewin, Szoboszlai","N.Jackson, Davis, B.Fernandes",650.1503746794164
+D4,23,21,22,24,4,"Gabriel, Barry, Szoboszlai, O'Nien","N.Jackson, Diop, O'Shea, B.Fernandes",648.5059905578994
+D4,23,21,22,24,4,"Gabriel, Barry, Szoboszlai, O'Nien","N.Jackson, van Ewijk, O'Shea, B.Fernandes",647.5087573163876
+D4,23,21,28,24,4,"Gabriel, Calvert-Lewin, Szoboszlai, Silva","N.Jackson, Branthwaite, Davis, B.Fernandes",646.6922438401612
+A,24,21,22,26,0,,,650.9453028758779
+B,24,21,22,26,1,Silva,Murillo,651.4344539581798
+B,24,21,22,26,1,O'Nien,Murillo,651.0692890326636
+B,24,21,22,26,1,Barry,N.Jackson,651.1362941448263
+C,24,21,22,20,2,"Gabriel, Szoboszlai","Van Hecke, B.Fernandes",655.8491331114064
+C,24,21,22,20,2,"Szoboszlai, Haaland","Isak, B.Fernandes",653.8738632923155
+C,24,21,22,26,2,"Barry, Silva","N.Jackson, Murillo",651.8036265981764
+D3,24,21,22,20,3,"Gabriel, Justin, Szoboszlai","van Ewijk, B.Fernandes, Murillo",649.8649797736568
+D3,24,21,22,20,3,"Gabriel, Ødegaard, Calvert-Lewin","N.Jackson, Davis, B.Fernandes",650.9691567448406
+D3,24,21,22,20,3,"Gabriel, Szoboszlai, Silva","O'Shea, B.Fernandes, Murillo",651.6075794759086
+D3,24,21,22,20,3,"Gabriel, Calvert-Lewin, Szoboszlai","N.Jackson, Davis, B.Fernandes",650.4776109744362
+D4,24,21,22,20,4,"Gabriel, Barry, Szoboszlai, O'Nien","N.Jackson, Diop, O'Shea, B.Fernandes",648.4921019673973
+D4,24,21,22,20,4,"Gabriel, Barry, Szoboszlai, O'Nien","N.Jackson, van Ewijk, O'Shea, B.Fernandes",647.5352576436105
+D4,24,21,22,20,4,"Gabriel, Ødegaard, Justin, Calvert-Lewin","Van Hecke, N.Jackson, Davis, B.Fernandes",648.1225412933809
+A,25,21,22,24,0,,,652.1585812020979
+B,25,21,22,24,1,Silva,Murillo,653.9066296048727
+B,25,21,22,24,1,Calvert-Lewin,N.Jackson,652.396740296316
+B,25,21,22,24,1,O'Nien,Murillo,652.3099723611733
+C,25,21,22,24,2,"Gabriel, Szoboszlai","Van Hecke, B.Fernandes",658.8376158962759
+C,25,21,22,20,2,"Szoboszlai, Haaland","Isak, B.Fernandes",654.4103559906957
+C,25,21,22,24,2,"Ødegaard, Barry","N.Jackson, Dewsbury-Hall",653.232728422759
+D3,25,21,29,24,3,"Gabriel, Justin, Szoboszlai","van Ewijk, B.Fernandes, Murillo",653.048888950417
+D3,25,21,22,24,3,"Gabriel, Szoboszlai, Silva","O'Shea, B.Fernandes, Murillo",654.8562229283409
+D3,25,21,22,24,3,"Gabriel, Ødegaard, Calvert-Lewin","N.Jackson, Davis, B.Fernandes",653.2766758016228
+D3,25,21,22,24,3,"Gabriel, Calvert-Lewin, Szoboszlai","N.Jackson, Davis, B.Fernandes",653.8575212768386
+D4,25,21,22,24,4,"Gabriel, Barry, Szoboszlai, O'Nien","N.Jackson, Diop, O'Shea, B.Fernandes",650.9475848763263
+D4,25,21,29,24,4,"Gabriel, Barry, Szoboszlai, O'Nien","N.Jackson, van Ewijk, O'Shea, B.Fernandes",650.0674169316703
+D4,25,21,22,24,4,"Gabriel, Ødegaard, Justin, Calvert-Lewin","Van Hecke, N.Jackson, Davis, B.Fernandes",649.8923811269705
+A,26,21,22,24,0,,,652.5239675808577
+B,26,21,22,24,1,Silva,Murillo,652.1252751749944
+B,26,21,22,24,1,Calvert-Lewin,N.Jackson,651.0984158056444
+B,26,21,22,24,1,Barry,N.Jackson,652.1248403658888
+C,26,21,22,24,2,"Gabriel, Szoboszlai","Van Hecke, B.Fernandes",658.7350687463313
+C,26,21,22,20,2,"Szoboszlai, Haaland","Isak, B.Fernandes",654.9663139445865
+C,26,21,22,24,2,"De Cuyper, Barry","Van Hecke, N.Jackson",652.6073064629854
+D3,26,21,29,24,3,"Gabriel, Justin, Szoboszlai","van Ewijk, B.Fernandes, Murillo",654.01064560384
+D3,26,21,22,24,3,"Gabriel, Szoboszlai, Silva","O'Shea, B.Fernandes, Murillo",654.5918589636453
+D3,26,21,22,24,3,"Gabriel, Ødegaard, Calvert-Lewin","N.Jackson, Davis, B.Fernandes",652.7958385148249
+D3,26,21,22,24,3,"Gabriel, Calvert-Lewin, Szoboszlai","N.Jackson, Davis, B.Fernandes",653.5216026573887
+D4,26,21,22,24,4,"Gabriel, Barry, Szoboszlai, O'Nien","N.Jackson, Diop, O'Shea, B.Fernandes",650.7131624733586
+D4,26,21,22,24,4,"Gabriel, Ødegaard, Justin, Calvert-Lewin","Van Hecke, N.Jackson, Davis, B.Fernandes",649.4115438401726
+D4,26,21,29,24,4,"Gabriel, Barry, Szoboszlai, O'Nien","N.Jackson, van Ewijk, O'Shea, B.Fernandes",649.819683310345
+A,27,21,22,24,0,,,651.070998232454
+B,27,21,22,24,1,Silva,Murillo,651.5524557395082
+B,27,21,22,24,1,Barry,N.Jackson,651.2947611020036
+B,27,21,22,24,1,O'Nien,Murillo,649.8543959628507
+C,27,21,22,24,2,"Gabriel, Szoboszlai","Van Hecke, B.Fernandes",657.8577079040178
+C,27,21,22,24,2,"De Cuyper, Barry","Van Hecke, N.Jackson",652.5586978504152
+C,27,21,22,24,2,"Ødegaard, Barry","N.Jackson, Dewsbury-Hall",650.5510468851355
+D3,27,21,29,24,3,"Gabriel, Justin, Szoboszlai","van Ewijk, B.Fernandes, Murillo",652.3022648915176
+D3,27,21,22,24,3,"Gabriel, Ødegaard, Calvert-Lewin","N.Jackson, Davis, B.Fernandes",652.4784652253745
+D3,27,21,22,24,3,"Gabriel, Szoboszlai, Silva","O'Shea, B.Fernandes, Murillo",652.7114900046699
+D3,27,21,22,24,3,"Gabriel, Calvert-Lewin, Szoboszlai","N.Jackson, Davis, B.Fernandes",652.2242192593108
+D4,27,21,22,24,4,"Gabriel, Ødegaard, Justin, Calvert-Lewin","Van Hecke, N.Jackson, Davis, B.Fernandes",647.9772399014732
+D4,27,21,22,24,4,"Gabriel, Barry, Szoboszlai, O'Nien","N.Jackson, Diop, O'Shea, B.Fernandes",649.4748022742988
+D4,27,21,29,24,4,"Gabriel, Barry, Szoboszlai, O'Nien","N.Jackson, van Ewijk, O'Shea, B.Fernandes",648.9741558456051
+A,28,21,22,24,0,,,651.3504525380556
+B,28,21,22,24,1,Silva,Murillo,651.4827771866151
+B,28,21,27,24,1,Barry,N.Jackson,651.6825954946428
+B,28,21,22,24,1,Calvert-Lewin,N.Jackson,650.1389304586457
+C,28,21,22,24,2,"Gabriel, Szoboszlai","Van Hecke, B.Fernandes",657.7167198276718
+C,28,21,22,24,2,"De Cuyper, Barry","Van Hecke, N.Jackson",652.4988932650444
+C,28,21,22,24,2,"Ødegaard, Barry","N.Jackson, Dewsbury-Hall",650.7964005346447
+D3,28,21,29,24,3,"Gabriel, Justin, Szoboszlai","van Ewijk, B.Fernandes, Murillo",652.7788822535051
+D3,28,21,22,24,3,"Gabriel, Ødegaard, Calvert-Lewin","N.Jackson, Davis, B.Fernandes",652.9580514827624
+D3,28,21,22,24,3,"Gabriel, Szoboszlai, Silva","O'Shea, B.Fernandes, Murillo",653.0952464695351
+D3,28,21,22,24,3,"Gabriel, Calvert-Lewin, Szoboszlai","N.Jackson, Davis, B.Fernandes",652.4731621048423
+D4,28,21,22,24,4,"Gabriel, Ødegaard, Justin, Calvert-Lewin","Van Hecke, N.Jackson, Davis, B.Fernandes",649.1471555062903
+D4,28,21,29,24,4,"Gabriel, Barry, Szoboszlai, O'Nien","N.Jackson, van Ewijk, O'Shea, B.Fernandes",648.5614503252463
+D4,28,21,22,24,4,"Gabriel, Barry, Szoboszlai, O'Nien","N.Jackson, Diop, O'Shea, B.Fernandes",649.4658880308613
+A,29,21,25,24,0,,,652.0445228999918
+B,29,21,22,24,1,Silva,Murillo,650.404274394366
+B,29,21,22,24,1,Barry,N.Jackson,651.7655391155638
+B,29,21,22,24,1,Calvert-Lewin,N.Jackson,649.112416151919
+C,29,21,22,24,2,"Gabriel, Szoboszlai","Van Hecke, B.Fernandes",658.004286975269
+C,29,21,22,24,2,"De Cuyper, Barry","Van Hecke, N.Jackson",653.338849346678
+C,29,21,22,24,2,"Ødegaard, Barry","N.Jackson, Dewsbury-Hall",650.9707188510611
+D3,29,21,22,24,3,"Gabriel, Justin, Szoboszlai","van Ewijk, B.Fernandes, Murillo",652.5557130401407
+D3,29,21,22,24,3,"Gabriel, Ødegaard, Calvert-Lewin","N.Jackson, Davis, B.Fernandes",651.540565228659
+D3,29,21,22,24,3,"Gabriel, Calvert-Lewin, Szoboszlai","N.Jackson, Davis, B.Fernandes",651.7787250700042
+D4,29,21,22,24,4,"Gabriel, Ødegaard, Justin, Calvert-Lewin","Van Hecke, N.Jackson, Davis, B.Fernandes",647.7930394338882
+D4,29,21,22,24,4,"Gabriel, Barry, Szoboszlai, O'Nien","N.Jackson, van Ewijk, O'Shea, B.Fernandes",648.5991125373084
+D4,29,21,22,24,4,"Gabriel, Barry, Szoboszlai, O'Nien","N.Jackson, Diop, O'Shea, B.Fernandes",649.1523362045879
