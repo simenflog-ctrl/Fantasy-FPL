@@ -156,7 +156,7 @@ node <companion> task --fresh --write --prompt-file samarbeid/gwNN/codex/oppdrag
 ```
 
 med `run_in_background: true`. Ny uke = ny tråd. Codex kjører motoren (`python samarbeid/motor/kjor.py samarbeid/gwNN`,
-ca. 15 min med skadesimulering, KJORETID_RUTINE) og kontrollerer resultatet i `codex/kontroll.md`: status og avvik i `motor/kontroll.json`,
+ca. 15 min med skadesimulering; med alle fire chipsene ca. 3,5 min pluss 70 s per alternativ) og kontrollerer resultatet i `codex/kontroll.md`: status og avvik i `motor/kontroll.json`,
 gjenregning av minst én plan fra `motor/planer.json` og `motor/spillerpoeng.csv`, toppspillernes nivå, kjøpsuniverset, og om søket
 har oversett åpenbare kandidater. Codex vurderer minst spare, 1 FT, 2+ FT, trekk, BB og FH før R19 (WC og TC fra R20), og tester
 egne alternativer med motoren (`kjor.kjor(uke, ut='samarbeid/gwNN/codex/<navn>', oppsett=...)` fra Python), ikke med egne

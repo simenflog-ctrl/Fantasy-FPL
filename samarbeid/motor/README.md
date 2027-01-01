@@ -13,7 +13,7 @@ export PATH=/Users/simenflogstad/opt/anaconda3/bin:$PATH PYTHONDONTWRITEBYTECODE
 python samarbeid/motor/kjor.py samarbeid/gwNN --frys         # én gang: frys repoets poengfiler i gwNN/motor/input/
 python samarbeid/motor/kjor.py samarbeid/gwNN --bare-poeng   # sekunder: minutter.csv og spillerpoeng.csv
 python samarbeid/motor/kjor.py samarbeid/gwNN                # alt: ca. 1 min + skadesimulering (200 verdener x 2 rater x 5 alternativer = ca. 7 min)
-                                                             # med WC og TC i ti runder: KJORETID
+                                                             # med WC og TC i ti runder: ca. 3,5 min + ca. 70 s per alternativ (15 min med ti)
 ```
 
 Krever `gwNN/data/` som i dag (med `element_summary/`, som ikke ligger i git) og `gwNN/motor/oppsett.json`.

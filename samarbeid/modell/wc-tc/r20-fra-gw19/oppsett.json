@@ -62,8 +62,20 @@
     249
    ],
    "inn": [
-    138
+    166
    ]
+  },
+  {
+   "navn": "Claude_Jackson_TC20",
+   "ut": [
+    249
+   ],
+   "inn": [
+    166
+   ],
+   "chips": {
+    "TC": 20
+   }
   }
  ],
  "ft_folsomhet": [

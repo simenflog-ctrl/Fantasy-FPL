@@ -47,7 +47,9 @@
     "D4",
     "A_FH20",
     "A_WC20",
-    "Claude_Jackson"
+    "C_uten_WC",
+    "Claude_Jackson",
+    "Claude_Jackson_TC20"
   ],
   "behold": [
     15
@@ -102,5 +104,5 @@
     "TC": 24
   },
   "status": "OK",
-  "sekunder": 765.1
+  "sekunder": 893.7
 }

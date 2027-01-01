@@ -52,9 +52,39 @@ TESTSEKSJON
 - **Codex' egne wildcardtall fra R9** (oktober, andre skript): tre av banene deres (WC i R9, R10 og R11) spilt på nytt gir samme total i begge
   poengsett (685,39 / 733,81, 680,15 / 732,58 og 672,89 / 726,30), samme bank og samme gratisbytter. Motorens egen bane fra Codex' tropp
   ligger innen to poeng. Med like rundevekter valgte motoren de samme 15 spillerne som Codex. Fast test: `test_gw09_wc.py`.
-- **R20-prøvekjøringen** er spilt på nytt bare fra filene, uten å importere motoren (`skript/kontroll_filer.py`): KONTROLLTALL.
+- **R20-prøvekjøringen** er spilt på nytt bare fra filene, uten å importere motoren (`skript/kontroll_filer.py`): KONTROLLTALL
 
-PROVESEKSJON
+## Prøvekjøring: R20 på gw19-dataene (`r20-fra-gw19/`)
+
+Troppen etter R19-byttet Rudoni → Szoboszlai, 2 gratisbytter, bank 1,9, alle fire chipsene i R20–R29, `fh_start` 21 (beste Free Hit-runde i
+en første kjøring med 25), `behold` 15, 200 skadeverdener ved 1 og 2 %. Dataene er fra 31. desember (R19 er ikke spilt), uten
+minuttoverstyringer. **Dette er en demonstrasjon av motoren, ikke et beslutningsgrunnlag for R20.**
+
+**Kjøretid: 894 s** med ti alternativer: 212 s uten skadesimuleringen (76 s før WC og TC regnes), og ca. 70 s per alternativ i den.
+
+| Plan (R20–R29, codex / repo_hybrid) | WC | R20 | Horisont | Blanding | Paret mot rull, 2 % nye fravær (blanding) |
+|---|---|---|---|---|---|
+| A: rull | 25 | 57,34 / 65,85 | 628,03 / 676,29 | 652,16 | – |
+| C: Gabriel, Szoboszlai → Van Hecke, B.Fernandes | 25 | 59,09 / 70,20 | 631,50 / 686,18 | **658,84** | +5,20 |
+| **A_WC20: Wildcard nå** (fem bytter) | 20 | 58,49 / 70,64 | 628,54 / 685,47 | 657,01 | +3,95 |
+| C_uten_WC: Wildcard spart til etter R29 | – | 59,09 / 70,20 | 629,43 / 684,11 | 656,77 | +2,81 |
+| A_FH20: Free Hit nå | 25 | 58,45 / 71,87 | 627,07 / 678,87 | 652,97 | +0,58 |
+
+Alle står på Free Hit i R21 (A_FH20 i R20), Bench Boost i R22 og Triple Captain i R24.
+
+| Chip | Nå (R20) mot «ikke brukt» | Beste senere runde mot «ikke brukt» |
+|---|---|---|
+| Wildcard | +0,2 | R25: +2,1 |
+| Free Hit | −2,1 | R21: +3,8 |
+| Bench Boost | +11,1 | R22: +12,6 |
+| Triple Captain | +7,5 (B.Fernandes, vise Haaland, i plan C) | R24: +7,6 (Haaland) |
+
+- **Wildcard er lite verdt her** fordi troppen alt ligger nær det modellen mener er best: den bytter bare fire til seks spillere, og koster det
+  ekstra gratisbyttet. I skadeverdenene er WC i R25 2,3–2,4 poeng bedre enn å spare den (SE 0,1), og WC nå 1,3–1,5 dårligere enn R25.
+  WC i R21–R24 kommer ut 0,4–1,9 under «ikke brukt»; bane for bane er det under ca. ett poeng per runde, altså støy.
+- **Triple Captain og Bench Boost** gir nesten det samme i alle rundene. Uten doble runder er det lite å tape på å vente.
+- **Horisont til R38** (`r20-til-r38/`, ni WC-runder, fire FH-runder, uten skadesimulering, 310 s): WC nå −0,8 til −1,0 mot «ikke brukt»,
+  beste runde R26 med +3,6 til +4,7. Bildet henger altså ikke på at horisonten er kort.
 
 ## Kjente begrensninger
 
