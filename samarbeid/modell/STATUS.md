@@ -200,7 +200,9 @@ rutinen for R12 og ikke krever en ny søkealgoritme først. Derfor i tre trinn:
    **Wildcard og Triple Captain: bygget 1. januar 2027** på grenen `wc-tc-r20`, til R20 (nytt chipsett). Rapport med tester,
    kontroll mot Codex' wildcardtall fra gw09 og prøvekjøring av R20: `wc-tc/rapport.md`. `ny_tropp(fh=False)`, wildcard-grenen fra
    gw09/gw10 som aldri var brukt, ga en tropp 3,1 poeng dårligere enn heltallsforslagene for WC i R20; den er erstattet av `wc_tropp`.
-   CODEXSTATUS
+   **Codex har ikke kontrollert det:** `gpt-6-astra` ble avvist 1. januar kl. 17:26 (tredje gang siden R19). Oppdraget ligger klart i
+   `codex/oppdrag-wc-tc.md`. Claudes egen kontroll er et uavhengig regnskap etter FPL-reglene (`tester/fasit_bane.py`), Codex' tall fra
+   gw09 og 16 mutasjonstester. Gi ikke Codex beskjed om at motorkoden er kontrollert før det oppdraget er gjort.
 5. Når den første dobbeltrunden er annonsert: minutter per kamp i overstyringsfilen (i dag like for begge kampene).
 6. **Motorpunktene fra R13** (`gw13/oppgaver.md`), 1. desember på samme gren, se `motorpunkter-r13.md`: Ødegaard-regelen i senere
    bytter er løst med valgfri `behold` i oppsettet (uten den er tallene som før; 4 tester). Lagstyrken med foreløpige kamper og

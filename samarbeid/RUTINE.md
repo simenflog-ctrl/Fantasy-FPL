@@ -97,7 +97,8 @@ Claude skriver hvert oppdrag (1, 2 og 3) slik:
   Ukens korte filer fra Claude (`claude/forutsetninger.md`, `claude/forslag.md`, `claude/kritikk.md`) kan Codex lese hele.
 - **`<budget>`-blokk** med reglene Codex selv skal følge:
   - Ikke les motorkoden (`samarbeid/motor/*.py`): den er uendret siden commit `<hash>` (oppgi `git log -1 --format=%h -- samarbeid/motor`)
-    og er kontrollert. Utdatafilene er beskrevet i `sed -n '/^## Utdata/,/^## Slik leses/p' samarbeid/motor/README.md`. Les kode bare når en kjøring feiler
+    og er kontrollert (Wildcard og Triple Captain fra 1. jan 2027 er foreløpig bare kontrollert av Claude; si det i oppdraget til Codex
+    har gjort `samarbeid/modell/codex/oppdrag-wc-tc.md`). Utdatafilene er beskrevet i `sed -n '/^## Utdata/,/^## Slik leses/p' samarbeid/motor/README.md`. Les kode bare når en kjøring feiler
     eller et tall ikke stemmer, og da bare den aktuelle funksjonen (`rg -n` og `sed -n`, høyst ca. 80 linjer).
   - Ikke `cat` hele CSV-, JSON- eller MD-filer over ca. 60 linjer. Bruk `head -1` for kolonnene og et lite Python-utdrag som skriver
     bare radene og kolonnene som trengs (for eksempel de ti beste, sortert). Hvert kall bør gi under ca. 8 000 tegn.

@@ -40,7 +40,7 @@ TESTSEKSJON
 - **Uavhengig fasit:** `tester/fasit_bane.py` spiller en plan runde for runde etter FPL-reglene uten felles kode med motoren: lovlig tropp,
   priser, bank, gratisbytter, trekk, chips og poeng med alle utfall av hvem som spiller. Brukt på WC nå og senere sammen med FH, BB og TC.
 - **Kalenderen** er kontrollert mot alle 350 lovlige kombinasjoner i den syntetiske ligaen, for alle krav på én og to chips.
-- **Mutasjonstester** (`skript/mutasjoner.py`): 16 bevisste feil, MUTASJONSTALL.
+- **Mutasjonstester** (`skript/mutasjoner.py`): 16 bevisste feil, alle fanget (`mutasjoner.log`).
 - **Kanttilfeller** (`skript/kant.py`): siste runde i vinduet, to runder igjen, bare WC nå, to chips med samme eneste runde,
   `felles_chip` med null, egne chipdatoer. Alle stemmer med regnskapet.
 
