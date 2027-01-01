@@ -8,7 +8,7 @@ R11 og R12 ble regnet på gammel måte fra `main`, R11 med motoren som prøvekj�
 **1. desember:** Free Hit i inneværende runde er bygget på grenen `claude/xenodochial-swartz-6de304` (punkt 4 under; rapport
 `fh-naa/rapport.md`). **Flettet til `main` 8. desember** (Simens ja 4. des, etter R14-fristen; 88 av 88 tester med `--langsom`).
 **1. januar 2027:** Wildcard og Triple Captain er bygget på grenen `wc-tc-r20` (punkt 4 under; rapport `wc-tc/rapport.md`, framdrift
-`wc-tc/framdrift.md`). **Ikke flettet til `main`**: venter på Simens ja, som trengs før ukeanalysen for R20 starter mandag 4. januar 07:40.
+`wc-tc/framdrift.md`). **Flettet til `main` 1. januar** (2a59102, Simens ja samme dag; 151 av 151 tester på `main` med `--langsom`). Ikke kontrollert av Codex.
 
 ## Ukemotoren (`samarbeid/motor/`)
 
@@ -22,7 +22,7 @@ Plan og forhåndsregistrering: `plan-v2.md`. Bruksanvisning: `samarbeid/motor/RE
 | `lag.py` | Eksakte autobytter, kaptein/vise, valg av ellever. | bestått |
 | `motor.py` | Byttesøk, byttepolitikk, Free Hit, eierbane, rutenett BB × FH, kapteintabell, felles chipdatoer. | bestått |
 | `motor.py`, `skadesim.py`, `kjor.py` | Free Hit i inneværende runde (`A_FH<runde>`), chipdatoer per alternativ (1. des, flettet 8. des). | bestått |
-| `motor.py`, `chips.py`, `skadesim.py`, `kjor.py` | Wildcard nå (`A_WC<runde>`) og senere, Triple Captain, kalender for alle fire chipsene med «ikke brukt» som eget alternativ (1. jan, gren `wc-tc-r20`). | bestått |
+| `motor.py`, `chips.py`, `skadesim.py`, `kjor.py` | Wildcard nå (`A_WC<runde>`) og senere, Triple Captain, kalender for alle fire chipsene med «ikke brukt» som eget alternativ (1. jan, flettet samme dag). | bestått |
 | `skadesim.py` | Paret skadesimulering. | bestått |
 | `kjor.py` | Kommandolinje som skriver alle utdatafiler. | bestått |
 | `historikk.py` | Historisk måling av poengsettene. | kjørt, se under |
@@ -217,13 +217,13 @@ cd <repo>   # main (motoren ble flettet 27. november)
 export PATH=/Users/simenflogstad/opt/anaconda3/bin:$PATH PYTHONDONTWRITEBYTECODE=1
 # gw10-fasiten trenger rådata som ikke ligger i git:
 cp -R /Users/simenflogstad/Documents/GitHub/Fantasy-FPL/samarbeid/gw10/data/element_summary samarbeid/gw10/data/
-(cd samarbeid/motor && python -m pytest tester -q -p no:cacheprovider)     # 86 bestått, 2 hoppet over på main (siden 8. des);
-                                                                           # 147 og 4 på grenen wc-tc-r20 (1. jan)
+(cd samarbeid/motor && python -m pytest tester -q -p no:cacheprovider)     # 147 bestått, 4 hoppet over på main (siden 1. jan);
+                                                                           # med --langsom: 151 bestått
 ```
 
 Motoren er godkjent (punkt 1) og flettet (punkt 3). Free Hit nå og `behold` (punkt 4 og 6) er flettet
-8. desember. Wildcard og Triple Captain ligger ferdig på grenen `wc-tc-r20` og venter på Simens ja til fletting. Testene for dem
-trenger også `samarbeid/gw09/data/element_summary/` (kopieres som gw10 over). Neste steg etter fletting står i `wc-tc/rapport.md`.
+8. desember. Wildcard og Triple Captain er flettet 1. januar. Testene for dem
+trenger også `samarbeid/gw09/data/element_summary/` (kopieres som gw10 over). Gjenstår: Codex' kontroll (`codex/oppdrag-wc-tc.md`).
 Oppsettet for en ny uke er forrige ukes `motor/oppsett.json`, første gang `samarbeid/gw11/motor/oppsett.json` (kopier og endre
 runde, gratisbytter, bank, chips og `fh_start`; BB ble brukt i R11, så `"BB": []` ut R19; chiprundene må ligge i horisonten),
 og overstyringene skrives i `gwNN/claude/minutter_overstyring.csv`.

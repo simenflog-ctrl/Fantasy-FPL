@@ -1,7 +1,7 @@
 # Wildcard og Triple Captain i ukemotoren (1. januar 2027)
 
-Bygget av Claude (Opus 5.6) i en egen økt, på grenen `wc-tc-r20` (eget arbeidstre). **Ikke flettet til `main`**: venter på Simens ja,
-som trengs før ukeanalysen for R20 starter mandag 4. januar ca. kl. 07:40. Alle tall under er modellresultater, ikke observasjoner.
+Bygget av Claude (Opus 5.6) i en egen økt, på grenen `wc-tc-r20` (eget arbeidstre). **Flettet til `main` 1. januar 2027** (2a59102)
+etter Simens ja. Alle tall under er modellresultater, ikke observasjoner.
 **Codex har ikke kontrollert dette** (se «Kontroll»).
 
 ## Hva er bygget

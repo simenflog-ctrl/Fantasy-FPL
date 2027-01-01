@@ -1,7 +1,7 @@
 # Framdrift: Wildcard og Triple Captain i ukemotoren
 
-Oppdatert fredag 1. januar 2027 kl. 18:10 norsk tid. Gren `wc-tc-r20`. **Ferdig bygget og testet; venter på Simens ja til fletting**, som
-trengs før mandag 4. januar kl. 07:30. Ingenting er flettet til `main`.
+Oppdatert fredag 1. januar 2027 kl. 18:10 norsk tid. Gren `wc-tc-r20`. **Ferdig bygget og testet.**
+Flettet til `main` samme kveld (2a59102) etter Simens ja; 151 av 151 tester på `main`.
 
 | Hva | Resultat |
 |---|---|
@@ -15,6 +15,6 @@ trengs før mandag 4. januar kl. 07:30. Ingenting er flettet til `main`.
 
 ## Neste steg
 
-1. Simens ja, deretter fletting i hovedmappen (kommandoene står nederst i `rapport.md`).
+1. Fletting: gjort 1. januar.
 2. Send `samarbeid/modell/codex/oppdrag-wc-tc.md` til Codex når modellen virker igjen. Finner Codex feil før R20-fristen, gjelder regelen i
    `RUTINE.md`: motoren rettes ikke midt i en runde.
