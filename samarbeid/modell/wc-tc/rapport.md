@@ -49,8 +49,8 @@ samme resultat: R20 uten WC og TC gikk fra 85 til 60 sekunder.
 ## Kontroll
 
 - **Codex:** oppdraget ligger i `samarbeid/modell/codex/oppdrag-wc-tc.md`. Sendt 1. januar kl. 17:26; `gpt-6-astra` ble avvist («not supported
-  when using Codex with a ChatGPT account», logg `oppdrag-wc-tc.utdata.txt`). Modellen er ikke byttet. Oppdraget kan sendes uendret når
-  modellen virker.
+  when using Codex with a ChatGPT account», logg `oppdrag-wc-tc.utdata.txt`). Modellen er ikke byttet. Oppdraget er siden
+  oppdatert til sluttkjøringen og kan sendes som det står når modellen virker.
 - **Codex' egne wildcardtall fra R9** (oktober, andre skript): tre av banene deres (WC i R9, R10 og R11) spilt på nytt gir samme total i begge
   poengsett (685,39 / 733,81, 680,15 / 732,58 og 672,89 / 726,30), samme bank og samme gratisbytter. Motorens egen bane fra Codex' tropp
   ligger innen to poeng. Med like rundevekter valgte motoren de samme 15 spillerne som Codex. Fast test: `test_gw09_wc.py`.
@@ -93,7 +93,7 @@ Alle står på Free Hit i R21 (A_FH20 i R20), Bench Boost i R22 og Triple Captai
 
 1. **En spart chip har ingen verdi i tallene.** `gevinst_*` i `chipvalg.csv` er det chipen må være verdt etter horisonten. Motoren gjør ikke
    det skjønnet, og doble runder er ikke annonsert.
-2. **Sene Wildcards får kreditt for færre runder.** Kjøringen til R38 under viser hvordan det kan sjekkes.
+2. **Sene Wildcards får kreditt for færre runder.** Kjøringen til R38 over viser hvordan det kan sjekkes.
 3. **Støy på ca. to poeng** i Wildcard-sammenligninger, fra byggeren og byttepolitikken. En Wildcard kan derfor komme ut litt under null.
 4. Wildcard-troppen bygges uten hensyn til Bench Boost og Triple Captain. En tropp for Bench Boost uken etter må prøves som eget alternativ.
 5. Chipdatoene er låst i skadesimuleringen.
