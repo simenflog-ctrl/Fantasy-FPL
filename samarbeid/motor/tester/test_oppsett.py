@@ -31,8 +31,8 @@ def test_gyldig_oppsett_godtas():
 
 
 @pytest.mark.parametrize('o, tekst', [
-    (med(chips={'BB': [12], 'FH': [13], 'WC': [14]}), 'støttes ikke'),
-    (med(chips={'BB': [12], 'FH': [13], 'TC': [12]}), 'støttes ikke'),
+    # Wildcard (WC) og Triple Captain (TC) er lovlige fra 1. januar 2027 (test_chips.py); andre navn er det ikke.
+    (med(chips={'BB': [12], 'FH': [13], 'AM': [14]}), 'støttes ikke'),
     (med(horisont_til=20), 'horisont_til'),
     (med(horisont_til=9), 'horisont_til'),
     (med(felles_chip={'BB': 13, 'FH': 13}), 'samme runde'),
