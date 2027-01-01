@@ -429,6 +429,7 @@ class Motor:
         tilgjengelige, blir med (behold=() slår det av). Malene, ikke nabosøket, bærer kvaliteten
         (samarbeid/modell/wc-tc/rapport.md).
         """
+        self.lag_wc_maler()
         pred = self.wc_maal(pred, g)
         cols = [t for t in range(g - self.g0, self.H) if self.FH is None or t != self.FH - self.g0]
         tcols = np.array(cols)
@@ -595,8 +596,6 @@ class Motor:
         if wc == g0:
             assert ft0 >= 1, ('Wildcard i inneværende runde med 0 gratisbytter er ikke definert (0 betyr at byttene alt er '
                               'gjort i runden)')
-        elif wc is not None:
-            self.lag_wc_maler()
         self.FH = fh
         mats = self.M if arrays is None else arrays
         blend = self.bland(mats)
