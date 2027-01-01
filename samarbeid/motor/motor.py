@@ -13,6 +13,13 @@ Begreper:
   Free Hit nå  : Free Hit i inneværende runde (bygget 1. des 2026). Eget lag for runden, deretter tilbake til dagens
                  tropp. Byttene i runden blir en del av Free Hit-laget, så bare planen uten faste bytter nå kan bruke
                  den; den heter `FH_NAA` (f.eks. «A_FH14») i tabellene der alternativene sammenlignes.
+  Wildcard     : varig ny tropp i én runde, uten trekk (bygget 1. jan 2027). Gratisbyttene står uendret gjennom runden.
+                 I inneværende runde er WC-troppen banens `initial` (planen `WC_NAA`, f.eks. «A_WC20»); senere i horisonten
+                 bygger `wc_tropp` den inne i banen. Byttepolitikken før runden ser bare fram til den.
+  Triple Captain: kapteinen teller tre ganger i én runde. Påvirker verken eierskap eller bytter, så én bane gir
+                 gevinsten for alle TC-runder (`trippel`), slik den gir totalen for alle BB-runder.
+  Uten wc_runder og tc_runder er alle tall de samme som før 1. januar 2027. Valg av chipdatoer på tvers av alle fire
+  chipsene ligger i chips.py.
 """
 import tempfile
 from collections import Counter
@@ -25,6 +32,11 @@ from uke import heltall, vindu_slutt
 
 SETT = ['codex', 'repo_hybrid']
 INGEN = -1          # «ingen Bench Boost-kolonne» i funksjonene som tar en BB-kolonne
+BLOKK = {1: (0, 2), 2: (2, 7), 3: (7, 12), 4: (12, 15)}     # plassene i troppen per posisjon, se lag.py
+CHIPNAVN = {'WC': 'Wildcard', 'FH': 'Free Hit', 'BB': 'Bench Boost', 'TC': 'Triple Captain'}
+# Benkevekter (keeper, utespiller) i heltallsmalene for Wildcard: omtrent hvor ofte en benkespiller teller. De lager bare
+# forslag; troppen velges med eksakte autobytter.
+WC_BENK = [(.03, .08), (.05, .15)]
 
 
 def per_navn(v, navn):
@@ -33,7 +45,8 @@ def per_navn(v, navn):
 
 
 class Motor:
-    def __init__(self, u, pr, ft=2, vekt=.5, bb_runder=None, fh_runder=None, fh_start=None, tmp=None, behold=None):
+    def __init__(self, u, pr, ft=2, vekt=.5, bb_runder=None, fh_runder=None, fh_start=None, tmp=None, behold=None,
+                 wc_runder=None, tc_runder=None):
         """u: Uke. pr: resultat fra poeng.prognose. ft: gratisbytter nå.
 
         bb_runder / fh_runder: runder der chipen lovlig kan brukes (tom liste = ikke tilgjengelig), alle i horisonten.
@@ -43,7 +56,9 @@ class Motor:
                   Aldri inneværende runde: kandidatene har bytter nå. Standard: første tilgjengelige runde etter den.
         behold: spiller-ID-er byttepolitikken ikke selger i senere runder så lenge de er tilgjengelige (Ødegaard-regelen,
                 motorpunkt 3 fra R13). Søket og Claudes alternativer kan selge dem nå. Standard: ingen, og da er tallene
-                de samme som før.
+                de samme som før. Et Wildcard senere i horisonten beholder dem også.
+        wc_runder / tc_runder: runder der Wildcard og Triple Captain lovlig kan brukes, alle i horisonten. Standard: ingen
+                (i motsetning til BB og FH), slik at eldre kall gir de samme tallene.
         """
         # Samme grenser som kjor.kontroller_oppsett, slik at direkte bruk av Motor heller ikke regner stille på
         # ugyldige verdier (Codex' kontroll 21. nov, F1, F2 og F7).
@@ -63,11 +78,13 @@ class Motor:
         self.UI_NAA = getattr(pr, 'UI_naa', pr.UI)
         self.ft = heltall(ft)
         # En oppgitt chiprunde utenfor horisonten ble før filtrert bort uten melding (Codex' kontroll 23. nov, F7).
-        for navn, runder in (('BB', bb_runder), ('FH', fh_runder)):
+        for navn, runder in (('BB', bb_runder), ('FH', fh_runder), ('WC', wc_runder), ('TC', tc_runder)):
             utenfor = sorted(set(g for g in (runder or []) if g not in u.GWS))
             assert not utenfor, '%s-runde %s ligger utenfor horisonten %d-%d' % (navn, utenfor, u.g0, u.slutt)
         self.bb_runder = list(u.GWS) if bb_runder is None else list(bb_runder)
         self.fh_runder = list(u.GWS[1:]) if fh_runder is None else list(fh_runder)
+        self.wc_runder = sorted(wc_runder or [])
+        self.tc_runder = sorted(tc_runder or [])
         senere = [g for g in self.fh_runder if g != u.g0]
         self.fh_start = fh_start if fh_start is not None else (senere[0] if senere else None)
         assert self.fh_start is None or self.fh_start in self.fh_runder, \
@@ -76,9 +93,12 @@ class Motor:
                                        'nå, og de kan ikke ha Free Hit nå' % u.g0)
         # Free Hit nå: egen plan uten faste bytter nå, med dette navnet i tabellene (None = ikke tilgjengelig).
         self.FH_NAA = 'A_FH%d' % u.g0 if u.g0 in self.fh_runder else None
+        # Wildcard nå: egen plan der rundens bytter er frie (None = ikke tilgjengelig).
+        self.WC_NAA = 'A_WC%d' % u.g0 if u.g0 in self.wc_runder else None
         self.FH = None
         self.TEMPLATES = []
         self.MALER_NAA = []
+        self.WC_MALER = {}
         self.tmp = tmp or tempfile.gettempdir()
         ukjent = [p for p in (behold or []) if heltall(p) is None or heltall(p) not in u.ix]
         assert not ukjent, 'behold: ukjente spiller-ID-er %s' % ukjent
@@ -97,6 +117,12 @@ class Motor:
         assert len(s) == len(set(s)) == 15
         assert [int(sum(self.POS[s] == k)) for k in range(1, 5)] == [2, 5, 5, 3]
         assert max(Counter(self.TEAM[s]).values()) <= 3
+
+    def maske(self, s):
+        """Boolsk oppslag over alle spillere: sann for dem i troppen s."""
+        m = np.zeros(self.N, dtype=bool)
+        m[s] = True
+        return m
 
     def uten_bytter(self, s):
         """Sann når troppen s er dagens tropp (ingen faste bytter nå)."""
@@ -170,20 +196,27 @@ class Motor:
         return result
 
     def neighbors(self, s, ps, sv, liquid):
-        """Alle lovlige tropper som er ett bytte unna s, med kjøp fra ps (liste per posisjon)."""
+        """Alle lovlige tropper som er ett bytte unna s, med kjøp fra ps (liste per posisjon).
+
+        s må være sortert som `ordered` gir. Et bytte endrer bare blokken til én posisjon, så det holder å sortere den.
+        Samme tropper i samme rekkefølge som før 1. januar 2027, bare raskere (`test_neighbors_som_foer`).
+        """
         POS, TEAM = self.POS, self.TEAM
         ss = []
         clubs = np.bincount(TEAM[s], minlength=int(TEAM.max()) + 1)
         spent = sv[s].sum()
+        eid = self.maske(s)
         for slot, out in enumerate(s):
             inc = ps[POS[out] - 1]
-            inc = inc[~np.isin(inc, s)]
+            inc = inc[~eid[inc]]
             inc = inc[(spent - sv[out] + sv[inc] <= liquid) & (clubs[TEAM[inc]] - (TEAM[inc] == TEAM[out]) < 3)]
-            for p in inc:
-                new = s.copy()
-                new[slot] = p
-                ss.append(self.ordered(new))
-        return np.array(ss, dtype=np.int64) if ss else np.empty((0, 15), dtype=np.int64)
+            if len(inc):
+                nye = np.repeat(s[None, :], len(inc), axis=0)
+                nye[:, slot] = inc
+                a, b = BLOKK[POS[out]]
+                nye[:, a:b] = np.sort(nye[:, a:b], axis=1)
+                ss.append(nye)
+        return np.concatenate(ss) if ss else np.empty((0, 15), dtype=np.int64)
 
     def transact(self, s, new, sv, cash):
         """Gjennomfør byttene fra s til new. Returnerer (ny tropp, nye salgsverdier, ny bank)."""
@@ -221,17 +254,13 @@ class Motor:
             ap = self.approx(nn, pred, pp, cols)
             first = np.argsort(-ap)[:3]
             # Par der det første byttet finansierer det andre.
+            ny = ~self.maske(s)
             if n < ft:
-                extra = []
-                for j in first:
-                    for q in self.neighbors(nn[j], ps, sv, liquid):
-                        if len(set(q) - set(s)) == 2:
-                            extra.append(q)
-                if extra:
-                    nn = np.concatenate([nn, np.array(extra)])
+                extra = [q[ny[q].sum(axis=1) == 2] for q in (self.neighbors(nn[j], ps, sv, liquid) for j in first)]
+                nn = np.concatenate([nn] + extra)
             nn = self.beholder(np.unique(nn, axis=0), vern)
             ap = self.approx(nn, pred, pp, cols)
-            counts = np.array([len(set(q) - set(s)) for q in nn])
+            counts = ny[nn].sum(axis=1)
             valid = counts <= ft - n + 1
             nn = nn[valid]
             ap = ap[valid]
@@ -263,19 +292,18 @@ class Motor:
         """Troppene i nn som har med alle spillerne i vern (uendret når vern er tom)."""
         return nn[np.isin(nn, vern).sum(axis=1) == len(vern)] if vern and len(nn) else nn
 
-    def ny_tropp(self, g, s, sv, cash, pred, pp, avail, fh=False, ban=None, keep=None):
-        """Bygg en helt ny tropp i runde g. fh=True: Free Hit (bare runde g teller). (gw10: `renew`)
+    def fh_tropp(self, g, s, sv, cash, pred, pp, avail):
+        """Free Hit-laget i runde g: et helt nytt lag der bare runde g teller. (gw10: `renew` med fh=True)
 
-        fh=False er wildcard-grenen fra gw09/gw10. Den er flyttet, men ikke brukt eller testet ennå.
-        Free Hit nå (fh=True i inneværende runde) kjøper fra UI_NAA, som ser på spilletiden i inneværende runde, og en
-        spiller fra en annen rundes mal som ikke er i det universet, byttes ut som en utilgjengelig (Codex' kontroll, F2).
+        Free Hit nå (inneværende runde) kjøper fra UI_NAA, som ser på spilletiden i inneværende runde, og en spiller fra en
+        annen rundes mal som ikke er i det universet, byttes ut som en utilgjengelig (Codex' kontroll, F2).
+        Wildcard-grenen av `renew` ble aldri brukt i motoren og er erstattet av `wc_tropp` (1. jan 2027).
         """
-        naa = fh and g == self.g0
-        g0, POS, TEAM = self.g0, self.POS, self.TEAM
+        naa = g == self.g0
+        POS, TEAM = self.POS, self.TEAM
         UI = self.UI_NAA if naa else self.UI
         kan = set(int(z) for z in UI)
-        cols = list(range(g - g0, self.H)) if not fh else [g - g0]
-        cols = [t for t in cols if fh or self.FH is None or t != self.FH - g0]
+        cols = [g - self.g0]
         ps = self.pools(pred, cols, avail, UI)
         liquid = int(cash + sv[s].sum())
         seeds = []
@@ -285,11 +313,11 @@ class Motor:
             used = set(cur)
             clubs = Counter(TEAM[cur])
             for slot, i in enumerate(cur):
-                if ((avail[i] and (not naa or i in kan)) or i in s) and i != ban:
+                if (avail[i] and (not naa or i in kan)) or i in s:
                     continue
                 used.remove(i)
                 clubs[TEAM[i]] -= 1
-                cand = [int(z) for z in UI if avail[z] and POS[z] == POS[i] and z not in used and z != ban and clubs[TEAM[z]] < 3]
+                cand = [int(z) for z in UI if avail[z] and POS[z] == POS[i] and z not in used and clubs[TEAM[z]] < 3]
                 if not cand:
                     return None
                 z = min(cand, key=lambda j: (sv[j], j))
@@ -302,14 +330,14 @@ class Motor:
             return a
 
         # Malene for inneværende runde brukes bare der, så Free Hit senere får de samme frøene som før 1. desember.
-        for q in [s] + self.TEMPLATES + (self.MALER_NAA if g == g0 else []):
+        for q in [s] + self.TEMPLATES + (self.MALER_NAA if naa else []):
             a = repair(q)
             if a is not None:
                 seeds.append(a)
         cheap = []
         clubs = Counter()
         for k, n in [(1, 2), (2, 5), (3, 5), (4, 3)]:
-            for i in sorted([int(z) for z in UI if POS[z] == k and avail[z] and z != ban], key=lambda z: (sv[z], z)):
+            for i in sorted([int(z) for z in UI if POS[z] == k and avail[z]], key=lambda z: (sv[z], z)):
                 if clubs[TEAM[i]] < 3:
                     cheap.append(i)
                     clubs[TEAM[i]] += 1
@@ -317,8 +345,6 @@ class Motor:
                         break
         if len(cheap) == 15 and sv[cheap].sum() <= liquid:
             seeds.append(self.ordered(cheap))
-        if keep is not None:
-            seeds = [a for a in seeds if keep in a]
         assert seeds
         ss = np.unique(np.array(seeds), axis=0)
         ap = self.approx(ss, pred, pp, cols)
@@ -328,10 +354,6 @@ class Motor:
         value = vv.max()
         for _ in range(3):
             nn = self.neighbors(best, ps, sv, liquid)
-            if ban is not None:
-                nn = nn[~np.any(nn == ban, axis=1)]
-            if keep is not None:
-                nn = nn[np.any(nn == keep, axis=1)]
             if not len(nn):
                 break
             ap = self.approx(nn, pred, pp, cols)
@@ -344,15 +366,103 @@ class Motor:
             value = vv[j]
         self.legal(best)
         assert all(avail[i] or i in s for i in best)
-        if ban is not None:
-            assert ban not in best
         return self.ordered(best)
 
-    def heltallsforslag(self, runder, nmoves=None, model=2, bb=None, univers=None):
+    def tilpass(self, mal, s, sv, liquid, verdi, avail):
+        """Gjør en Wildcard-mal lovlig i tilstanden banen er i: erstatt spillere som er ute og ikke eies, og bytt deretter ned
+        til kostnaden er innenfor `liquid`. verdi: forventet sum per spiller over rundene som teller. None hvis det ikke går.
+
+        Malene er laget med dagens salgsverdier og uten fravær. Er en spiller solgt siden, koster han nåpris, så en mal kan
+        bli noen tideler for dyr.
+        """
+        POS, TEAM = self.POS, self.TEAM
+        cur = np.array(mal, dtype=np.int64)
+
+        def valg(slot):
+            """Lovlige erstattere for plassen (samme posisjon, klubbgrensen, tilgjengelig, ikke alt i laget)."""
+            andre = np.delete(cur, slot)
+            klubber = np.bincount(TEAM[andre], minlength=int(TEAM.max()) + 1)
+            c = self.UI[(POS[self.UI] == POS[cur[slot]]) & avail[self.UI]]
+            return c[~self.maske(cur)[c] & (klubber[TEAM[c]] < 3)]
+
+        for slot in range(15):
+            if avail[cur[slot]] or cur[slot] in s:
+                continue
+            c = valg(slot)
+            if not len(c):
+                return None
+            raad = c[sv[c] <= liquid - (sv[cur].sum() - sv[cur[slot]])]
+            cur[slot] = raad[np.argmax(verdi[raad])] if len(raad) else c[np.argmin(sv[c])]
+        for _ in range(15):
+            over = sv[cur].sum() - liquid
+            if over <= 0:
+                return self.ordered(cur)
+            best = None
+            for slot in range(15):
+                c = valg(slot)
+                c = c[sv[c] < sv[cur[slot]]]
+                for z in c:
+                    spart = min(over, sv[cur[slot]] - sv[z])      # først dem som dekker hele overskridelsen, så minst tap
+                    rang = (-spart, verdi[cur[slot]] - verdi[z], int(z))
+                    if best is None or rang < best[0]:
+                        best = (rang, slot, z)
+            if best is None:
+                return None
+            cur[best[1]] = best[2]
+        return None
+
+    def wc_tropp(self, g, s, sv, cash, pred, pp, avail, behold=None):
+        """Wildcard-troppen i runde g: de 15 som gir flest poeng fra runde g og ut horisonten (uten Free Hit-runden) hvis de
+        blir stående, kjøpt for salgsverdi + bank. Byttepolitikken bytter videre etterpå.
+
+        Frøene er troppen s og heltallsmalene for runden (`lag_wc_maler`), tilpasset fravær og budsjett. Den beste etter
+        eksakte autobytter forbedres med ett og to bytter så lenge det hjelper. Spillere i `behold` som eies og er
+        tilgjengelige, blir med (behold=() slår det av). Malene, ikke nabosøket, bærer kvaliteten
+        (samarbeid/modell/wc-tc/rapport.md).
+        """
+        cols = [t for t in range(g - self.g0, self.H) if self.FH is None or t != self.FH - self.g0]
+        tcols = np.array(cols)
+        ps = self.pools(pred, cols, avail)
+        liquid = int(cash + sv[s].sum())
+        vern = [i for i in (self.BEHOLD if behold is None else behold) if i in s and avail[i]]
+        verdi = pred[:, cols].sum(axis=1)
+
+        def eksakt(ss):
+            return obj_batch(ss, pred, pp, tcols, INGEN, self.POS, LUT, PERMS)
+
+        maler = [self.tilpass(q, s, sv, liquid, verdi, avail) for q in self.WC_MALER[g]]
+        ss = self.beholder(np.unique(np.array([s] + [a for a in maler if a is not None]), axis=0), vern)
+        vv = eksakt(ss)
+        best, value = ss[vv.argmax()], vv.max()
+        for _ in range(15):
+            en = self.beholder(self.neighbors(best, ps, sv, liquid), vern)
+            if not len(en):
+                break
+            ap = self.approx(en, pred, pp, cols)
+            kort = en[np.argsort(-ap)[:5]]
+            vv = eksakt(kort)
+            if vv.max() <= value + 1e-7:
+                # Ingen enkeltbytter hjelper: prøv par, der det første er blant de beste eller frigjør minst 0,5 mill.
+                rang = np.argsort(-ap)
+                frigjor = rang[sv[best].sum() - sv[en[rang]].sum(axis=1) >= 5]
+                forste = np.unique(np.concatenate([rang[:8], frigjor[:8]]))
+                to = self.beholder(np.unique(np.concatenate([self.neighbors(en[j], ps, sv, liquid) for j in forste]),
+                                             axis=0), vern)
+                kort = to[np.argsort(-self.approx(to, pred, pp, cols))[:5]]
+                vv = eksakt(kort)
+                if vv.max() <= value + 1e-7:
+                    break
+            best, value = kort[vv.argmax()], vv.max()
+        self.legal(best)
+        assert sv[best].sum() <= liquid and all(avail[i] or i in s for i in best)
+        return best.copy()
+
+    def heltallsforslag(self, runder, nmoves=None, model=2, bb=None, univers=None, benk=None, med=()):
         """Heltallsoptimering som FORESLÅR en tropp (gw10: `seed`). Alle sluttall regnes med eksakte autobytter.
 
         runder: rundene som teller. nmoves: nøyaktig antall bytter fra dagens tropp (None = fri tropp, for Free Hit).
         model: 0 = codex, 1 = repo_hybrid, 2 = blanding. univers: kjøpsuniverset for en fri tropp (standard UI).
+        benk: (vekt for reservekeeper, vekt for utespillere på benken), for Wildcard-malene. med: spillere som skal være med.
         """
         POS, TEAM, ORIG, g0 = self.POS, self.TEAM, self.ORIG, self.g0
         candidates = sorted(set(self.UI) | set(ORIG)) if nmoves is not None else \
@@ -368,6 +478,8 @@ class Motor:
         prob += pulp.lpSum(int(price[i]) * x[i] for i in candidates) <= self.u.budsjett
         if nmoves is not None:
             prob += pulp.lpSum(x[i] for i in candidates if i not in ORIG) == nmoves
+        for i in med:
+            prob += x[i] == 1
         obj = []
         for g in runder:
             y = pulp.LpVariable.dicts('xi' + str(g), candidates, cat='Binary')
@@ -381,6 +493,8 @@ class Motor:
                 prob += pulp.lpSum(y[i] for i in candidates if POS[i] == k) >= lo
                 prob += pulp.lpSum(y[i] for i in candidates if POS[i] == k) <= hi
             obj.extend(float(pred[i, g - g0]) * ((x[i] if bb == g else y[i]) + c[i]) for i in candidates)
+            if benk is not None:
+                obj.extend(float(pred[i, g - g0]) * benk[0 if POS[i] == 1 else 1] * (x[i] - y[i]) for i in candidates)
         prob += pulp.lpSum(obj)
         solver = pulp.PULP_CBC_CMD(msg=False, timeLimit=8, gapRel=.0001, threads=1)
         solver.tmpDir = str(self.tmp)
@@ -397,7 +511,9 @@ class Motor:
 
         TEMPLATES (runde 2 og utover i horisonten) er de samme som før 1. desember. Malene for inneværende runde
         (MALER_NAA) lages bare når Free Hit nå er tilgjengelig. Sett listen(e) til [] for å lage dem på nytt.
+        Lager også Wildcard-malene når Wildcard er tilgjengelig.
         """
+        self.lag_wc_maler()
         if not self.fh_runder:
             return
         if not self.TEMPLATES:
@@ -406,9 +522,30 @@ class Motor:
         if self.FH_NAA and not self.MALER_NAA:
             self.MALER_NAA = [self.heltallsforslag([self.g0], model=m, univers=self.UI_NAA) for m in [0, 1, 2]]
 
+    def wc_forslag(self, runder, med=(), modeller=(2, 0, 1), benk=WC_BENK):
+        """Frie heltallstropper for rundene i `runder`, én per poengsett og benkevekt. Dagens spillere kan alltid beholdes."""
+        univers = sorted(set(int(i) for i in self.UI) | set(int(i) for i in self.ORIG))
+        return [self.heltallsforslag(runder, model=m, univers=univers, benk=b, med=med) for m in modeller for b in benk]
+
+    def lag_wc_maler(self):
+        """WC_MALER {runde: [tropper]}: heltallsforslag for Wildcard i hver lovlige runde, over rundene fra og med den og ut
+        horisonten (og uten `fh_start`, der Free Hit ventes). Med `behold` lages også maler der de spillerne er med."""
+        beholdt = [int(i) for i in self.ORIG if i in self.BEHOLD]
+        for g in self.wc_runder:
+            if g in self.WC_MALER:
+                continue
+            alle = [h for h in self.GWS if h >= g]
+            uten = [h for h in alle if h != self.fh_start]
+            maler = []
+            for med in [[]] + ([beholdt] if beholdt else []):
+                maler += self.wc_forslag(alle, med, (2,)) + self.wc_forslag(alle, med, (0, 1), WC_BENK[:1])
+                if uten and uten != alle:
+                    maler += self.wc_forslag(uten, med, (2,), WC_BENK[:1])
+            self.WC_MALER[g] = list(np.unique(np.array(maler), axis=0))
+
     # ------------------------------------------------------------ eierbane
 
-    def bane(self, initial, ft0=None, fh=None, world=None, full=False, arrays=None, record=True):
+    def bane(self, initial, ft0=None, fh=None, world=None, full=False, arrays=None, record=True, wc=None):
         """Kjør hele horisonten fra troppen `initial` (troppen ETTER rundens bytter). (gw10: `trajectory`)
 
         Samme byttepolitikk i alle senere runder. Bench Boost påvirker verken eierskap eller bytter, så én
@@ -420,10 +557,18 @@ class Motor:
         world : skadeverden (H, N): world[t, i] = første kolonne spilleren igjen er tilgjengelig, sett fra runde t
         full  : True = uttømmende elleversøk (hovedtabeller), False = kort liste (simulering)
         arrays: alternative poengsett (2, N, H), ellers motorens
+        wc    : Wildcard-runde eller None. I inneværende runde er `initial` Wildcard-troppen: rundens bytter er frie. Senere
+                bygger `wc_tropp` troppen ut fra det som er kjent da. Ingen trekk, og gratisbyttene står uendret til neste
+                runde (sjekket 8. des 2026, samarbeid/gw15/claude/gratisbytter_etter_chip.py).
+
+        Triple Captain påvirker heller ikke eierskapet: `trippel[runde - g0]` er gevinsten [codex, repo_hybrid] av å bruke den
+        i runden, for rundene i tc_runder (NaN ellers, og i Free Hit- og Wildcard-runden).
         """
         g0, H, N, GWS, POS = self.g0, self.H, self.N, self.GWS, self.POS
         assert fh is None or fh in GWS, 'FH må ligge i horisonten'
         assert fh is None or fh in self.fh_runder, 'Free Hit i runde %s er ikke tilgjengelig (FH: %s)' % (fh, self.fh_runder)
+        assert wc is None or wc in self.wc_runder, 'Wildcard i runde %s er ikke tilgjengelig (WC: %s)' % (wc, self.wc_runder)
+        assert wc is None or wc != fh, 'Wildcard og Free Hit kan ikke brukes i samme runde (%s)' % wc
         if ft0 is None:
             ft0 = self.ft
         else:
@@ -434,6 +579,11 @@ class Motor:
                                                'kan ikke ha faste bytter nå')
             assert ft0 >= 1, ('Free Hit i inneværende runde med 0 gratisbytter er ikke definert (0 betyr at byttene alt '
                               'er gjort i runden)')
+        if wc == g0:
+            assert ft0 >= 1, ('Wildcard i inneværende runde med 0 gratisbytter er ikke definert (0 betyr at byttene alt er '
+                              'gjort i runden)')
+        elif wc is not None:
+            self.lag_wc_maler()
         self.FH = fh
         mats = self.M if arrays is None else arrays
         blend = self.bland(mats)
@@ -444,6 +594,7 @@ class Motor:
         rr = []
         normal = []
         boost = []
+        trippel = np.full((H, 2), np.nan)
         if world is None:
             world = np.zeros((H, N), dtype=np.int16)
         for t, g in enumerate(GWS):
@@ -457,16 +608,20 @@ class Motor:
             hit = n = 0
             if t == 0 and g == fh:
                 # Free Hit nå: eget lag for runden; den faste troppen står (ingen transact, ingen trekk).
-                active = self.ny_tropp(g, s, sv, cash, pred, pp, av, fh=True)
+                active = self.fh_tropp(g, s, sv, cash, pred, pp, av)
             elif t == 0:
                 n = len(set(initial) - set(s))
                 s, sv, cash = self.transact(s, initial, sv, cash)
                 active = s
-                hit = 4 * max(0, n - ft)
+                hit = 0 if g == wc else 4 * max(0, n - ft)
             elif g == fh:
-                active = self.ny_tropp(g, s, sv, cash, pred, pp, av, fh=True)
+                active = self.fh_tropp(g, s, sv, cash, pred, pp, av)
+            elif g == wc:
+                # Wildcard senere: fri, varig ombygging (ingen trekk).
+                s, sv, cash = self.transact(s, self.wc_tropp(g, s, sv, cash, pred, pp, av), sv, cash)
+                active = s
             else:
-                s, sv, cash, n, hit = self.rullering(g, s, sv, cash, ft, pred, pp, av)
+                s, sv, cash, n, hit = self.rullering(g, s, sv, cash, ft, pred, pp, av, wc)
                 active = s
             z = select(active, pred[:, t], pp[:, t], POS, LUT, PERMS, full, False)
             zb = select(active, pred[:, t], pp[:, t], POS, LUT, PERMS, False, True)
@@ -475,11 +630,14 @@ class Motor:
             rawbench = (mats[:, active[z[3]], t] * known[active[z[3]], t][None, :]).sum(axis=1)
             normal.append(points)
             boost.append(boosted - points)
-            if g != fh:
+            if g in self.tc_runder and g not in (fh, wc):
+                zt = select(active, pred[:, t], pp[:, t], POS, LUT, PERMS, full, False, 2.)
+                trippel[t] = (mats[:, active, t] * known[active, t][None, :] * zt[1][None, :]).sum(axis=1) - hit - points
+            if g != fh and g != wc:      # en runde med Free Hit eller Wildcard gir ikke +1
                 ft = min(5, max(0, ft - n) + 1)
             if record:
                 ids = self.u.ids
-                rr.append(dict(gw=g, chip='FH' if g == fh else '', tropp=[ids[i] for i in active],
+                rr.append(dict(gw=g, chip='FH' if g == fh else 'WC' if g == wc else '', tropp=[ids[i] for i in active],
                                permanent=[ids[i] for i in s], elleve=[ids[active[j]] for j in z[2]],
                                benk=[ids[active[j]] for j in z[3]], kaptein=ids[active[z[4]]],
                                visekaptein=ids[active[z[5]]], vekter=z[1].tolist(), bb_vekter=zb[1].tolist(),
@@ -487,39 +645,77 @@ class Motor:
                                benk_brutto=rawbench.tolist(), inn=[ids[i] for i in sorted(set(active) - set(before))],
                                ut=[ids[i] for i in sorted(set(before) - set(active))], bank=cash / 10,
                                FT_for=ftbefore, FT_etter=ft, trekk=hit))
+                if g in self.tc_runder and g not in (fh, wc):
+                    rr[-1].update(tc_gevinst=trippel[t].tolist(), tc_vekter=zt[1].tolist(),
+                                  tc_elleve=[ids[active[j]] for j in zt[2]], tc_benk=[ids[active[j]] for j in zt[3]],
+                                  tc_kaptein=ids[active[zt[4]]], tc_visekaptein=ids[active[zt[5]]])
             self.legal(s)
             assert cash >= 0 and 1 <= ft <= 5
         normal = np.array(normal)
         boost = np.array(boost)
         totals = normal.sum(axis=0)[None, :] + boost
-        if fh is not None:
-            totals[fh - g0] = np.nan
-        return dict(FH=fh, FT=ft0, total_uten_BB=normal.sum(axis=0).tolist(), alle_BB=totals.tolist(),
-                    normal=normal.tolist(), boost=boost.tolist(), rows=rr)
+        for g in (fh, wc):
+            if g is not None:
+                totals[g - g0] = np.nan
+        resultat = dict(FH=fh, FT=ft0, total_uten_BB=normal.sum(axis=0).tolist(), alle_BB=totals.tolist(),
+                        normal=normal.tolist(), boost=boost.tolist(), rows=rr)
+        if self.wc_runder:
+            resultat['WC'] = wc
+        if self.tc_runder:
+            resultat['trippel'] = trippel.tolist()
+        return resultat
 
-    def total(self, p, bb):
-        """[codex, repo_hybrid] for banen p med Bench Boost i runde bb (None = uten BB)."""
-        return np.array(p['total_uten_BB'] if bb is None else p['alle_BB'][bb - self.g0])
+    def total(self, p, bb, tc=None):
+        """[codex, repo_hybrid] for banen p med Bench Boost i runde bb og Triple Captain i runde tc (None = uten).
+
+        NaN hvis chipen ikke kan brukes i runden (den er opptatt av banens Free Hit eller Wildcard)."""
+        v = np.array(p['total_uten_BB'] if bb is None else p['alle_BB'][bb - self.g0])
+        if tc is None:
+            return v
+        assert tc in self.tc_runder, 'Triple Captain i runde %s er ikke tilgjengelig (TC: %s)' % (tc, self.tc_runder)
+        assert tc != bb, 'Bench Boost og Triple Captain kan ikke brukes i samme runde (%s)' % tc
+        return v + np.array(p['trippel'][tc - self.g0])
 
     def velg_bb(self, p):
         """Beste lovlige BB-runde for banen p etter blandingen, eller None hvis BB ikke er tilgjengelig."""
-        kand = [g for g in self.bb_runder if g != p['FH']]
+        kand = [g for g in self.bb_runder if g not in (p['FH'], p.get('WC'))]
         if not kand:
             return None
         return max(kand, key=lambda g: (self.bland(self.total(p, g)), -g))
 
-    def alternativ(self, label, p, bb, gruppe=None):
-        """Én rad til alternativer.csv for banen p med BB i runde bb. (gw10: `alternative`)"""
+    def velg_bb_tc(self, p):
+        """Beste lovlige par (BB-runde, TC-runde) for banen p. None for en chip som ikke er tilgjengelig i noen ledig runde."""
+        opptatt = (p['FH'], p.get('WC'))
+        if not any(g not in opptatt for g in self.tc_runder):
+            return self.velg_bb(p), None
+        bbs = [g for g in self.bb_runder if g not in opptatt] or [None]
+        par = [(b, t) for b in bbs for t in self.tc_runder if t not in opptatt and t != b]
+        if not par:      # bare én ledig runde for begge: bruk den til det som er best, uten den andre chipen
+            par = [(b, None) for b in bbs] + [(None, t) for t in self.tc_runder if t not in opptatt]
+        return max(par, key=lambda z: (self.bland(self.total(p, *z)), -(z[0] or 0), -(z[1] or 0)))
+
+    def alternativ(self, label, p, bb, gruppe=None, tc=None):
+        """Én rad til alternativer.csv for banen p med BB i runde bb og TC i runde tc. (gw10: `alternative`)
+
+        Kolonnene WC og TC er bare med når en av dem er tilgjengelig; tom = ikke brukt i horisonten."""
         g0, H = self.g0, self.H
         r = p['rows'][0]
         points = np.array(p['normal']).copy()
         if bb is not None:
             assert bb in self.bb_runder, 'Bench Boost i runde %s er ikke tilgjengelig' % bb
             assert bb != p['FH'], 'Bench Boost og Free Hit kan ikke brukes i samme runde (%s)' % bb
+            assert bb != p.get('WC'), 'Bench Boost og Wildcard kan ikke brukes i samme runde (%s)' % bb
             points[bb - g0] += p['boost'][bb - g0]
+        if tc is not None:
+            assert tc in self.tc_runder, 'Triple Captain i runde %s er ikke tilgjengelig' % tc
+            for navn, g in (('Free Hit', p['FH']), ('Wildcard', p.get('WC')), ('Bench Boost', bb)):
+                assert tc != g, 'Triple Captain og %s kan ikke brukes i samme runde (%s)' % (navn, tc)
+            points[tc - g0] += p['trippel'][tc - g0]
         z = dict(alternativ=label, gruppe=gruppe or label[0], FT=p['FT'], BB=bb if bb is not None else '',
-                 FH=p['FH'] if p['FH'] is not None else '',
-                 ut=self.u.navn(self.u.ix[i] for i in r['ut']), inn=self.u.navn(self.u.ix[i] for i in r['inn']),
+                 FH=p['FH'] if p['FH'] is not None else '')
+        if self.wc_runder or self.tc_runder:
+            z.update(WC='' if p.get('WC') is None else p['WC'], TC='' if tc is None else tc)
+        z.update(ut=self.u.navn(self.u.ix[i] for i in r['ut']), inn=self.u.navn(self.u.ix[i] for i in r['inn']),
                  ut_id=' '.join(str(i) for i in r['ut']), inn_id=' '.join(str(i) for i in r['inn']),
                  poengtrekk_runde=r['trekk'], poengtrekk_totalt=sum(q['trekk'] for q in p['rows']), bank_etter=r['bank'])
         for m, sett in enumerate(SETT):
@@ -580,13 +776,16 @@ class Motor:
         fh (beste FH-runde i rutenettet blant dem alle planene kan bruke, altså ikke inneværende runde),
         fh_beste (beste FH-runde i hele rutenettet, også Free Hit nå), fh_naa (banen for Free Hit nå, eller None),
         planer {A, B, C, D3, D4: bane}, valg (beste etikett), bb, alternativer (rader, gruppe A-G), kapteiner (rader),
-        fh_planer, kollisjon.
+        fh_planer, kollisjon, sok ({antall bytter: [(poengsum, tropp, bane)], best først}).
+
+        Wildcard og Triple Captain er ikke med her, også når de er tilgjengelige: chips.py bygger videre på resultatet.
         """
         g0, GWS, ORIG = self.g0, self.GWS, self.ORIG
         candidates = self.kandidater(maks_bytter)
         logg('Kandidater per antall bytter: ' + str({n: len(v) for n, v in candidates.items()}))
         self.lag_maler()
         chosen = {}
+        sok = {}
         sokrader = []
         for n, ss in candidates.items():
             ranked = []
@@ -599,6 +798,7 @@ class Motor:
                                      BB=bb if bb is not None else '', score=score))
             ranked.sort(key=lambda z: -z[0])
             chosen[n] = ranked[0][1]
+            sok[n] = ranked
         # Rutenett: alle lovlige par av FH- og BB-runde for hvert antall bytter, samme politikk i hver celle.
         # Free Hit nå er bare lovlig uten faste bytter nå, så den står bare i radene med 0 bytter (`fh_valg`).
         joint = []
@@ -659,7 +859,7 @@ class Motor:
             del k['_delta']
         return dict(kandidater=candidates, byttesok=sokrader, valgt=chosen, rutenett=joint, fh=fh, fh_beste=fh_beste,
                     fh_naa=fh_naa, planer=planer, valg=valg, valg_n=valg_n, bb=bb, alternativer=alts, kapteiner=kapteiner,
-                    fh_planer=fh_planer, kollisjon=kollisjon)
+                    fh_planer=fh_planer, kollisjon=kollisjon, sok=sok)
 
     def kapteintabell(self, p, bb, antall=4):
         """De `antall` beste kapteinene (med beste vise) på elleveren i første runde av banen p."""
@@ -700,17 +900,18 @@ class Motor:
                 bbs[self.FH_NAA] = self.velg_bb(plan_naa)
         return bbs, fhs
 
-    def faste_planer(self, tropper, bb, fh, ft0=None, full=True):
+    def faste_planer(self, tropper, bb, fh, ft0=None, full=True, wc=None, tc=None):
         """Samme chipdatoer for alle alternativer (gw10 runde 2). tropper: {navn: tropp}. Returnerer (baner, rader).
 
-        bb og fh: én runde (eller None) for alle, eller {navn: runde} fra `chipdatoer` (Free Hit nå har sine egne).
+        bb, fh, wc og tc: én runde (eller None) for alle, eller {navn: runde} fra `chipdatoer` eller chips.py (Free Hit nå og
+        Wildcard nå har sine egne).
         """
         for k in tropper:
             assert per_navn(fh, k) is None or per_navn(fh, k) in self.fh_runder, \
                 'Free Hit i runde %s er ikke tilgjengelig' % per_navn(fh, k)
         self.lag_maler()
-        planer = {k: self.bane(s, ft0=ft0, fh=per_navn(fh, k), full=full) for k, s in tropper.items()}
-        return planer, [self.alternativ(k, p, per_navn(bb, k), k) for k, p in planer.items()]
+        planer = {k: self.bane(s, ft0=ft0, fh=per_navn(fh, k), full=full, wc=per_navn(wc, k)) for k, s in tropper.items()}
+        return planer, [self.alternativ(k, p, per_navn(bb, k), k, per_navn(tc, k)) for k, p in planer.items()]
 
     def rutenett_for(self, tropper):
         """Chiprutenett for vilkårlige tropper ({navn: tropp}), f.eks. Claudes egne alternativer.
@@ -731,12 +932,13 @@ class Motor:
                                       BB=bb if bb is not None else '', codex=v[0], repo_hybrid=v[1], blend=self.bland(v)))
         return rader
 
-    def ft_folsomhet(self, tropper, bb, fh, ft_verdier):
-        """Alternativtabellen på nytt for andre antall gratisbytter. bb og fh som i `faste_planer`."""
+    def ft_folsomhet(self, tropper, bb, fh, ft_verdier, wc=None, tc=None):
+        """Alternativtabellen på nytt for andre antall gratisbytter. bb, fh, wc og tc som i `faste_planer`."""
         rader = []
         for ft0 in ft_verdier:
             for k, s in tropper.items():
-                rader.append(self.alternativ(k, self.bane(s, ft0=ft0, fh=per_navn(fh, k), full=True), per_navn(bb, k), k))
+                p = self.bane(s, ft0=ft0, fh=per_navn(fh, k), full=True, wc=per_navn(wc, k))
+                rader.append(self.alternativ(k, p, per_navn(bb, k), k, per_navn(tc, k)))
         return rader
 
     def kontroller_bane(self, p):
@@ -748,4 +950,7 @@ class Motor:
             self.legal(s)
             v = (self.M[:, s, r['gw'] - g0] * np.array(r['vekter'])[None, :]).sum(axis=1) - r['trekk']
             feil = max(feil, float(np.abs(v - np.array(r['poeng'])).max()))
+            if 'tc_vekter' in r:
+                v = (self.M[:, s, r['gw'] - g0] * np.array(r['tc_vekter'])[None, :]).sum(axis=1) - r['trekk']
+                feil = max(feil, float(np.abs(v - np.array(r['poeng']) - np.array(r['tc_gevinst'])).max()))
         return feil
