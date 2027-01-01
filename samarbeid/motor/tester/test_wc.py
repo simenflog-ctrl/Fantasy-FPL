@@ -110,8 +110,10 @@ def test_wildcard_troppen_er_minst_like_god_som_et_direkte_heltallsforslag(motor
         s = m.wc_tropp(g, m.ORIG, m.SALES, m.u.bank, m.BLEND, m.PP, np.ones(m.N, bool))
         m.legal(s)
         assert m.SALES[s].sum() <= m.u.budsjett
-        direkte = np.array(m.wc_forslag(list(range(g, 10))) + [m.ORIG])
-        v = obj_batch(np.concatenate([s[None, :], direkte]), m.BLEND, m.PP, np.array(cols), INGEN, m.POS, LUT, PERMS)
+        direkte = np.array(m.wc_forslag(list(range(g, 10)), fra=g) + m.wc_forslag(list(range(g, 10))) + [m.ORIG])
+        maal = m.wc_maal(m.BLEND, g)
+        assert maal[:, cols] == pytest.approx(m.BLEND[:, cols] * .8 ** np.arange(len(cols)), abs=1e-12)
+        v = obj_batch(np.concatenate([s[None, :], direkte]), maal, m.PP, np.array(cols), INGEN, m.POS, LUT, PERMS)
         assert v[0] >= v[1:].max() - 1e-9, g
 
 

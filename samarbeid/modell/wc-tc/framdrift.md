@@ -1,9 +1,9 @@
 # Framdrift: Wildcard og Triple Captain i ukemotoren
 
-Oppdatert fredag 1. januar 2027 kl. 16:54 norsk tid. Gren `wc-tc-r20`, arbeidstre `.claude/worktrees/agent-a771365e850923642`.
+Oppdatert fredag 1. januar 2027 kl. 17:02 norsk tid. Gren `wc-tc-r20`, arbeidstre `.claude/worktrees/agent-a771365e850923642`.
 Ingenting er flettet til `main`; det krever Simens ja. Målet er klart for fletting senest søndag 3. januar på kvelden.
 
-## Ferdig i koden (WIP-commit fb2511c)
+## Ferdig i koden
 
 - `lag.py`: valgfritt antall kapteinskopier (Triple Captain).
 - `motor.py`: Wildcard nå og senere i `bane`, `wc_tropp` (bygger WC-troppen), heltallsmaler per WC-runde, TC-gevinst for alle runder i
@@ -17,20 +17,20 @@ Ingenting er flettet til `main`; det krever Simens ja. Målet er klart for flett
 |---|---|
 | Testsettet før endringene | 86 bestått, 2 hoppet over (99 s) |
 | Oppsett uten WC og TC mot urørt motor fra `main` (gw10, gw19, R20 med og uten BB/FH) | alle filer byte-like, kl. 16:50 |
-| `test_tc.py` (9 tester, mot uavhengig fasit) | bestått |
-| `test_wc.py` (15) og `test_chips.py` (29) | siste kjøring: to feil i selve testene, rettet; de to består. Hele settet er ikke kjørt samlet etterpå |
+| Nye tester: `test_tc.py` (9), `test_wc.py` (15), `test_chips.py` (29) | alle 53 bestått kl. 17:01 (82 s) |
+| Kontroll mot gw09, Codex' egne wildcardtall (`skript/gw09_kontroll.py`) | de fire banene spilt på nytt gir samme totaler, bank og gratisbytter; motorens WC-tropp i R9 var de samme 15 som Codex' (med like rundevekter) |
 | R20-framskriving med alle chips, uten skadesimulering | status OK, 198 s |
 
-## Pågår
+## Avgjort
 
-Målfunksjonen for WC-troppen. «Best hvis den blir stående ut horisonten» gir WC i R21 og R24 lavere total enn ingen WC (−2,1 og −1,3), og
-det er trolig en svakhet i byggeren. `skript/wc_vekt.py` måler andre rundevekter (fem av åtte blokker ferdig kl. 16:52, ingen tall lest ennå).
+Rundevekt 0,8 per runde i WC-troppens målfunksjon (`WC_VEKT`): +0,56 poeng (SE 0,24) bedre baner enn like vekter i snitt over to datasett,
+fire prognosevarianter, fem WC-runder og med/uten Free Hit (`skript/wc_vekt.py`, ferdig kl. 16:57).
 
 ## Nøyaktig neste steg
 
-1. Les resultatet av `wc_vekt.py` (kjør på nytt hvis det er borte, ca. 16 min), velg rundevekt og legg den i `wc_tropp` og `lag_wc_maler`.
+1. Byte-sammenligning mot `main` på nytt etter siste endring (`skript/referanse.py` og `skript/sammenlign.py`).
 2. Kjør hele testsettet: `cd samarbeid/motor && python -m pytest tester -q -p no:cacheprovider --langsom`.
-3. Kontroller mot gw09 (Codex' egne wildcardtall, `samarbeid/gw09/codex/alternativer_r2.csv`).
+3. Legg gw09-kontrollen inn som egen test (`tester/test_gw09_wc.py`).
 4. R20-prøvekjøring med skadesimulering og målt tid, resultater i denne mappen.
 5. README, STATUS og RUTINE, rapport, og uavhengig kontroll (Codex hvis `gpt-6-astra` godtas).
 

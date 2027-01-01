@@ -37,6 +37,9 @@ CHIPNAVN = {'WC': 'Wildcard', 'FH': 'Free Hit', 'BB': 'Bench Boost', 'TC': 'Trip
 # Benkevekter (keeper, utespiller) i heltallsmalene for Wildcard: omtrent hvor ofte en benkespiller teller. De lager bare
 # forslag; troppen velges med eksakte autobytter.
 WC_BENK = [(.03, .08), (.05, .15)]
+# Wildcard-troppen velges som om den blir stående, men det byttes videre hver uke. Runder langt fram teller derfor mindre:
+# 0,8 per runde ga i snitt 0,56 poeng (SE 0,24) bedre baner enn like vekter (samarbeid/modell/wc-tc/rapport.md).
+WC_VEKT = .8
 
 
 def per_navn(v, navn):
@@ -411,15 +414,22 @@ class Motor:
             cur[best[1]] = best[2]
         return None
 
+    def wc_maal(self, pred, g):
+        """Prognosen vektet slik Wildcard-troppen i runde g velges: WC_VEKT^k for runde g + k, 0 for rundene før g."""
+        k = np.arange(self.H) - (g - self.g0)
+        return pred * np.where(k >= 0, WC_VEKT ** np.maximum(k, 0), 0.)[None, :]
+
     def wc_tropp(self, g, s, sv, cash, pred, pp, avail, behold=None):
-        """Wildcard-troppen i runde g: de 15 som gir flest poeng fra runde g og ut horisonten (uten Free Hit-runden) hvis de
-        blir stående, kjøpt for salgsverdi + bank. Byttepolitikken bytter videre etterpå.
+        """Wildcard-troppen i runde g: de 15 som gir flest poeng fra runde g og ut horisonten (uten Free Hit-runden, og med
+        rundene vektet som i `wc_maal`) hvis de blir stående, kjøpt for salgsverdi + bank. Byttepolitikken bytter videre
+        etterpå.
 
         Frøene er troppen s og heltallsmalene for runden (`lag_wc_maler`), tilpasset fravær og budsjett. Den beste etter
         eksakte autobytter forbedres med ett og to bytter så lenge det hjelper. Spillere i `behold` som eies og er
         tilgjengelige, blir med (behold=() slår det av). Malene, ikke nabosøket, bærer kvaliteten
         (samarbeid/modell/wc-tc/rapport.md).
         """
+        pred = self.wc_maal(pred, g)
         cols = [t for t in range(g - self.g0, self.H) if self.FH is None or t != self.FH - self.g0]
         tcols = np.array(cols)
         ps = self.pools(pred, cols, avail)
@@ -457,17 +467,20 @@ class Motor:
         assert sv[best].sum() <= liquid and all(avail[i] or i in s for i in best)
         return best.copy()
 
-    def heltallsforslag(self, runder, nmoves=None, model=2, bb=None, univers=None, benk=None, med=()):
+    def heltallsforslag(self, runder, nmoves=None, model=2, bb=None, univers=None, benk=None, med=(), fra=None):
         """Heltallsoptimering som FORESLÅR en tropp (gw10: `seed`). Alle sluttall regnes med eksakte autobytter.
 
         runder: rundene som teller. nmoves: nøyaktig antall bytter fra dagens tropp (None = fri tropp, for Free Hit).
         model: 0 = codex, 1 = repo_hybrid, 2 = blanding. univers: kjøpsuniverset for en fri tropp (standard UI).
         benk: (vekt for reservekeeper, vekt for utespillere på benken), for Wildcard-malene. med: spillere som skal være med.
+        fra: Wildcard-runden når rundene skal vektes som i `wc_maal`.
         """
         POS, TEAM, ORIG, g0 = self.POS, self.TEAM, self.ORIG, self.g0
         candidates = sorted(set(self.UI) | set(ORIG)) if nmoves is not None else \
             list(self.UI if univers is None else univers)
         pred = self.BLEND if model == 2 else self.M[model]
+        if fra is not None:
+            pred = self.wc_maal(pred, fra)
         prob = pulp.LpProblem('motor', pulp.LpMaximize)
         x = pulp.LpVariable.dicts('s', candidates, cat='Binary')
         price = self.SALES.copy()
@@ -522,10 +535,10 @@ class Motor:
         if self.FH_NAA and not self.MALER_NAA:
             self.MALER_NAA = [self.heltallsforslag([self.g0], model=m, univers=self.UI_NAA) for m in [0, 1, 2]]
 
-    def wc_forslag(self, runder, med=(), modeller=(2, 0, 1), benk=WC_BENK):
+    def wc_forslag(self, runder, med=(), modeller=(2, 0, 1), benk=WC_BENK, fra=None):
         """Frie heltallstropper for rundene i `runder`, én per poengsett og benkevekt. Dagens spillere kan alltid beholdes."""
         univers = sorted(set(int(i) for i in self.UI) | set(int(i) for i in self.ORIG))
-        return [self.heltallsforslag(runder, model=m, univers=univers, benk=b, med=med) for m in modeller for b in benk]
+        return [self.heltallsforslag(runder, model=m, univers=univers, benk=b, med=med, fra=fra) for m in modeller for b in benk]
 
     def lag_wc_maler(self):
         """WC_MALER {runde: [tropper]}: heltallsforslag for Wildcard i hver lovlige runde, over rundene fra og med den og ut
@@ -538,9 +551,9 @@ class Motor:
             uten = [h for h in alle if h != self.fh_start]
             maler = []
             for med in [[]] + ([beholdt] if beholdt else []):
-                maler += self.wc_forslag(alle, med, (2,)) + self.wc_forslag(alle, med, (0, 1), WC_BENK[:1])
+                maler += self.wc_forslag(alle, med, (2,), fra=g) + self.wc_forslag(alle, med, (0, 1), WC_BENK[:1], g)
                 if uten and uten != alle:
-                    maler += self.wc_forslag(uten, med, (2,), WC_BENK[:1])
+                    maler += self.wc_forslag(uten, med, (2,), WC_BENK[:1], g)
             self.WC_MALER[g] = list(np.unique(np.array(maler), axis=0))
 
     # ------------------------------------------------------------ eierbane

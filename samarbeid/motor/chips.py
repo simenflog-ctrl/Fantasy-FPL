@@ -13,6 +13,8 @@ alternativ for hver chip i `chipvalg`: gevinsten mot det er det chipen må være
 """
 import numpy as np
 
+from motor import WC_BENK
+
 CHIPS = ['WC', 'FH', 'BB', 'TC']
 IKKE_BRUKT = 'ikke brukt'
 
@@ -89,19 +91,19 @@ class Kalender:
 def wc_naa(m, logg=print):
     """Wildcard i inneværende runde. Returnerer ({navn: tropp}, rader til byttesok_wc.csv).
 
-    Kandidatene er heltallsforslag over de fire første rundene og hele horisonten, i begge poengsett og blandingen, og den
-    beste faste troppen (`wc_tropp`). De rangeres på hele banen, som byttekandidatene i `standardanalyse`.
+    Kandidatene er heltallsforslag over de fire første rundene og hele horisonten (med og uten rundevekter), i begge poengsett
+    og blandingen, og troppen `wc_tropp` ville bygget. De rangeres på hele banen, som byttekandidatene i `standardanalyse`.
     Med `behold` beholder `A_WC<runde>` de spillerne; `A_WC<runde>_fri` er beste tropp uten det kravet, når den selger noen.
     """
     m.lag_maler()
     fh = m.fh_start
     beholdt = [int(i) for i in m.ORIG if i in m.BEHOLD]
-    fire = [g for g in m.GWS[:4] if g != fh]
+    fire, alle = ([g for g in runder if g != fh] for runder in (m.GWS[:4], m.GWS))
     tilgjengelig = np.ones(m.N, dtype=bool)
     tropper, rader = {}, []
     for navn, med in [(m.WC_NAA, beholdt)] + ([(m.WC_NAA + '_fri', [])] if beholdt else []):
         m.FH = fh
-        kand = list(m.WC_MALER[m.g0]) + m.wc_forslag(fire, med)
+        kand = list(m.WC_MALER[m.g0]) + m.wc_forslag(fire, med) + m.wc_forslag(alle, med, benk=WC_BENK[:1])
         kand.append(m.wc_tropp(m.g0, m.ORIG, m.SALES, m.u.bank, m.BLEND, m.PP, tilgjengelig, behold=med))
         kand = np.unique(np.array(kand), axis=0)
         kand = kand[np.isin(kand, med).sum(axis=1) == len(med)]
