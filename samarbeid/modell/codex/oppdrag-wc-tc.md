@@ -17,6 +17,8 @@ ukeanalysen for runde 20 (starter mandag 4. januar 2027 kl. 07:40 norsk tid, fri
   Szoboszlai (368), 2 gratisbytter, bank 1,9. Salgspriser: `salgspriser.json` i samme mappe. Nåpris, posisjon og klubb:
   `samarbeid/gw19/data/bootstrap.json`. `planer.json` -> `felles` -> `planer` har per runde tropp, permanent, elleve, benk
   [keeper, 1, 2, 3], kaptein, visekaptein, vekter, tc_vekter, bb_vekter, poeng [codex, repo_hybrid], bank, FT_for, FT_etter, trekk.
+  Kjøringen er fra commit 12201e6. Etterpå er bare alternativet `<A-D4>_uten_WC` (Wildcard spart) lagt til i `kjor.py`, så det mangler
+  i filene. Alternativet `Claude_Jackson` er feilmerket: spiller 138 er Kostoulas. Ingen av delene er funn.
 </facts>
 
 <budget>
