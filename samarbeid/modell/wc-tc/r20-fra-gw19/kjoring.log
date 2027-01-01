@@ -1,0 +1,35 @@
+Fri Jan  1 17:40:29 CET 2027
+     1 s  Spillerpoeng ferdig: 695 spillere, runde 20-29. Doble: []. Blanke: [].
+    17 s  Kandidater per antall bytter: {0: 1, 1: 14, 2: 21, 3: 9, 4: 7}
+    70 s  Rutenett ferdig; beste FH: 21
+    76 s  Standardanalyse ferdig etter 76 s: valg C, BB 22, FH 21
+    80 s  Wildcard nå (A_WC20): 6 kandidater
+    86 s  Wildcard nå (A_WC20_fri): 7 kandidater
+   110 s  Handlinger per Wildcard-runde ferdig
+   198 s  Chipkalender ferdig: 475 baner
+   212 s  Wildcard mot ikke brukt i horisonten: nå 0.23, beste senere runde 25 2.07
+   212 s  Free Hit mot ikke brukt i horisonten: nå -2.02, beste senere runde 21 3.76
+   212 s  Bench Boost mot ikke brukt i horisonten: nå 11.13, beste senere runde 22 12.63
+   212 s  Triple Captain mot ikke brukt i horisonten: nå 7.46, beste senere runde 24 7.63
+   246 s  Skadesim rate 0.01: 20 / 200
+   279 s  Skadesim rate 0.01: 40 / 200
+   312 s  Skadesim rate 0.01: 60 / 200
+   346 s  Skadesim rate 0.01: 80 / 200
+   380 s  Skadesim rate 0.01: 100 / 200
+   414 s  Skadesim rate 0.01: 120 / 200
+   448 s  Skadesim rate 0.01: 140 / 200
+   481 s  Skadesim rate 0.01: 160 / 200
+   516 s  Skadesim rate 0.01: 180 / 200
+   549 s  Skadesim rate 0.01: 200 / 200
+   585 s  Skadesim rate 0.02: 20 / 200
+   620 s  Skadesim rate 0.02: 40 / 200
+   654 s  Skadesim rate 0.02: 60 / 200
+   688 s  Skadesim rate 0.02: 80 / 200
+   722 s  Skadesim rate 0.02: 100 / 200
+   757 s  Skadesim rate 0.02: 120 / 200
+   791 s  Skadesim rate 0.02: 140 / 200
+   825 s  Skadesim rate 0.02: 160 / 200
+   860 s  Skadesim rate 0.02: 180 / 200
+   894 s  Skadesim rate 0.02: 200 / 200
+   894 s  FERDIG etter 894 s. Filer i /private/tmp/claude-501/s/661032352232/scratchpad/r20_slutt
+Fri Jan  1 17:55:24 CET 2027

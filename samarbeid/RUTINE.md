@@ -97,7 +97,8 @@ Claude skriver hvert oppdrag (1, 2 og 3) slik:
   Ukens korte filer fra Claude (`claude/forutsetninger.md`, `claude/forslag.md`, `claude/kritikk.md`) kan Codex lese hele.
 - **`<budget>`-blokk** med reglene Codex selv skal følge:
   - Ikke les motorkoden (`samarbeid/motor/*.py`): den er uendret siden commit `<hash>` (oppgi `git log -1 --format=%h -- samarbeid/motor`)
-    og er kontrollert. Utdatafilene er beskrevet i `sed -n '70,95p' samarbeid/motor/README.md`. Les kode bare når en kjøring feiler
+    og er kontrollert (Wildcard og Triple Captain fra 1. jan 2027 er foreløpig bare kontrollert av Claude; si det i oppdraget til Codex
+    har gjort `samarbeid/modell/codex/oppdrag-wc-tc.md`). Utdatafilene er beskrevet i `sed -n '/^## Utdata/,/^## Slik leses/p' samarbeid/motor/README.md`. Les kode bare når en kjøring feiler
     eller et tall ikke stemmer, og da bare den aktuelle funksjonen (`rg -n` og `sed -n`, høyst ca. 80 linjer).
   - Ikke `cat` hele CSV-, JSON- eller MD-filer over ca. 60 linjer. Bruk `head -1` for kolonnene og et lite Python-utdrag som skriver
     bare radene og kolonnene som trengs (for eksempel de ti beste, sortert). Hvert kall bør gi under ca. 8 000 tegn.
@@ -134,6 +135,16 @@ Claude skriver hvert oppdrag (1, 2 og 3) slik:
    `A_FH<runde>`, se «Free Hit nå» i motorens README; har Simen alt byttet i runden, tas runden ut av FH), `fh_start` (en senere
    runde), Claudes forslag som `alternativer` (spiller-ID), `ft_folsomhet` med
    FT−1 og FT+1 (innenfor 1–5), og `skadesim`.
+   **Fra R20 også `WC` og `TC` i `chips`** (Wildcard og Triple Captain, én av hver i R20–R38), med alle runder i horisonten så lenge
+   chipen er ubrukt og `[]` når den er brukt. For R20:
+   ```json
+   "chips": {"BB": [20, 21, 22, 23, 24, 25, 26, 27, 28, 29], "FH": [20, 21, 22, 23, 24, 25, 26, 27, 28, 29],
+             "WC": [20, 21, 22, 23, 24, 25, 26, 27, 28, 29], "TC": [20, 21, 22, 23, 24, 25, 26, 27, 28, 29]},
+   "fh_start": 25
+   ```
+   Motoren regner da Wildcard nå som eget alternativ `A_WC<runde>` og velger datoer for alle fire chipsene, høyst én per runde.
+   Inneværende runde tas ut av `WC` og `FH` hvis Simen alt har byttet i runden. En egen Wildcard-tropp prøves som eget alternativ med
+   `"chips": {"WC": <runde>}`. Se «Wildcard og Triple Captain» i motorens README.
 4. Frys repoets poengfiler én gang: `python samarbeid/motor/kjor.py samarbeid/gwNN --frys`
    (Anaconda: `export PATH=/Users/simenflogstad/opt/anaconda3/bin:$PATH PYTHONDONTWRITEBYTECODE=1`).
 
@@ -145,7 +156,7 @@ node <companion> task --fresh --write --prompt-file samarbeid/gwNN/codex/oppdrag
 ```
 
 med `run_in_background: true`. Ny uke = ny tråd. Codex kjører motoren (`python samarbeid/motor/kjor.py samarbeid/gwNN`,
-ca. 15 min med skadesimulering) og kontrollerer resultatet i `codex/kontroll.md`: status og avvik i `motor/kontroll.json`,
+ca. 15 min med skadesimulering; med alle fire chipsene ca. 3,5 min pluss 70 s per alternativ) og kontrollerer resultatet i `codex/kontroll.md`: status og avvik i `motor/kontroll.json`,
 gjenregning av minst én plan fra `motor/planer.json` og `motor/spillerpoeng.csv`, toppspillernes nivå, kjøpsuniverset, og om søket
 har oversett åpenbare kandidater. Codex vurderer minst spare, 1 FT, 2+ FT, trekk, BB og FH før R19 (WC og TC fra R20), og tester
 egne alternativer med motoren (`kjor.kjor(uke, ut='samarbeid/gwNN/codex/<navn>', oppsett=...)` fra Python), ikke med egne
@@ -159,10 +170,13 @@ modellskript. Stopper Codex på bruksgrensen før motoren er kjørt, kjører Cla
   av `codex/kontroll.md` Codex skal lese først, og gjentar punktene som gjenstår.
 - Codex kritiserer Claudes forslag og tester innvendingene med motoren: endret oppsett eller egen overstyringsfil i `codex/`,
   aldri endret motorkode. Uenighet avgjøres med beregninger, ikke enighet.
-- Alternativer sammenlignes i `motor/alternativer_felles.csv` (samme BB- og FH-runde for alle), ikke i `alternativer.csv`.
+- Alternativer sammenlignes i `motor/alternativer_felles.csv` (samme chiprunder for alle), ikke i `alternativer.csv`.
+- Chipene sammenlignes i `motor/chipvalg.csv` (fra R20): hver chip nå, i hver senere runde og «ikke brukt» i horisonten, med samme
+  byttepolitikk og samme datoer for de andre chipsene. Triple Captain per runde og kaptein står i `motor/trippel_kaptein.csv`.
 - `fh_start` styrer hvilke kandidater søket finner (R11). Er rutenettets beste FH-runde en annen enn `fh_start`, kjøres motoren
   på nytt med `fh_start` lik den før beslutningen. Det gjelder `FH` i `motor/kontroll.json` (beste runde planene med bytter nå
-  kan bruke); Free Hit nå (`A_FH<runde>`, `FH_rutenett_beste`) krever ingen ny kjøring.
+  kan bruke); Free Hit nå (`A_FH<runde>`, `FH_rutenett_beste`) krever ingen ny kjøring. Når WC eller TC står i `chips`, er det
+  `felles_FH` som skal være lik `fh_start`.
 - Faste kontroller som avslørte feil i gw08:
   - Toppspillernes nivå (Haaland, Fernandes) mot observert snitt og repoets `data/derived/expected_points.csv`.
   - Kjøpsuniverset: ingen status `u`/`n`/`i`/0 %, benkespillere med p_start ≥ 0,5.
@@ -182,6 +196,10 @@ modellskript. Stopper Codex på bruksgrensen før motoren er kjørt, kjører Cla
   gratisbytter øker med én (FT−1 og FT+1 i `motor/ft_folsomhet.csv`, FT i `motor/alternativer_felles.csv`), men minst 1,0.
   Forventningstapet oppgis da i `beslutning.md`.
   Bakgrunn: R11-lærdommen i `samarbeid/modell/STATUS.md`.
+- **Chip nå eller spare den (fra R20):** motoren gir ingen verdi til en chip som er spart når horisonten slutter, så regelen over kan
+  ikke alene avgjøre å bruke en chip nå. `gevinst_*` i `motor/chipvalg.csv` er det chipen må være verdt etter horisonten for at sparing
+  skal lønne seg. Claude vurderer det uttrykkelig mot rundene fram til R38 (doble og blanke runder når de er annonsert) og skriver
+  skjønnet i `beslutning.md`, for hver chip som er aktuell nå.
 - Tydelige skjevheter fra `samarbeid/kalibrering/oversikt.md` kan brukes som uttalt antakelse (særlig ved kapteinsvalg),
   og står da i `beslutning.md` med størrelse og antall runder. Modellen endres ikke av dette; en modellendring går via
   forhåndsregistrering i `samarbeid/modell/`.
@@ -230,4 +248,4 @@ visekaptein, benk, åttesrundersplan, begrunnelse mot alternativene, forventet g
 | Wildcard 1 | Brukt R9 | – |
 | Bench Boost 1 | Brukt R11 (bekreftet i `entry_history`) | – |
 | Free Hit 1 | Brukt R14 (bekreftet i `entry_history` og `picks_gw14.json`: `active_chip` = `freehit`) | – |
-| Andre halvdel | Nytt sett WC/FH/BB/TC fra R20 (frist 5. jan 18:00 UTC) | Ikke regnet; WC og TC må bygges i motoren først |
+| Andre halvdel | Nytt sett WC/FH/BB/TC fra R20 (frist 5. jan 18:00 UTC), én av hver ut R38 | Ikke regnet. Motoren regner alle fire (bygget 1. jan, `samarbeid/modell/wc-tc/rapport.md`) |

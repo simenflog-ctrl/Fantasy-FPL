@@ -1,0 +1,108 @@
+{
+  "runde": 20,
+  "horisont_til": 29,
+  "spillere": 695,
+  "bank": 1.9,
+  "budsjett": 100.8,
+  "gratisbytter": 2,
+  "vekt_codex": 0.5,
+  "repo_runder": [
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "repo_rader_uten_bruk": 925,
+  "kjopsunivers": 208,
+  "ute": 186,
+  "overstyringsfil": null,
+  "minuttabell": null,
+  "retur_fra_fravaer": 0,
+  "dobbeltrunder": [],
+  "blanke_runder": [],
+  "inndata_sha256": {
+    "player_matches.csv": "66e246093a57a8b92191a6cd2ffaa5abc0882f409d0821311d1d35859f7b09cd",
+    "expected_points.csv": "ef539542a9854d2854d286c4b809c7bc68a231a9be29cde350e03eadf467346d"
+  },
+  "valg": "C",
+  "BB": 22,
+  "FH": 21,
+  "FH_rutenett_beste": 21,
+  "FH_naa": {
+    "navn": "A_FH20",
+    "runde": 20,
+    "BB": 22,
+    "starttropp": "ikke kontrollert: picks_gw19.json mangler",
+    "kjopsunivers": 208
+  },
+  "felles_BB": 22,
+  "felles_FH": 21,
+  "alternativer": [
+    "A",
+    "B",
+    "C",
+    "D3",
+    "D4",
+    "A_FH20",
+    "A_WC20",
+    "C_uten_WC",
+    "Claude_Jackson",
+    "Claude_Jackson_TC20"
+  ],
+  "behold": [
+    15
+  ],
+  "maks_avvik_gjenregning": 0.0,
+  "felles_WC": 25,
+  "felles_TC": 24,
+  "felles_beste": "C",
+  "WC_naa": {
+    "alternativer": [
+      "A_WC20"
+    ],
+    "starttropp": "ikke kontrollert: picks_gw19.json mangler"
+  },
+  "brukte_chips": "kontrollert mot entry_history.json: ingen brukt i vinduet",
+  "chipgevinst": {
+    "WC": {
+      "gevinst_naa": 0.23,
+      "beste_senere": 25,
+      "gevinst_beste_senere": 2.07
+    },
+    "FH": {
+      "gevinst_naa": -2.02,
+      "beste_senere": 21,
+      "gevinst_beste_senere": 3.76
+    },
+    "BB": {
+      "gevinst_naa": 11.13,
+      "beste_senere": 22,
+      "gevinst_beste_senere": 12.63
+    },
+    "TC": {
+      "gevinst_naa": 7.46,
+      "beste_senere": 24,
+      "gevinst_beste_senere": 7.63
+    }
+  },
+  "merknad": "BB, FH, FH_rutenett_beste og valg gjelder planer uten WC og TC (alternativer.csv og chiprutenett.csv). felles_* er datoene i alternativer_felles.csv. Horisonten slutter i runde 29, og en chip som er spart da, har ingen verdi i tallene: se «ikke brukt» i chipvalg.csv.",
+  "skadesim": {
+    "trekk": 200,
+    "rater": [
+      0.01,
+      0.02
+    ],
+    "BB": 22,
+    "FH": 21,
+    "FH_naa": {
+      "BB": 22,
+      "FH": 20
+    },
+    "WC": 25,
+    "TC": 24
+  },
+  "status": "OK",
+  "sekunder": 893.7
+}

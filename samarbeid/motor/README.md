@@ -13,6 +13,7 @@ export PATH=/Users/simenflogstad/opt/anaconda3/bin:$PATH PYTHONDONTWRITEBYTECODE
 python samarbeid/motor/kjor.py samarbeid/gwNN --frys         # én gang: frys repoets poengfiler i gwNN/motor/input/
 python samarbeid/motor/kjor.py samarbeid/gwNN --bare-poeng   # sekunder: minutter.csv og spillerpoeng.csv
 python samarbeid/motor/kjor.py samarbeid/gwNN                # alt: ca. 1 min + skadesimulering (200 verdener x 2 rater x 5 alternativer = ca. 7 min)
+                                                             # med WC og TC i ti runder: ca. 3,5 min + ca. 70 s per alternativ (15 min med ti)
 ```
 
 Krever `gwNN/data/` som i dag (med `element_summary/`, som ikke ligger i git) og `gwNN/motor/oppsett.json`.
@@ -28,23 +29,25 @@ Mal: `tester/gw10_oppsett.json`. Feltene:
 | `gratisbytter` | Gratisbytter tilgjengelig nå (1–5). Påkrevd. |
 | `horisont_til` | Siste runde som regnes. Standard: 9 runder fram, men ikke forbi chipvinduet (19, senere 38). |
 | `bank` | Millioner i banken. Standard: `last_deadline_bank` i `entry.json`. Oppgi den hvis Simen har byttet etter forrige frist. |
-| `chips` | `{"BB": [runder], "FH": [runder]}`: runder der chipen lovlig kan brukes, alle innenfor horisonten. Tom liste = ikke tilgjengelig. FH kan stå i inneværende runde: da regnes Free Hit nå som eget alternativ (se under). |
+| `chips` | `{"BB": [runder], "FH": [runder], "WC": [runder], "TC": [runder]}`: runder der chipen lovlig kan brukes, alle innenfor horisonten. Tom liste = ikke tilgjengelig. WC og TC som ikke er nevnt, er ikke tilgjengelige. FH og WC kan stå i inneværende runde: da regnes Free Hit nå og Wildcard nå som egne alternativer (se under). |
 | `fh_start` | FH-runden som antas mens byttekandidater lages. Rutenettet finner den beste etterpå. Aldri inneværende runde (kandidatene har bytter nå). Standard: første lovlige etter inneværende. |
 | `maks_bytter` | Søket lager beste plan med 0, 1, …, så mange bytter (A, B, C, D3, D4). Standard 4. |
 | `vekt_codex` | Vekt på `codex` i blandingen. Standard 0,5. Endres bare etter regelen i `plan-v2.md` del C. |
 | `overstyringer` | Claudes minuttoverstyringer. Standard `claude/minutter_overstyring.csv` hvis filen finnes. |
 | `minuttabell` | Alternativt: en hel frossen minuttabell (da brukes ikke overstyringene). |
-| `alternativer` | Claudes egne forslag: `[{"navn": "...", "ut": [id, ...], "inn": [id, ...]}]`. Bruk spiller-ID; navn godtas bare når de er entydige. |
-| `felles_chip` | `{"BB": runde, "FH": runde}` som alle alternativer sammenlignes på. Standard: beste fra rutenettet. FH kan ikke være inneværende runde (Free Hit nå er et eget alternativ). |
-| `ft_folsomhet` | Liste over andre antall gratisbytter som skal testes, f.eks. `[1, 2, 3]`. Med Free Hit nå: ikke 0. |
-| `behold` | Spiller-ID-er byttepolitikken ikke selger i senere runder så lenge de er tilgjengelige, f.eks. `[15]` for Ødegaard-regelen (`samarbeid/modell/motorpunkter-r13.md`). Søket og egne alternativer kan fortsatt selge dem nå, Free Hit-lag kan stå over dem, og i en skadeverden kan de selges når de er ute. Standard: ingen, og da er alle tall som før. |
+| `alternativer` | Claudes egne forslag: `[{"navn": "...", "ut": [id, ...], "inn": [id, ...]}]`. Bruk spiller-ID; navn godtas bare når de er entydige. Med WC eller TC tilgjengelig kan et forslag ha egne chipdatoer, f.eks. `"chips": {"WC": 20}` for en egen Wildcard-tropp nå (da er byttene frie) eller `{"TC": null}` for ikke brukt. |
+| `felles_chip` | `{"BB": runde, "FH": runde}` (og `WC`, `TC`) som alle alternativer sammenlignes på. Standard: beste fra rutenettet. `null` = ikke brukt i horisonten. FH og WC kan ikke være inneværende runde (Free Hit nå og Wildcard nå er egne alternativer). |
+| `ft_folsomhet` | Liste over andre antall gratisbytter som skal testes, f.eks. `[1, 2, 3]`. Med Free Hit nå eller Wildcard nå: ikke 0. |
+| `behold` | Spiller-ID-er byttepolitikken ikke selger i senere runder så lenge de er tilgjengelige, f.eks. `[15]` for Ødegaard-regelen (`samarbeid/modell/motorpunkter-r13.md`). Søket og egne alternativer kan fortsatt selge dem nå, Free Hit-lag kan stå over dem, og i en skadeverden kan de selges når de er ute. En Wildcard beholder dem også; `A_WC<runde>_fri` er Wildcard nå uten det kravet. Standard: ingen, og da er alle tall som før. |
 | `skadesim` | `{"trekk": 200, "rater": [0.01, 0.02], "fro": 7089878}`. `trekk: 0` slår den av. |
 | `input_mappe`, `sesong` | Bare for tester og historiske kjøringer. |
 
 `kjor.py` stopper med en feilmelding (og `Motor` med en `AssertionError`) i stedet for å regne på ugyldige verdier:
 gratisbytter og `ft_folsomhet` som ikke er heltall 0–5, vekt utenfor [0, 1], chiprunder utenfor horisonten
 (de ble før filtrert bort uten melding), `fh_start` som ikke er en tilgjengelig FH-runde etter inneværende, horisont forbi
-chipvinduet, WC/TC, felles FH i inneværende runde, og 0 gratisbytter (også i `ft_folsomhet`) sammen med Free Hit nå.
+chipvinduet, felles FH eller WC i inneværende runde, to chips i samme runde (også i `felles_chip` og egne alternativer),
+0 gratisbytter (også i `ft_folsomhet`) sammen med Free Hit nå eller Wildcard nå, og en chip som `data/entry_history.json` viser
+er brukt i det samme chipvinduet (R1–R19 eller R20–R38; én av hver).
 
 ## Free Hit nå (inneværende runde i `chips.FH`)
 
@@ -77,6 +80,39 @@ ekstra frø, og kjøpes fra spillere som spiller **i inneværende runde** (eget 
 - Å legge inneværende runde til i `chips.FH` endrer ikke tallene for de andre planene; det kommer bare nye rader
   (`tester/test_fh_naa.py`).
 
+## Wildcard og Triple Captain (fra R20)
+
+Bygget 1. januar 2027. Rapport med kontroller og prøvekjøring: `samarbeid/modell/wc-tc/rapport.md`. Står WC eller TC i `chips`,
+velger motoren datoer for alle fire chipsene samlet, høyst én per runde. Planene uten WC og TC har de samme tallene som uten
+(`alternativer.csv` og `chiprutenett.csv` er alltid uten WC og TC; kolonnene WC og TC i den første er tomme).
+
+**Les dette først: motoren gir ingen verdi til en chip som er spart når horisonten slutter** (ti runder som standard, mens chipsene
+varer til R38). En chip ser derfor nesten alltid ut til å lønne seg i horisonten. Hver chip har raden «ikke brukt» i `chipvalg.csv`, og
+`gevinst_*` er mot den: **så mye må chipen være verdt etter horisonten for at det skal lønne seg å spare den.** Det er et skjønn
+motoren ikke gjør (doble runder er for eksempel ikke annonsert).
+
+- **Triple Captain:** kapteinen teller tre ganger, og visekapteinen arver hvis han ikke spiller. Chipen endrer ikke byttene, så alle
+  runder leses av samme bane. `trippel_kaptein.csv` har gevinsten, kapteinen og visen per runde for hvert alternativ, også nå.
+  Kapteinsvalget for TC nå er det samme som i `kapteiner.csv` (`ekstrakopi` er gevinsten).
+- **Wildcard nå:** planen **`A_WC<runde>`** (f.eks. `A_WC20`) ved siden av rull, bytter og Free Hit nå. Varig ny tropp for salgsverdi +
+  bank, uten trekk, deretter motorens vanlige byttepolitikk. Kandidatene (6–12 tropper, `byttesok_wc.csv`) rangeres på hele banen, som
+  byttekandidatene. Inndata må beskrive starten av runden, som for Free Hit nå.
+- **Wildcard senere:** troppen bygges i banen av det som er kjent da (også fravær i skadesimuleringen). Byttene før runden ser bare fram
+  til den, så `chipvalg.csv` bruker de beste byttene nå for hver dato. Er de for den felles datoen ikke alt blant A–D4, står de som
+  `<A–D4>_foer_WC<runde>` i `alternativer_felles.csv`.
+- **Wildcard spart:** `<A–D4>_uten_WC` er beste plan uten Wildcard i horisonten, på de samme datoene for de andre chipsene. Den står i
+  `alternativer_felles.csv` og i skadesimuleringen, så WC nå, senere og spart kan sammenlignes paret over de samme skadeverdenene.
+- **Gratisbytter:** uendret gjennom Wildcard- og Free Hit-runder, uten +1 (sjekket 8. des, `samarbeid/gw15/claude/`).
+- **Nå eller vente:** les WC-radene i `chipvalg.csv`. `felles` = de andre chipsene på samme datoer (flyttes en som kolliderer, står det i
+  `flyttet`); `beste` = de andre på sine beste datoer for raden. Samme byttepolitikk i alle. **En sen Wildcard får bare kreditt for
+  rundene som er igjen av horisonten** (`runder_teller`), så sene datoer er undervurdert. Forskjeller under ca. to poeng er
+  innenfor støyen i byggeren og byttepolitikken, og en Wildcard kan derfor komme ut litt under null. «Nå» får velge mellom 6–12 tropper på
+  hele banen, det er verdt 0,5–1 poeng; senere datoer bygges uten det valget.
+- **Free Hit-datoen:** regelen om ny kjøring med `fh_start` (`RUTINE.md` steg 4) gjelder `felles_FH` i `kontroll.json` når WC eller TC er med.
+- **Egen tropp:** en Wildcard-tropp fra Claude eller Codex prøves som eget alternativ med `"chips": {"WC": <runde>}`.
+- **Lengre horisont:** `horisont_til` kan settes til 38, men rutenettet vokser med antall WC- × FH-runder. Ta da med færre runder i
+  `chips` (ni WC- og fire FH-runder ut R38 tok 310 s uten skadesimulering). Repoets poeng dekker bare seks runder; etter det er begge poengsett `codex`.
+
 ## Minuttoverstyringer: `gwNN/claude/minutter_overstyring.csv`
 
 Motoren lager selv en grunntabell (vektede starter, egne minutter per start, API-flagg). Claude legger nyheter oppå:
@@ -106,16 +142,20 @@ id,lag,gw_fra,gw_til,faktor,p_start,forventede_min,kilde
 | `spillerpoeng.csv` | Alle spillere × runder: `codex`, `repo_hybrid`, `blend`, `p_start`, `p_spiller`, antall kamper. **Fryses av prognoseskriptet i rutinens steg 5 (`prognose/SHA256SUMS`); motoren skriver ikke den filen selv, og skriver spillerpoengene på nytt ved hver kjøring.** |
 | `minutter.csv`, `lagstyrke.csv` | Antakelsene bak poengene. `retur` = 1 der en spiller som er ute, regnes likevel (kjent returdato), så tabellen kan brukes som `minuttabell` og gi de samme poengene. |
 | `alternativer.csv` | A (rull), B, C, D3, D4 = søkets beste med 0–4 bytter, hver med sin beste BB-runde. E = valgt handling med hver BB-runde. F = med hver FH-runde (F_FH for inneværende runde er Free Hit nå). G = kapteinsvalg. |
-| `alternativer_felles.csv` | A–D, Free Hit nå (`A_FH<runde>`) og Claudes egne alternativer på **samme** BB- og FH-runde (Free Hit nå på inneværende). Dette er tabellen å sammenligne i. |
+| `alternativer_felles.csv` | A–D, Free Hit nå (`A_FH<runde>`), Wildcard nå (`A_WC<runde>`) og Claudes egne alternativer på **samme** chiprunder (Free Hit nå og Wildcard nå på inneværende). Dette er tabellen å sammenligne i. |
+| `chipvalg.csv` | Med WC/TC: hver chip i hver lovlige runde og «ikke brukt», med gevinst mot «ikke brukt», på felles og på beste datoer for de andre chipsene. Beste handling nå for hver rad. |
+| `trippel_kaptein.csv` | Med TC: gevinst, kaptein og vise per runde for hvert alternativ i `alternativer_felles.csv`. `opptatt_av` = chipen alternativet alt bruker der. |
+| `chipkalender.csv` | Med WC/TC: alle lovlige par av WC- og FH-runde for hver handling, med beste BB- og TC-runde, best først. |
+| `byttesok_wc.csv` | Med WC: troppene som ble vurdert for Wildcard nå, og byttene nå som ble vurdert for hver senere WC-runde. |
 | `chiprutenett.csv` | Alle lovlige par av BB- og FH-runde for hvert antall bytter. |
 | `chiprutenett_egne.csv` | Det samme for hvert av Claudes egne alternativer, så de også får sin egen beste chipdato. |
 | `ft_folsomhet.csv` | A–D, Free Hit nå og Claudes egne alternativer regnet med hvert antall gratisbytter i `ft_folsomhet`, på de felles chipdatoene. Brukes til søkestøyen S i beslutningsregelen (`RUTINE.md` steg 5). |
 | `kapteiner.csv` | De fire beste kapteinene med vise, spillerpoeng og verdien av ekstrakopien, begge poengsett. |
-| `kapteiner_fh_naa.csv` | Det samme for Free Hit-laget nå (bare med Free Hit nå). |
+| `kapteiner_fh_naa.csv` | Det samme for Free Hit-laget nå (bare med Free Hit nå). `kapteiner_A_WC<runde>.csv`: for Wildcard-troppen nå. |
 | `byttesok.csv` | Alle kandidater søket vurderte, med poengsum. |
-| `planer.json` | Hele eierbanen per alternativ: tropp, ellever, benk, kaptein og vekter per runde. |
+| `planer.json` | Hele eierbanen per alternativ: tropp, ellever, benk, kaptein og vekter per runde. `poeng` er uten BB og TC; i runden chipen brukes, legges `bb_gevinst` eller `tc_gevinst` til (med TC gjelder `tc_elleve`, `tc_benk` og `tc_kaptein`). |
 | `skadesim.csv`, `parvise.csv`, `skadetrekk.csv` | Paret skadesimulering: nivå, paret forskjell mot A, og rådata per verden. Uten tilgjengelig Bench Boost sammenlignes totalene uten BB. `kontroll.json` sier om simuleringen ble kjørt. |
-| `kontroll.json` | Status, doble/blanke runder i horisonten, inndata-hasher, største avvik ved gjenregning, valgt plan og chiprunder (`FH`, `FH_rutenett_beste`, `FH_naa`). |
+| `kontroll.json` | Status, doble/blanke runder i horisonten, inndata-hasher, største avvik ved gjenregning, valgt plan og chiprunder (`FH`, `FH_rutenett_beste`, `FH_naa`). Med WC/TC også `felles_WC`, `felles_TC`, `felles_beste`, `WC_naa`, `chipgevinst` (nå og beste senere runde mot «ikke brukt») og `merknad`. |
 
 Kolonner: `_runde` = første runde, `_4r` = de fire første, `_horisont` = hele horisonten. Poeng er etter trekk.
 
@@ -133,7 +173,8 @@ Kolonner: `_runde` = første runde, `_4r` = de fire første, `_horisont` = hele 
 | `uke.py` | Innlesing av ukens data til ett `Uke`-objekt. |
 | `poeng.py` | Lagstyrke, roller, minuttabell, rater, `codex`, `repo_hybrid`, P(spiller). |
 | `lag.py` | Eksakte autobytter, kaptein/vise, valg av ellever (numba). |
-| `motor.py` | Byttesøk, byttepolitikk, Free Hit, eierbane, alternativtabeller. |
+| `motor.py` | Byttesøk, byttepolitikk, Free Hit, Wildcard, eierbane, alternativtabeller. |
+| `chips.py` | Chipkalenderen når WC eller TC er tilgjengelig: datoer for alle fire chipsene, `chipvalg.csv`, `trippel_kaptein.csv`. |
 | `skadesim.py` | Parede skadeverdener. |
 | `kjor.py` | Kommandolinjen. |
 | `historikk.py` | Historisk måling av poengsettene (plan-v2 del C). |
@@ -143,8 +184,8 @@ Kolonner: `_runde` = første runde, `_4r` = de fire første, `_horisont` = hele 
 
 ```bash
 cd samarbeid/motor
-python -m pytest tester -q -p no:cacheprovider              # ca. 1,5 min
-python -m pytest tester -q -p no:cacheprovider --langsom    # + ca. 4 min
+python -m pytest tester -q -p no:cacheprovider              # ca. 3 min
+python -m pytest tester -q -p no:cacheprovider --langsom    # ca. 5 min
 ```
 
 - `test_gw10.py`: motoren gjenskaper Codex' tall for runde 10 (spillerpoeng, minuttabell, `alternativer.csv`,
@@ -156,13 +197,21 @@ python -m pytest tester -q -p no:cacheprovider --langsom    # + ca. 4 min
 - `test_fh_naa.py`: Free Hit nå. Etter runden skal banen være lik rull med ett gratisbytte mindre (samme tilstand, ulik
   kodegren); de andre planenes tall skal være uendret; ulovlige kombinasjoner stoppes; alle sammenligningstabellene har planen.
 - `test_behold.py`: `behold` (spillere byttepolitikken ikke selger senere).
+- `test_tc.py`, `test_wc.py`, `test_chips.py`: Triple Captain, Wildcard og kalenderen. Planene spilles på nytt i `fasit_bane.py`, et
+  uavhengig regnskap etter FPL-reglene (tropp, priser, bank, gratisbytter, trekk, chips og poeng med autobytter) uten felles kode med
+  motoren. Kalenderen kontrolleres mot alle lovlige kombinasjoner av de fire chipsene.
+- `test_gw09_wc.py`: Wildcard mot tallene Codex regnet med egne skript i R9. Krever `samarbeid/gw09/data/element_summary/`.
 
 **Endrer du noe i `poeng.py`, `lag.py` eller `motor.py`, skal `test_gw10.py` fortsatt bestå.** Skal tallene endres med vilje
 (en modellendring), krever det forhåndsregistrering i `samarbeid/modell/`, og fasiten byttes da til en ny frossen uke.
 
 ## Kjente begrensninger
 
-- Wildcard og Triple Captain er ikke bygget (trengs før R20, se `plan-v2.md` og `samarbeid/modell/STATUS.md` punkt 4).
+- En chip som er spart når horisonten slutter, har ingen verdi i tallene, og en sen Wildcard får bare kreditt for rundene som er igjen
+  (se «Wildcard og Triple Captain»).
+- Wildcard-troppen velges som om den blir stående (runder langt fram teller 20 % mindre per uke), og uten hensyn til Bench Boost
+  og Triple Captain. En tropp bygget for Bench Boost uken etter må prøves som eget alternativ.
+- Chipdatoene i skadesimuleringen er låst: motoren flytter ikke en chip når kapteinen eller halve laget blir skadet.
 - Free Hit nå er én plan (ingen faste bytter nå, deretter motorens byttepolitikk); søket leter ikke etter bytter rundt den.
 - Kjøpsuniverset filtreres på spilletiden i runden etter inneværende (som gw10), også for Free Hit-lag senere i horisonten.
   Bare Free Hit-laget nå har eget univers for inneværende runde.

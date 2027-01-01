@@ -10,13 +10,14 @@ Regler:
     minst 3 forsvar, 2 midtbane og 1 spiss. Finnes ingen slik, står han over.
   * Kapteinen teller dobbelt. Spiller ikke kapteinen, teller visekapteinen dobbelt hvis han spiller.
   * Bench Boost: alle 15 teller, ingen bytter.
+  * Triple Captain: kapteinen teller tre ganger. Spiller ikke kapteinen, teller visekapteinen tre ganger hvis han spiller.
 """
 import itertools
 
 MIN = {2: 3, 3: 2, 4: 1}
 
 
-def forventet(pos, xp, pp, ellever, benk, kaptein, vise, bench_boost=False):
+def forventet(pos, xp, pp, ellever, benk, kaptein, vise, bench_boost=False, triple_captain=False):
     """pos/xp/pp: lister for de 15 i troppen. ellever: 11 plasser (keeper først). benk: [reservekeeper, b1, b2, b3]."""
     gitt = [xp[i] / pp[i] if pp[i] > 0 else 0. for i in range(15)]
     usikre = [i for i in range(15) if 0 < pp[i] < 1]
@@ -51,9 +52,10 @@ def forventet(pos, xp, pp, ellever, benk, kaptein, vise, bench_boost=False):
                         teller[plass] = b
                         break
         poeng = sum(gitt[i] for i in teller if spiller[i])
+        ganger = 3 if triple_captain else 2
         if spiller[kaptein]:
-            poeng += gitt[kaptein]
+            poeng += (ganger - 1) * gitt[kaptein]
         elif spiller[vise]:
-            poeng += gitt[vise]
+            poeng += (ganger - 1) * gitt[vise]
         total += sanns * poeng
     return total

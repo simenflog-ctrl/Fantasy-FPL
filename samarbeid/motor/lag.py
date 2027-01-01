@@ -1,6 +1,8 @@
 """Forventet lagpoeng for én runde med eksakte autobytter, kaptein og visekaptein.
 
-Flyttet uendret fra samarbeid/gw10/codex/modell.py linje 151-290.
+Flyttet uendret fra samarbeid/gw10/codex/modell.py linje 151-290. Nytt 1. januar 2027 er bare `kopier` i
+`evaluate_selection` og `select`: antall EKSTRA ganger kapteinen teller. Standard 1 (kapteinen teller to ganger) gir
+nøyaktig de gamle tallene; 2 er Triple Captain (tre ganger).
 
 Forutsetning: spillerne spiller eller spiller ikke uavhengig av hverandre, med sannsynlighet pp.
 xp er ubetinget forventet poeng; en spiller som kommer inn fra benken gir xp/pp (poeng gitt at han spiller).
@@ -93,11 +95,12 @@ def benchweights(s, xi, bn, pp, pos, lut):
 
 
 @njit
-def evaluate_selection(s, xi, bn, gkb, xp, pp, pos, lut, bb=False):
+def evaluate_selection(s, xi, bn, gkb, xp, pp, pos, lut, bb=False, kopier=1.):
     """Forventet poeng for en gitt ellever (xi), benkerekkefølge (bn, tre utespillere) og reservekeeper (gkb).
 
     Returnerer (verdi, vekter per plass i troppen, kapteinens plass, visekapteinens plass).
-    Verdi = sum av vekt * xp. Med bb=True (Bench Boost) teller alle 15.
+    Verdi = sum av vekt * xp. Med bb=True (Bench Boost) teller alle 15. kopier: ekstra kapteinskopier (2. = Triple
+    Captain). Visen arver alle kopiene når kapteinen ikke spiller.
     """
     weights = np.zeros(15)
     for j in xi:
@@ -110,7 +113,7 @@ def evaluate_selection(s, xi, bn, gkb, xp, pp, pos, lut, bb=False):
             weights[bn[k]] = bw[k]
         gk = 1 - gkb
         weights[gkb] = 1 - pp[s[gk]]
-    # Kaptein + vise: visen arver doblingen når kapteinen ikke spiller.
+    # Kaptein + vise: visen arver doblingen (med Triple Captain: tredoblingen) når kapteinen ikke spiller.
     cap = -1
     vice = -1
     extra = -1.
@@ -123,8 +126,8 @@ def evaluate_selection(s, xi, bn, gkb, xp, pp, pos, lut, bb=False):
                 extra = ev
                 cap = c
                 vice = v
-    weights[cap] += 1.
-    weights[vice] += 1 - pp[s[cap]]
+    weights[cap] += kopier
+    weights[vice] += kopier * (1 - pp[s[cap]])
     value = 0.
     for j in range(15):
         value += weights[j] * xp[s[j]]
@@ -132,8 +135,8 @@ def evaluate_selection(s, xi, bn, gkb, xp, pp, pos, lut, bb=False):
 
 
 @njit
-def select(s, xp, pp, pos, lut, perms, exhaustive=False, bb=False):
-    """Beste ellever, benkerekkefølge, kaptein og vise for troppen s i én runde.
+def select(s, xp, pp, pos, lut, perms, exhaustive=False, bb=False, kopier=1.):
+    """Beste ellever, benkerekkefølge, kaptein og vise for troppen s i én runde. kopier=2.: med Triple Captain.
 
     exhaustive=True prøver alle lovlige ellevere og benkerekkefølger (brukes i hovedtabellene).
     exhaustive=False prøver en kort liste (brukes i simuleringer); hver kandidat regnes like eksakt.
@@ -211,7 +214,7 @@ def select(s, xp, pp, pos, lut, perms, exhaustive=False, bb=False):
                     nn += 1
             for perm in perms:
                 bn = raw[perm]
-                val, w, cap, vice = evaluate_selection(s, xi, bn, 1 - gk, xp, pp, pos, lut, bb)
+                val, w, cap, vice = evaluate_selection(s, xi, bn, 1 - gk, xp, pp, pos, lut, bb, kopier)
                 tie = 1e-6 * (3 * xp[s[bn[0]]] + 2 * xp[s[bn[1]]] + xp[s[bn[2]]])
                 for j in xi:
                     tie += xp[s[j]] + .001 * pp[s[j]]
