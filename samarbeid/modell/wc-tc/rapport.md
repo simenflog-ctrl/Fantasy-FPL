@@ -52,7 +52,8 @@ TESTSEKSJON
 - **Codex' egne wildcardtall fra R9** (oktober, andre skript): tre av banene deres (WC i R9, R10 og R11) spilt på nytt gir samme total i begge
   poengsett (685,39 / 733,81, 680,15 / 732,58 og 672,89 / 726,30), samme bank og samme gratisbytter. Motorens egen bane fra Codex' tropp
   ligger innen to poeng. Med like rundevekter valgte motoren de samme 15 spillerne som Codex. Fast test: `test_gw09_wc.py`.
-- **R20-prøvekjøringen** er spilt på nytt bare fra filene, uten å importere motoren (`skript/kontroll_filer.py`): KONTROLLTALL
+- **R20-prøvekjøringen** er spilt på nytt bare fra filene, uten å importere motoren (`skript/kontroll_filer.py`): alle ti
+  planer og 18 flyttede BB- og TC-datoer stemmer, største avvik 0,00001 poeng (avrunding i `spillerpoeng.csv`; `kontroll_filer.log`).
 
 ## Prøvekjøring: R20 på gw19-dataene (`r20-fra-gw19/`)
 
