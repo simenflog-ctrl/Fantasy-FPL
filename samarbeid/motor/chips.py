@@ -252,8 +252,7 @@ def chipvalg(K, felles):
                             else:
                                 krav[annen] = felles[annen]
                 plan = K.beste(krav)
-                if plan is None:        # f.eks. Free Hit nå når felles Wildcard bare finnes i planer med bytter nå
-                    continue
+                assert plan is not None, 'Ingen lovlig plan for %s i runde %s' % (chip, g)
                 c = plan['celle']
                 blokk.append(dict(
                     sammenligning=gruppe, chip=chip, runde=IKKE_BRUKT if g is None else g, handling=c['handling'],

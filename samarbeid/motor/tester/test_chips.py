@@ -209,6 +209,40 @@ def test_hver_chip_bare_en_gang_i_vinduet(tmp_path):
 
 # ------------------------------------------------------------------ hele kjøringen
 
+def test_ulovlig_egen_tropp_stoppes_med_grunnen(analyse):
+    """En egen Wildcard-tropp med feil stoppes med alle grunnene, ikke med en tom feilmelding."""
+    m = analyse[0]
+    lovlig = kjor.egen_tropp(m, dict(navn='x', ut=[3, 28, 84], inn=[4, 74, 55]))
+    assert sorted(m.u.ids[i] for i in lovlig) == sorted((set(m.u.orig) - {3, 28, 84}) | {4, 74, 55})
+    assert m.uten_bytter(kjor.egen_tropp(m, dict(navn='x', ut=None, inn=None)))
+    for a, tekst in [(dict(ut=[3], inn=[55]), '2/4/6/3 keepere'), (dict(ut=[4], inn=[5]), 'selger L1S03, som ikke er i troppen'),
+                     (dict(ut=[3], inn=[1]), 'kjøper L1S00, som alt er i troppen'), (dict(ut=[3], inn=[]), '2/4/5/3'),
+                     (dict(ut=[33], inn=[4]), '4 spillere fra L1')]:
+        with pytest.raises(ValueError, match='Alternativet «egen» er ikke lovlig: .*' + tekst):
+            kjor.egen_tropp(m, dict(a, navn='egen'))
+    u = syntetisk.bygg(bank=0)                              # ingen penger i banken: tre dyrere spisser koster 0,2 for mye
+    uten_bank = Motor(u, poeng.prognose(u, poeng.lag_minutter(u)[0]), ft=1)
+    with pytest.raises(ValueError, match='Alternativet «egen» er ikke lovlig: koster 84.9, men salgsverdi . bank er 84.7$'):
+        kjor.egen_tropp(uten_bank, dict(navn='egen', ut=[13, 28, 88], inn=[44, 58, 74]))
+
+
+def test_siste_rundene_i_vinduet(tmp_path):
+    """Som R37 og R38: én eller to runder igjen og alle chipsene ubrukt. Høyst én brukes per runde, og regnskapet stemmer."""
+    for runde in (9, 8):
+        runder = list(range(runde, 10))
+        w = skriv_uke(syntetisk.bygg(runde=runde), tmp_path / str(runde))
+        res = kjor.kjor(w, oppsett=dict(runde=runde, horisont_til=9, gratisbytter=2, chips={c: runder for c in chips.CHIPS},
+                                        maks_bytter=1, skadesim=dict(trekk=0)), **STILLE)
+        datoer = les_json(w / 'motor' / 'planer.json')['felles']['chipdatoer']
+        felles = {r['alternativ']: r for r in res['felles']}
+        assert {'A', 'B', 'A_FH%d' % runde, 'A_WC%d' % runde} <= set(felles)
+        for navn, p in res['planer'].items():
+            brukt = [g for g in datoer[navn].values() if g is not None]
+            assert len(brukt) == len(set(brukt)) == len(runder)          # hver runde har en chip, og ingen har to
+            total, _ = regnskap(res['motor'], p, datoer[navn]['BB'], datoer[navn]['TC'])
+            assert total == pytest.approx([felles[navn][s + '_horisont'] for s in ('codex', 'repo_hybrid')], abs=1e-9)
+
+
 def test_kjoring_med_alle_chips(tmp_path):
     """kjor.kjor med WC, FH, BB og TC i alle runder: tabellene, planene spilt på nytt med det uavhengige regnskapet, og
     skadesimuleringen på de samme chipdatoene."""

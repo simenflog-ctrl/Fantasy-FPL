@@ -218,6 +218,33 @@ def kontroller_starttropp(u, uke_mappe, chip='FH'):
     return 'kontrollert mot ' + fil.name
 
 
+def egen_tropp(m, a):
+    """Troppen etter byttene i et eget alternativ. Er den ikke lovlig, stoppes kjøringen med alle grunnene (en egen Wildcard-tropp
+    har gjerne ti bytter, og da er det lett å bomme på en posisjon eller en klubb)."""
+    u = m.u
+    ut, inn = {u.finn(x, m.ORIG) for x in a.get('ut') or []}, {u.finn(x) for x in a.get('inn') or []}
+    eid = set(int(i) for i in m.ORIG)
+    s = (eid - ut) | inn
+    feil = []
+    if ut - eid:
+        feil.append('selger %s, som ikke er i troppen' % u.navn(sorted(ut - eid)))
+    if inn & eid:
+        feil.append('kjøper %s, som alt er i troppen' % u.navn(sorted(inn & eid)))
+    antall = [sum(1 for i in s if m.POS[i] == k) for k in (1, 2, 3, 4)]
+    if antall != [2, 5, 5, 3]:
+        feil.append('troppen får %d/%d/%d/%d keepere/forsvar/midtbane/angrep, ikke 2/5/5/3' % tuple(antall))
+    for t in sorted({int(m.TEAM[i]) for i in s}):
+        fra = [i for i in sorted(s) if m.TEAM[i] == t]
+        if len(fra) > 3:
+            feil.append('%d spillere fra %s (%s), høyst 3' % (len(fra), u.T[t], u.navn(fra)))
+    kost = sum(int(m.SALES[i]) for i in s)          # egne til salgsverdi, andre til nåpris
+    if kost > u.budsjett:
+        feil.append('koster %.1f, men salgsverdi + bank er %.1f' % (kost / 10, u.budsjett / 10))
+    if feil:
+        raise ValueError('Alternativet «%s» er ikke lovlig: %s' % (a['navn'], '; '.join(feil)))
+    return m.tropp_etter(a.get('ut') or [], a.get('inn') or [])
+
+
 def sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
@@ -321,7 +348,7 @@ def kjor(uke_mappe, ut=None, bare_poeng=False, uten_skadesim=False, oppsett=None
             tropper[navn], egne_chips[navn] = plan['tropp'], dict(WC=None)
     for a in o.get('alternativer', []):
         assert a['navn'] not in tropper, 'Alternativnavn i bruk: ' + a['navn']
-        tropper[a['navn']] = m.tropp_etter(a.get('ut', []), a.get('inn', []))
+        tropper[a['navn']] = egen_tropp(m, a)
         if a.get('chips'):
             egne_chips[a['navn']] = {c: None if g is None else int(g) for c, g in a['chips'].items()}
     if ka:
