@@ -50,12 +50,14 @@ def regnskap(m, p, bb, tc, start=None, ft=None):
 
 
 def test_regnskapet_uten_wildcard(motor):
-    """Kontroll av fasiten selv på det motoren alt kunne: vanlige bytter, trekk, Free Hit og Bench Boost."""
+    """Kontroll av fasiten selv på det motoren alt kunne: vanlige bytter, trekk, Free Hit og Bench Boost. Og Triple Captain i en
+    runde med trekk: trekket telles én gang."""
     m = motor
     s = m.tropp_etter([3, 84, 28], [4, 74, 55])                      # tre bytter med to gratis: fire poeng i trekk
     p = m.bane(s, fh=7, full=True)
-    total, logg = regnskap(m, p, 9, None)
-    assert logg[0]['trekk'] == 4 and total == pytest.approx(m.total(p, 9), abs=1e-9)
+    for tc in (None, 6):
+        total, logg = regnskap(m, p, 9, tc)
+        assert logg[0]['trekk'] == 4 and total == pytest.approx(m.total(p, 9, tc), abs=1e-9)
 
 
 @pytest.mark.parametrize('wc, fh, bb, tc', [(6, None, 8, 9), (6, 7, 9, 8), (7, 9, 8, 6), (8, 6, 9, 7), (9, 7, 6, 8), (8, None, None, None)])
@@ -115,6 +117,22 @@ def test_wildcard_troppen_er_minst_like_god_som_et_direkte_heltallsforslag(motor
         assert maal[:, cols] == pytest.approx(m.BLEND[:, cols] * .8 ** np.arange(len(cols)), abs=1e-12)
         v = obj_batch(np.concatenate([s[None, :], direkte]), maal, m.PP, np.array(cols), INGEN, m.POS, LUT, PERMS)
         assert v[0] >= v[1:].max() - 1e-9, g
+
+
+def test_wildcard_troppen_ser_bort_fra_free_hit_runden(liga):
+    """Free Hit-laget spiller den runden, så poengene der skal ikke påvirke hvem Wildcarden kjøper. Uten Free Hit gjør de det."""
+    u, pr = liga
+    tropp = {}
+    for navn, faktor in (('vanlig', 1.), ('endret', 5.)):
+        q = SimpleNamespace(**vars(pr))
+        q.XP, q.REPO = pr.XP.copy(), pr.REPO.copy()
+        svake = np.argsort(pr.XP[:, 2] + pr.REPO[:, 2])[:60]          # R8: de 60 svakeste blir mye bedre, bare den runden
+        q.XP[svake, 2] *= faktor
+        q.REPO[svake, 2] *= faktor
+        for fh in (8, None):
+            m = Motor(u, q, ft=1, bb_runder=[], fh_runder=[8], wc_runder=[7])
+            tropp[navn, fh] = m.bane(u.ORIG, fh=fh, wc=7)['rows'][1]['permanent']
+    assert tropp['vanlig', 8] == tropp['endret', 8] and tropp['vanlig', None] != tropp['endret', None]
 
 
 def test_maler_tilpasses_fravaer_og_budsjett(motor):
